@@ -1,0 +1,13 @@
+{
+  "name": "jira-release-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "control": "node scripts/control.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

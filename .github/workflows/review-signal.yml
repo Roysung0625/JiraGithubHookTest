@@ -1,0 +1,12 @@
+name: PoC Review Signal
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions: {}
+jobs:
+  signal:
+    if: github.repository == vars.POC_REPOSITORY && vars.POC_LIVE_ENABLED == 'true' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo 'Review state changed; trusted controller must re-read the actual review.'

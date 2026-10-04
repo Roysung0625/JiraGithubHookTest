@@ -1,0 +1,13 @@
+name: PoC PR Signal
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft, closed]
+permissions: {}
+jobs:
+  signal:
+    if: github.repository == vars.POC_REPOSITORY && vars.POC_LIVE_ENABLED == 'true' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo 'PR metadata changed; protected controller must re-read the actual PR.'

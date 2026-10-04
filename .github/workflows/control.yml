@@ -1,0 +1,67 @@
+name: PoC Trusted Controller
+on:
+  workflow_run:
+    workflows: [PoC CI, PoC Review Signal, PoC PR Signal]
+    types: [completed]
+  repository_dispatch:
+    types: [poc-command]
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [smoke, bind-approval, prepare, sync-pr, report, merge-develop, build-rc, publish-release]
+        required: true
+      issueKey:
+        description: Synthetic POC issue or release-request issue
+        type: string
+      phase:
+        description: Native approval stage to bind before entering it
+        type: choice
+        options: [plan, development, release]
+      pr:
+        description: Developer-created pull request number
+        type: string
+      version:
+        description: Release candidate version, e.g. 0.1.0
+        type: string
+      selected:
+        description: Explicit ordered keys, e.g. POC-1,POC-3
+        type: string
+permissions: {}
+concurrency:
+  group: poc-controller-global
+  cancel-in-progress: false
+jobs:
+  control:
+    if: >-
+      github.repository == vars.POC_REPOSITORY &&
+      github.event.repository.private == false &&
+      vars.POC_LIVE_ENABLED == 'true' &&
+      github.ref == 'refs/heads/main'
+    environment: poc-control
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Revalidate authoritative evidence and execute one command
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          POC_LIVE_ENABLED: ${{ vars.POC_LIVE_ENABLED }}
+          POC_REPOSITORY: ${{ vars.POC_REPOSITORY }}
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          POC_REVIEWERS_JSON: ${{ secrets.POC_REVIEWERS_JSON }}
+          POC_PLAN_APPROVERS_JSON: ${{ secrets.POC_PLAN_APPROVERS_JSON }}
+          POC_CUSTOMER_APPROVERS_JSON: ${{ secrets.POC_CUSTOMER_APPROVERS_JSON }}
+          POC_DISPATCH_ACTORS_JSON: ${{ secrets.POC_DISPATCH_ACTORS_JSON }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_WEBHOOK_URL: ${{ secrets.JIRA_WEBHOOK_URL }}
+          JIRA_WEBHOOK_SECRET: ${{ secrets.JIRA_WEBHOOK_SECRET }}
+        run: node scripts/control.mjs

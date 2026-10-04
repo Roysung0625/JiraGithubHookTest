@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "verified": false,
+  "note": "Observed UI IDs are environment-specific examples, not REST request-type or transition IDs. Verify before enabling.",
+  "portalIdExample": "1",
+  "uiRequestTypeExamples": { "improvement": "10014", "release": "10015" },
+  "scopeFields": {
+    "improvement": { "summary": "summary", "currentProblem": "customfield_10054", "desiredChange": "customfield_10055", "reproduction": "customfield_10056", "desiredDate": "customfield_10057" },
+    "release": { "summary": "summary", "version": "customfield_10059", "selected": "customfield_10060", "candidateSha": "customfield_10061", "baseSha": "customfield_10062", "report": "customfield_10063", "tests": "customfield_10064", "recoveryPlan": "customfield_10065" }
+  },
+  "releaseEvidence": { "version": "customfield_10059", "selected": "customfield_10060", "sha": "customfield_10061", "base": "customfield_10062" },
+  "approverFieldExamples": { "development": "customfield_10066", "release": "customfield_10058" },
+  "statusExamples": {
+    "improvement": { "received": "10028", "internalReview": "10027", "customerApproval": "10029", "developmentReady": "10031", "developing": "10030", "codeReview": "10032", "releaseWaiting": "10033", "planRevision": "10034", "done": "10007" },
+    "release": { "draft": "10024", "candidateVerification": "10025", "internalReview": "10027", "customerApproval": "10026", "integrationPending": "10023", "declined": "10022", "done": "10007" }
+  },
+  "transitions": {
+    "codeReview": { "id": null, "fromStatusIds": ["10031", "10030"], "targetStatusId": "10032" },
+    "releaseWaiting": { "id": null, "fromStatusIds": ["10032"], "targetStatusId": "10033" }
+  }
+}

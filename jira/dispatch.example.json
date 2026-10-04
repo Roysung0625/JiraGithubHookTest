@@ -1,0 +1,10 @@
+{
+  "event_type": "poc-command",
+  "client_payload": {
+    "action": "prepare",
+    "issueKey": "POC-1",
+    "project": "POC",
+    "repository": "OWNER/JiraGithubHookTest",
+    "synthetic": true
+  }
+}

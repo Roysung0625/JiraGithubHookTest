@@ -1,0 +1,118 @@
+{
+  "format": "documentation-only; replace placeholders through approved configuration",
+  "endpoint": "https://api.github.com/repos/OWNER/JiraGithubHookTest/dispatches",
+  "auth": "USER_SECURE_INPUT_ONLY",
+  "notes": [
+    "No command trusts an approved boolean from the caller.",
+    "Ticket numbers below are local fictional examples, not the three UI test scenarios.",
+    "bind-approval must precede the creation of the matching native approval instance."
+  ],
+  "examples": [
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "bind-approval",
+        "issueKey": "POC-1",
+        "phase": "plan",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "prepare",
+        "issueKey": "POC-1",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "bind-approval",
+        "issueKey": "POC-1",
+        "phase": "development",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "sync-pr",
+        "pr": "1",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "report",
+        "pr": "1",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "merge-develop",
+        "pr": "1",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "build-rc",
+        "issueKey": "POC-4",
+        "version": "0.1.0",
+        "selected": "POC-1,POC-3",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "bind-approval",
+        "issueKey": "POC-4",
+        "phase": "release",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "publish-release",
+        "issueKey": "POC-4",
+        "pr": "2",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    },
+    {
+      "event_type": "poc-command",
+      "client_payload": {
+        "action": "smoke",
+        "issueKey": "POC-1",
+        "project": "POC",
+        "repository": "OWNER/JiraGithubHookTest",
+        "synthetic": true
+      }
+    }
+  ]
+}

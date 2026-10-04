@@ -1,0 +1,90 @@
+{
+  "mode": "SIMULATED_ONLY",
+  "nativeApproval": "fixture; no real approval",
+  "reviewer": "fixture; independent-account verification NOT RUN",
+  "candidate": {
+    "version": "0.1.0",
+    "selected": [
+      "POC-1",
+      "POC-3"
+    ],
+    "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "commits": [
+      {
+        "key": "POC-1",
+        "sha": "1111111111111111111111111111111111111111",
+        "pr": null,
+        "head": null
+      },
+      {
+        "key": "POC-3",
+        "sha": "3333333333333333333333333333333333333333",
+        "pr": null,
+        "head": null
+      }
+    ],
+    "reports": {},
+    "scopeDigests": {
+      "POC-1": "b020d9ccfbc0f672064fec6ae8f244007e4361ce894998783d26c8bd8d6fb21f",
+      "POC-3": "9f7846fb32e17b2114d209c26ac2b272dae546bcec7f3ff4a1851bf3ebb77e7e"
+    },
+    "branch": "rc/0.1.0",
+    "plan": {
+      "version": "0.1.0",
+      "selected": [
+        "POC-1",
+        "POC-3"
+      ],
+      "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "commits": [
+        {
+          "key": "POC-1",
+          "sha": "1111111111111111111111111111111111111111",
+          "pr": null,
+          "head": null
+        },
+        {
+          "key": "POC-3",
+          "sha": "3333333333333333333333333333333333333333",
+          "pr": null,
+          "head": null
+        }
+      ],
+      "reports": {},
+      "scopeDigests": {
+        "POC-1": "b020d9ccfbc0f672064fec6ae8f244007e4361ce894998783d26c8bd8d6fb21f",
+        "POC-3": "9f7846fb32e17b2114d209c26ac2b272dae546bcec7f3ff4a1851bf3ebb77e7e"
+      },
+      "branch": "rc/0.1.0"
+    },
+    "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "binding": "182292b83369f42552e8df1d39df98fd51e0c4e1633df4d96a9a2ef23fa1a060"
+  },
+  "completed": [
+    "POC-1",
+    "POC-3"
+  ],
+  "notifications": [
+    {
+      "event": "branch.created",
+      "issueKey": "POC-1",
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "project": "POC",
+      "repository": "OWNER/JiraGithubHookTest",
+      "runId": "101",
+      "synthetic": true,
+      "eventId": "d4d73b758d793df3933a43f8ed4b297a444a9554cad5bbd0caa879d6e0c99fe2"
+    },
+    {
+      "event": "release.succeeded",
+      "issueKey": "POC-4",
+      "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "project": "POC",
+      "repository": "OWNER/JiraGithubHookTest",
+      "runId": "101",
+      "synthetic": true,
+      "eventId": "961e6425ea8dbfc2c6d0744596250df2fe40d47f9965faf8c7545fbb08dcbd04"
+    }
+  ],
+  "networkCalls": 0
+}

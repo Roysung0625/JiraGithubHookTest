@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-04",
+  "timezone": "Asia/Tokyo",
+  "source": "Recorded cloud browser UI observations; not a rerun by the local verifier",
+  "jira": {
+    "baseUrl": "JIRA_BASE_URL",
+    "product": "Service Collection Free",
+    "jsmPlan": "Free",
+    "csmPlan": "Free",
+    "agentAllowanceObserved": 3,
+    "newPaidTrialStarted": false,
+    "project": {
+      "name": "Automation PoC",
+      "key": "POC",
+      "management": "team-managed",
+      "portalLanguage": "Korean"
+    },
+    "nativeApprovalUIVerified": true,
+    "allAssignedApproversRequired": true,
+    "restApprovalBindingVerified": false,
+    "syntheticTickets": [
+      {
+        "key": "POC-1",
+        "scenario": "release approval",
+        "observedStatus": "반영대기"
+      },
+      {
+        "key": "POC-2",
+        "scenario": "development approval and form input persistence",
+        "observedStatus": "개발대기"
+      },
+      {
+        "key": "POC-3",
+        "scenario": "release rejection",
+        "observedStatus": "승인거절"
+      }
+    ],
+    "syntheticTicketCount": 3,
+    "accountCount": 1,
+    "doneTicketCount": 0,
+    "doneIncomingTransitions": 0,
+    "lastStatusReadAt": "2026-10-04T15:11:00+09:00",
+    "automation": {
+      "observedAt": "2026-10-04T15:02:00+09:00",
+      "stepsUsed": 0,
+      "rovoUsed": 0,
+      "executedFlows": 0,
+      "monthlyStepsNoticeObserved": 1250,
+      "noticeTime": "not recorded",
+      "stepsAreNotFlowRuns": true
+    }
+  },
+  "integration": {
+    "githubJiraHook": "NOT VERIFIED",
+    "actualDevelopReleaseIntegration": "NOT RUN",
+    "independentGitHubReviewer": "NOT RUN",
+    "shaSelectionBaseEnforcementInLiveJira": "NOT CONNECTED",
+    "slackDelivery": "NOT RUN",
+    "slackTarget": "NOT CONFIRMED"
+  },
+  "publication": {
+    "sourceAndDocs": "See repository commit history",
+    "hostedSyntheticCI": "Inspect Actions for the exact published SHA; separate from Jira integration"
+  }
+}

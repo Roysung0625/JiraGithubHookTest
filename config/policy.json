@@ -1,0 +1,23 @@
+{
+  "repository": "OWNER/JiraGithubHookTest",
+  "jiraOrigin": "https://jira.example.invalid",
+  "project": "POC",
+  "trustedBranch": "develop",
+  "controllerBranch": "main",
+  "releaseBranch": "release",
+  "liveEnabled": false,
+  "nativeApprovalsVerified": false,
+  "protectionsVerified": false,
+  "secretEnvironmentVerified": false,
+  "slackTargetVerified": false,
+  "reviewers": [],
+  "planApprovers": [],
+  "customerApprovers": [],
+  "dispatchActors": [],
+  "allowedFeaturePrefixes": ["sample/"],
+  "ciWorkflow": "ci.yml",
+  "ciJob": "candidate-tests",
+  "approvalMaxAgeHours": 72,
+  "nativeStages": { "plan": "Plan approval", "development": "Development approval", "release": "Release approval" },
+  "doneTransitionId": null
+}
