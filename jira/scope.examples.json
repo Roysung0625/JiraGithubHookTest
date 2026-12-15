@@ -1,6 +1,18 @@
 [
-  { "exampleKey": "POC-1", "property": "poc.scope", "value": { "synthetic": true, "request": "A: Show a fictional receipt message", "acceptance": "The fictional request ID is shown in the receipt", "dependencies": [] } },
-  { "exampleKey": "POC-2", "property": "poc.scope", "value": { "synthetic": true, "request": "B: Normalize fictional priority labels", "acceptance": "Whitespace is trimmed and case is normalized", "dependencies": [] } },
-  { "exampleKey": "POC-3", "property": "poc.scope", "value": { "synthetic": true, "request": "C: Show a fictional delivery estimate", "acceptance": "A non-negative integer produces working days", "dependencies": [] } },
-  { "exampleKey": "POC-4", "property": "poc.scope", "value": { "synthetic": true, "request": "Release only A and C", "acceptance": "A/C pass together; B is absent; exact candidate is approved", "dependencies": [] } }
+  {
+    "exampleKey": "POC-101",
+    "property": "poc.scope",
+    "value": {
+      "dependencies": []
+    }
+  },
+  {
+    "exampleKey": "POC-103",
+    "property": "poc.scope",
+    "value": {
+      "dependencies": [
+        "POC-101"
+      ]
+    }
+  }
 ]

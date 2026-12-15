@@ -1,20 +1,22 @@
-## Synthetic request
+## 개선 요청과 범위
 
-Jira key: POC-...
-Approved scope:
-Acceptance checks:
-Dependencies (explicit; do not add omitted tickets):
+- 합성 요청 번호 `POC-…`
+- 승인된 작업 범위와 이번 변경
+- 사용자가 확인할 수 있는 완료 조건
+- 선행 요청과 함께 적용할 순서
 
-## Developer's report
+## 확인 기록
 
-Changed behavior:
-Tests actually run / failures / not run:
-Remaining work:
+| 조건 | 실제 확인 방법 | 결과와 남은 작업 |
+| --- | --- | --- |
+| 정상 동작 | | 미확인 |
+| 잘못된 입력 또는 경계값 | | 미확인 |
 
-## Gate evidence
+## 검토자 체크리스트
 
-Native customer development approval:
-Designated independent reviewer:
-Current SHA:
+- [ ] 개발자가 `feature/POC-번호`에서 `develop`으로 직접 요청했습니다.
+- [ ] Jira에서 고객 개발 승인을 확인했고 현재 PR의 변경이 `sample/` 아래에 있습니다.
+- [ ] 다른 계정으로 최신 커밋을 검토했습니다.
+- [ ] 공개 글에 고객 식별 정보나 비밀값이 없습니다.
 
-The developer creates this PR. Self-approval cannot satisfy the reviewer gate.
+승인 직후 Jira 내부 메모에 완료보고 초안이 생깁니다. 실제 통합은 보호된 컨트롤러에서 처리합니다.

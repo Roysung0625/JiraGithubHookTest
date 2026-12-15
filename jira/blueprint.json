@@ -1,154 +1,145 @@
 {
-  "format": "human-reviewed-setup-blueprint-NOT-ATLASSSIAN-IMPORT",
-  "applied": false,
-  "site": "JIRA_BASE_URL",
+  "format": "workflow design reference",
+  "ruleTemplate": "automation.template.json",
   "project": {
-    "name": "Automation PoC",
     "key": "POC",
-    "product": "Jira Service Management",
-    "requiredPlan": "Free"
+    "name": "Automation PoC",
+    "mode": "JSM team-managed",
+    "syntheticOnly": true
   },
-  "requestTypes": [
-    {
-      "name": "Synthetic development request",
-      "fields": [
-        "Summary",
-        "Fictional request",
-        "Scope",
-        "Acceptance checks",
-        "Explicit dependency keys",
-        "Plan approver",
-        "Customer development approver"
-      ],
-      "label": "synthetic-poc"
+  "forms": {
+    "improvement": {
+      "summary": "summary",
+      "currentProblem": "customfield_10054",
+      "desiredChange": "customfield_10055",
+      "reproduction": "customfield_10056",
+      "desiredDate": "customfield_10057"
     },
-    {
-      "name": "Synthetic release request",
-      "fields": [
-        "Version",
-        "Explicit selected keys",
-        "Candidate SHA",
-        "Release base SHA",
-        "Binding digest",
-        "Customer release approver"
-      ],
-      "label": "synthetic-poc"
+    "release": {
+      "summary": "summary",
+      "version": "customfield_10059",
+      "selected": "customfield_10060",
+      "candidateSha": "customfield_10061",
+      "baseSha": "customfield_10062",
+      "report": "customfield_10063",
+      "tests": "customfield_10064",
+      "recoveryPlan": "customfield_10065"
     }
-  ],
-  "workflow": [
-    {
-      "status": "Received",
-      "next": "Plan approval"
-    },
-    {
-      "status": "Plan approval",
-      "nativeApproval": true,
-      "approved": "Branch preparation",
-      "declined": "Plan rejected"
-    },
-    {
-      "status": "Branch preparation",
-      "action": "repository_dispatch prepare; controller verifies native plan approval",
-      "next": "Development approval"
-    },
-    {
-      "status": "Development approval",
-      "nativeApproval": true,
-      "approved": "Development",
-      "declined": "Development rejected"
-    },
-    {
-      "status": "Development",
-      "next": "Review"
-    },
-    {
-      "status": "Review",
-      "action": "developer creates PR; designated other account approves current SHA",
-      "next": "In develop"
-    },
-    {
-      "status": "Release approval",
-      "nativeApproval": true,
-      "approved": "Release authorized",
-      "declined": "Release rejected"
-    },
-    {
-      "status": "Release authorized",
-      "action": "controller revalidates exact candidate, selection, base, scopes and tests; CAS integration",
-      "next": "Done only after release readback"
-    }
-  ],
-  "nativeUnavailableFallback": {
-    "labels": [
-      "simulated-approval-only"
+  },
+  "improvementFlow": [
+    [
+      "접수",
+      "내부 검토",
+      "internal planner"
     ],
-    "liveIntegrationAllowed": false,
-    "description": "A status/label demonstration is not a native approval or an integration authorization."
-  },
-  "rules": [
-    {
-      "name": "POC request received",
-      "trigger": "request created",
-      "conditions": [
-        "project=POC",
-        "synthetic-poc label",
-        "confirmed personal test Slack destination"
-      ],
-      "action": "Jira sends Slack receipt message; record audit evidence"
-    },
-    {
-      "name": "POC command to GitHub",
-      "trigger": "approved native plan / approved release or explicit agent command",
-      "endpoint": "https://api.github.com/repos/OWNER/JiraGithubHookTest/dispatches",
-      "method": "POST",
-      "event_type": "poc-command",
-      "secretEntry": "USER_SECURE_UI_ONLY"
-    },
-    {
-      "name": "POC Actions callback",
-      "trigger": "incoming webhook",
-      "secretHeader": "X-Automation-Webhook-Token",
-      "allowedEvents": [
-        "branch.created",
-        "release.succeeded",
-        "hook.smoke"
-      ],
-      "conditions": [
-        "project=POC",
-        "issueKey regex ^POC-[1-9][0-9]*$",
-        "repository=OWNER/JiraGithubHookTest",
-        "synthetic=true",
-        "sha regex ^[0-9a-f]{40}$",
-        "runId digits",
-        "eventId matches pending property",
-        "not already applied",
-        "exact synthetic issue lookup"
-      ],
-      "action": "record pending receipt; send Jira-origin Slack notification; record applied receipt after action success; examine audit on ambiguity"
-    },
-    {
-      "name": "POC native approval context binding",
-      "trigger": "new native approval instance entered after bind-approval",
-      "conditions": [
-        "project=POC",
-        "synthetic-poc label",
-        "matching phase and issue",
-        "new approvalId, never reused",
-        "pending context boundAt is not later than native approval createdDate"
-      ],
-      "action": "Write poc.PHASE-context with issueKey, phase, binding, boundAt and actual approvalId. Exact Jira smart values must be verified in the real site; this JSON is not an import."
-    },
-    {
-      "name": "POC PR lifecycle",
-      "source": "pr-signal.yml / review-signal.yml / ci.yml",
-      "actions": [
-        "sync-pr drafts",
-        "report after current independent review",
-        "reconcile recorded develop merge only"
-      ],
-      "mapping": "config/jira-mapping.example.json",
-      "enabled": false
-    }
+    [
+      "내부 검토",
+      "내부 계획승인 대기",
+      "bind-approval plan"
+    ],
+    [
+      "내부 계획승인 대기",
+      "브랜치 준비",
+      "native plan approved"
+    ],
+    [
+      "내부 계획승인 대기",
+      "계획 보완",
+      "native plan declined"
+    ],
+    [
+      "브랜치 준비",
+      "고객 개발승인 대기",
+      "prepare and bind development"
+    ],
+    [
+      "고객 개발승인 대기",
+      "개발 대기",
+      "native customer approved"
+    ],
+    [
+      "고객 개발승인 대기",
+      "계획 보완",
+      "declined"
+    ],
+    [
+      "계획 보완",
+      "내부 검토",
+      "internal planner"
+    ],
+    [
+      "개발 대기",
+      "개발 중",
+      "developer"
+    ],
+    [
+      "개발 중",
+      "코드 검토 중",
+      "sync-pr"
+    ],
+    [
+      "코드 검토 중",
+      "릴리스 대기",
+      "verified squash merge"
+    ],
+    [
+      "릴리스 대기",
+      "완료",
+      "selected and release integration verified"
+    ]
   ],
-  "note": "Design blueprint only; the separately observed UI forms/workflows are documented in docs/JIRA.md. Automation hooks remain unconfigured."
+  "releaseFlow": [
+    [
+      "작성 중",
+      "후보 검증",
+      "planner selects A and C"
+    ],
+    [
+      "후보 검증",
+      "내부 검토",
+      "build-rc and draft-release"
+    ],
+    [
+      "내부 검토",
+      "고객 승인 대기",
+      "bind-approval release"
+    ],
+    [
+      "고객 승인 대기",
+      "승인 거절",
+      "native customer declined"
+    ],
+    [
+      "승인 거절",
+      "내부 검토",
+      "revise plan before a new approval"
+    ],
+    [
+      "고객 승인 대기",
+      "반영 대기",
+      "native customer approved"
+    ],
+    [
+      "반영 대기",
+      "완료",
+      "publish-release after verified Git write"
+    ]
+  ],
+  "completionDraft": {
+    "trigger": "current head independently approved",
+    "key": "PR number and approved SHA",
+    "destination": "JSM internal note"
+  },
+  "slackSteps": [
+    2,
+    4,
+    10
+  ],
+  "deployment": false,
+  "configuration": {
+    "workflow": "APPLIED_AND_READ_BACK",
+    "rules": "IMPORTED_DISABLED",
+    "connectedRun": "NOT_RUN",
+    "evidence": "../evidence/service-checks.json"
+  }
 }

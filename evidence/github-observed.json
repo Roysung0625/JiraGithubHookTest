@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-15T19:46:56.708Z",
+  "mode": "PUBLIC_GET_ONLY",
+  "repository": "Roysung0625/JiraGithubHookTest",
+  "number": 1,
+  "base": "main",
+  "branch": "integration/approval-report-20261215",
+  "reviews": 0,
+  "ci": {
+    "conclusion": "success",
+    "head": "e5589d39cc0cea4391c471282427495e5feb552b",
+    "base": "9567a88046e1956cfe1fbfa18dc8b461f496e94d",
+    "testedMerge": "676ac90feb445a26a6b7c2c165930b0b44ac08fe",
+    "runId": 49631299294,
+    "attempt": 1,
+    "trusted": true,
+    "wholeCandidate": true,
+    "url": "https://github.com/Roysung0625/JiraGithubHookTest/actions/runs/49631299294"
+  },
+  "jobId": 152852805973,
+  "tests": 200,
+  "pass": 200,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "scope": "Pinned pre-miniapp evidence with matching local test names and both merge parents. Independent approval and release excluded."
+}

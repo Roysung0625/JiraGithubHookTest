@@ -6,15 +6,14 @@ import { mappedScope, assertReleaseFields } from '../lib/jira-mapping.mjs';
 import { Controller } from '../lib/controller.mjs';
 import { Jira } from '../lib/jira.mjs';
 import { Live } from '../lib/live.mjs';
-import { plain, paragraph } from '../lib/report.mjs';
+import { plain } from '../lib/report.mjs';
 import { Fake, P, NOW, sha } from './fixture.mjs';
 const mapping = JSON.parse(readFileSync('config/jira-mapping.example.json'));
 const setup = () => { const io = new Fake(); return { io, c: new Controller(io, P, () => NOW) }; };
 
-test('PR creation/synchronization upserts a draft, preserves manual additions and never merges', async () => {
-  const { io, c } = setup(); await c.syncPR(1); const id = 'POC-1/poc:draft:pr:1';
-  io.reports.get(id).content.push(paragraph('Manual draft notes')); io.prs.get(1).head = sha('f'); await c.syncPR(1);
-  assert.equal(io.reports.size, 1); assert.match(plain(io.reports.get(id)), /NOT VERIFIED/); assert.match(plain(io.reports.get(id)), /Manual draft notes/); assert.equal(io.merges, 0);
+test('PR synchronization only tracks status and never drafts or merges before approval', async () => {
+  const { io, c } = setup(); await c.syncPR(1); io.prs.get(1).head = sha('f'); await c.syncPR(1);
+  assert.equal(io.reports.size, 0); assert.equal(io.merges, 0);
 });
 test('closing a PR invalidates the approval report without recording develop integration', async () => {
   const { io, c } = setup(); await c.reviewed(1); io.prs.get(1).state = 'closed'; await c.syncPR(1);
@@ -37,9 +36,9 @@ test('mapped form changes alter the scope binding and require verified mappings'
   assert.notDeepEqual(mappedScope(scope, { customfield_10055: 'A' }, 'improvement', m), mappedScope(scope, { customfield_10055: 'B' }, 'improvement', m));
   assert.throws(() => mappedScope(scope, {}, 'improvement', { ...m, verified: false }), /NOT_VERIFIED/);
 });
-test('release form requires exact version, ordered selected keys, candidate SHA and base SHA', () => {
+test('release form requires exact version, ordered selected keys and nontechnical status labels', () => {
   const m = { ...mapping, enabled: true, verified: true }; const candidate = { version: '0.1.0', selected: ['POC-1', 'POC-3'], sha: sha('a'), base: sha('b') };
-  const fields = { customfield_10059: '0.1.0', customfield_10060: '["POC-1","POC-3"]', customfield_10061: sha('a'), customfield_10062: sha('b') };
+  const fields = { customfield_10059: '0.1.0', customfield_10060: '["POC-1","POC-3"]', customfield_10061: '반영 대상 확정', customfield_10062: '기준 확인 완료' };
   assertReleaseFields(fields, candidate, m);
   assert.throws(() => assertReleaseFields({ ...fields, customfield_10060: '["POC-1","POC-2","POC-3"]' }, candidate, m), /SELECTION_CHANGED/);
   assert.throws(() => assertReleaseFields({ ...fields, customfield_10062: sha('c') }, candidate, m), /EVIDENCE_CHANGED/);

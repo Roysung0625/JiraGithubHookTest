@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   pull_request:
-    branches: [develop, release]
+    branches: [main, develop, release]
 permissions:
   contents: read
 concurrency:
@@ -12,11 +12,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   candidate-tests:
-    if: github.event.repository.private == false
+    if: ((github.event.repository.private == false && vars.POC_PRIVATE_CODE != 'true') || (github.event.repository.private == true && vars.POC_PRIVATE_CODE == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -25,4 +25,4 @@ jobs:
           EXPECTED_TEST_SHA: ${{ github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_TEST_SHA"
       - name: Test whole candidate merge tree without secrets
-        run: node --test test/*.test.mjs sample/*.test.mjs
+        run: node --test --test-reporter=tap test/*.test.mjs sample/*.test.mjs

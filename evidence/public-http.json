@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-15T14:16:06.359Z",
+  "mode": "LOCAL_PUBLIC_HTTP",
+  "repository": "Roysung0625/JiraGithubHookTest",
+  "github": {
+    "status": 200,
+    "runId": 49546169438,
+    "head": "a9c9b1aa75823be98864190460dee3bfd9650851",
+    "conclusion": "success"
+  },
+  "slack": {
+    "method": "api.test",
+    "status": 200,
+    "ok": true
+  },
+  "jiraExecution": "NOT_RUN",
+  "slackMessage": "NOT_RUN"
+}

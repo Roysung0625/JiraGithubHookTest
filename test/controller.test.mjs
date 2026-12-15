@@ -43,12 +43,12 @@ test('moving RC SHA invalidates customer release approval', async () => { const 
 test('request scope change after candidate invalidates release', async () => { const { io, c } = setup(); await io.readyRelease(c); io.tickets.get('POC-1').scope.request = 'changed'; await assert.rejects(c.publishRelease('POC-4', 2), /RELEASE_SCOPE_CHANGED/); });
 test('release succeeds before only selected tickets complete; duplicate is safe', async () => {
   const { io, c } = setup(); await io.readyRelease(c); await c.publishRelease('POC-4', 2); await c.publishRelease('POC-4', 2);
-  assert.deepEqual(io.closed, ['POC-1', 'POC-3']); assert.equal(io.publishes, 1); assert.equal(io.sent.length, 1);
+  assert.deepEqual(io.closed, ['POC-1', 'POC-3', 'POC-4']); assert.equal(io.publishes, 1); assert.equal(io.sent.length, 1);
 });
 test('partial Jira failure resumes remaining tickets without reintegrating release', async () => {
   const { io, c } = setup(); await io.readyRelease(c); io.failClose = 'POC-3';
   await assert.rejects(c.publishRelease('POC-4', 2), /synthetic_jira_failure/); assert.equal(io.branches.get('release'), sha('e')); assert.deepEqual(io.closed, ['POC-1']);
-  io.failClose = null; await c.publishRelease('POC-4', 2); assert.equal(io.publishes, 1); assert.deepEqual(io.closed, ['POC-1', 'POC-3']);
+  io.failClose = null; await c.publishRelease('POC-4', 2); assert.equal(io.publishes, 1); assert.deepEqual(io.closed, ['POC-1', 'POC-3', 'POC-4']);
 });
 test('HTTP acceptance without Jira receipt is not service success', async () => { const { io, c } = setup(); io.noReceipt = true; await assert.rejects(c.emit('hook.smoke', 'POC-1', sha('a')), /UNCONFIRMED/); });
 test('dismissed review invalidates previous Jira report without removing manual text', async () => {

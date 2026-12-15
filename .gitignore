@@ -7,3 +7,9 @@ node_modules/
 *.token
 .local/
 test-output/
+jira-poc-disabled.json
+*.private.json
+
+approval-state/
+approval-server.json
+operator-config.json

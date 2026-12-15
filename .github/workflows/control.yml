@@ -9,7 +9,7 @@ on:
     inputs:
       action:
         type: choice
-        options: [smoke, bind-approval, prepare, sync-pr, report, merge-develop, build-rc, publish-release]
+        options: [preflight, smoke, intake, bind-approval, prepare, sync-pr, report, merge-develop, build-rc, draft-release, publish-release]
         required: true
       issueKey:
         description: Synthetic POC issue or release-request issue
@@ -30,29 +30,32 @@ on:
 permissions: {}
 concurrency:
   group: poc-controller-global
-  cancel-in-progress: false
+  queue: max
 jobs:
   control:
     if: >-
       github.repository == vars.POC_REPOSITORY &&
-      github.event.repository.private == false &&
+      ((github.event.repository.private == false && vars.POC_PRIVATE_CODE != 'true') || (github.event.repository.private == true && vars.POC_PRIVATE_CODE == 'true')) &&
       vars.POC_LIVE_ENABLED == 'true' &&
       github.ref == 'refs/heads/main'
     environment: poc-control
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
-      actions: read
+      actions: write
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
       - name: Revalidate authoritative evidence and execute one command
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          POC_PRIVATE_CODE: ${{ vars.POC_PRIVATE_CODE }}
+          POC_APPROVAL_ORIGIN: ${{ secrets.POC_APPROVAL_ORIGIN }}
+          POC_APPROVAL_KEY: ${{ secrets.POC_APPROVAL_KEY }}
           POC_LIVE_ENABLED: ${{ vars.POC_LIVE_ENABLED }}
           POC_REPOSITORY: ${{ vars.POC_REPOSITORY }}
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
@@ -60,6 +63,10 @@ jobs:
           POC_PLAN_APPROVERS_JSON: ${{ secrets.POC_PLAN_APPROVERS_JSON }}
           POC_CUSTOMER_APPROVERS_JSON: ${{ secrets.POC_CUSTOMER_APPROVERS_JSON }}
           POC_DISPATCH_ACTORS_JSON: ${{ secrets.POC_DISPATCH_ACTORS_JSON }}
+          POC_SLACK_CHANNEL: ${{ secrets.POC_SLACK_CHANNEL }}
+          POC_SETUP_JSON: ${{ secrets.POC_SETUP_JSON }}
+          POC_APP_PRIVATE_KEY: ${{ secrets.POC_APP_PRIVATE_KEY }}
+          POC_STATE_SIGNING_KEY: ${{ secrets.POC_STATE_SIGNING_KEY }}
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
           JIRA_WEBHOOK_URL: ${{ secrets.JIRA_WEBHOOK_URL }}

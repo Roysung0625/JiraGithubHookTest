@@ -1,0 +1,33 @@
+{
+  "repository": "OWNER/JiraGithubHookTest",
+  "ownerType": "User",
+  "jiraOrigin": "https://jira.example.invalid",
+  "project": "POC",
+  "nativeApprovalsVerified": false,
+  "secretEnvironmentVerified": false,
+  "slackTargetVerified": false,
+  "protectionsVerified": false,
+  "mappingVerified": false,
+  "appId": null,
+  "installationId": null,
+  "nativeStages": {
+    "plan": "내부 계획승인 대기",
+    "development": "고객 개발승인 대기",
+    "release": "고객 승인 대기"
+  },
+  "planApproverField": null,
+  "statuses": {
+    "planReview": null,
+    "branchReady": null
+  },
+  "transitions": {
+    "planReview": null,
+    "requestDevelopment": null,
+    "reviewCandidate": null,
+    "requestRelease": null,
+    "improvementDone": null,
+    "releaseDone": null,
+    "codeReview": null,
+    "releaseWaiting": null
+  }
+}

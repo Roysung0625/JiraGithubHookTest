@@ -1,0 +1,62 @@
+{
+  "mode": "LOCAL_GIT_LOOPBACK_SIMULATED_PROVIDERS",
+  "externalRequests": 0,
+  "decisions": [
+    {
+      "phase": "development",
+      "provider": "teams",
+      "decision": "decline"
+    },
+    {
+      "phase": "development",
+      "provider": "slack",
+      "decision": "approve"
+    },
+    {
+      "phase": "development",
+      "provider": "teams",
+      "decision": "approve"
+    },
+    {
+      "phase": "development",
+      "provider": "slack",
+      "decision": "approve"
+    },
+    {
+      "phase": "release",
+      "provider": "slack",
+      "decision": "decline"
+    },
+    {
+      "phase": "release",
+      "provider": "teams",
+      "decision": "approve"
+    }
+  ],
+  "jiraDecisions": 6,
+  "ignoredSecondResponses": 6,
+  "localCalls": 22,
+  "privateFieldsExposed": 0,
+  "portalRemoteLinks": 0,
+  "sent": 12,
+  "edited": 12,
+  "health": {
+    "ready": true,
+    "pending": 0,
+    "review": 0,
+    "deliveryWarnings": 0
+  },
+  "actualInstallation": "NOT_RUN",
+  "developFiles": [
+    "A.mjs",
+    "B.mjs",
+    "C.mjs"
+  ],
+  "releaseFiles": [
+    "A.mjs",
+    "C.mjs"
+  ],
+  "candidate": "db0901a50780420a62a85ec125c93f0b26a5521a",
+  "releaseHead": "db0901a50780420a62a85ec125c93f0b26a5521a",
+  "duplicateMergeCount": 0
+}
