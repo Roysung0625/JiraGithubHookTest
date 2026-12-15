@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+
+export function summarizeTap(tap) {
+  const counts = {};
+  for (const key of ['tests','pass','fail','cancelled','skipped','todo']) {
+    const matches = [...tap.matchAll(new RegExp('^# ' + key + ' (\\d+)\\r?$','gm'))];
+    assert.equal(matches.length,1,'TAP_COUNT_MISSING_OR_DUPLICATE');
+    counts[key] = Number(matches[0][1]);
+  }
+  assert.ok(counts.tests > 0 && counts.pass === counts.tests &&
+    !(counts.fail || counts.cancelled || counts.skipped || counts.todo),'TAP_INCOMPLETE');
+  return counts;
+}
+
+export function verifyScenario(d) {
+  assert.equal(d.mode,'LOCAL_GIT_SIMULATED_SERVICES');
+  assert.equal(d.networkRequests,0);
+  assert.deepEqual(d.selected,['POC-101','POC-103']);
+  assert.deepEqual(d.done,[...d.selected,'POC-104']);
+  assert.equal(d.unselectedStatus,'릴리스 대기');
+  assert.deepEqual(d.developFiles,['A.mjs','B.mjs','C.mjs']);
+  assert.deepEqual(d.releaseFiles,['A.mjs','C.mjs']);
+  assert.match(d.releaseBase,/^[0-9a-f]{40}$/);
+  assert.match(d.candidate,/^[0-9a-f]{40}$/);
+  assert.equal(d.releaseHead,d.candidate);
+  assert.notEqual(d.releaseBase,d.candidate);
+  assert.equal(d.selectedCommitCount,2);
+  assert.equal(d.blockedBeforeApproval,true);
+  assert.equal(d.blockedOnDecline,true);
+  assert.equal(d.duplicateMergeCount,0);
+  assert.deepEqual(d.slack.map(a=>a.step),[2,4,2,4,2,4,10]);
+  assert.match(d.approvedDraft,/PR 승인 완료 \/ 통합 대기/);
+  assert.match(d.approvalPlan,/전체 시험 통과/);
+  assert.ok(d.selected.every(k=>d.approvalPlan.includes(k)));
+  assert.doesNotMatch(d.approvalPlan,/POC-102/);
+  assert.match(d.finalReport,/담당자 수동 기록/);
+  assert.match(d.finalReport,/release 0\.1\.0 integrated/);
+  assert.equal(d.stages.length,10);
+  assert.ok(d.stages.every(({step,result},i)=>step===i+1 && result==='PASS'));
+}
+
+export function scenarioSummary(d) {
+  verifyScenario(d);
+  const block = text => text.split(/\r?\n/).map(line=>('    '+line).trimEnd());
+  return [
+    '## Jira와 GitHub 연동 합성 시험', '',
+    '가상 역할로 승인·반려를 시험했습니다. 실제 고객 승인, Jira 기록, Slack 발송은 이 실행에 포함되지 않습니다.',
+    '로컬 Git에서 10단계를 통과했습니다. 승인 전 반영과 고객 반려 후 개발을 차단했습니다.', '',
+    '| 구분 | 결과 |', '| --- | --- |',
+    `| develop | ${d.developFiles.join(', ')} |`,
+    `| release | ${d.releaseFiles.join(', ')} |`,
+    `| B 제외 후 상태 | ${d.unselectedStatus} |`,
+    `| 선택 후보와 release의 동일 SHA | ${d.releaseHead} |`,
+    `| 모의 Slack 알림 | 접수 3건 · 브랜치 3건 · 최종 1건 |`,
+    '', '### PR 승인 직후의 내부 완료보고 예시', '',
+    ...block(d.approvedDraft), '', '### A와 C만 포함한 릴리스 승인안 예시', '',
+    ...block(d.approvalPlan), ''
+  ].join('\n');
+}

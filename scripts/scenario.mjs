@@ -11,7 +11,8 @@ import { JiraFixture } from '../test/scenario/jira.mjs';
 
 const options = { repository:'example/JiraGithubHookTest', jiraOrigin:'https://demo' + '.atlassian.net', project:'POC',
   secretEnvironmentVerified:true, slackTargetVerified:true, protectionsVerified:true, nativeApprovalsVerified:true,
-  mappingVerified:true, appId:17, installationId:42, transitions:{codeReview:'71',releaseWaiting:'72',improvementDone:'73', releaseDone:'74'} };
+  mappingVerified:true, appId:17, installationId:42, statuses:{planReview:'10098',branchReady:'10099'},
+  transitions:{planReview:'75',requestDevelopment:'76',reviewCandidate:'77',requestRelease:'78',codeReview:'71',releaseWaiting:'72',improvementDone:'73', releaseDone:'74'} };
 const env = {
   GITHUB_REPOSITORY:options.repository, GITHUB_REF:'refs/heads/main', GITHUB_WORKFLOW_REF:options.repository + '/.github/workflows/control.yml@refs/heads/main',
   GITHUB_RUN_ID:'513', GITHUB_TOKEN:'test', POC_REPOSITORY:options.repository, POC_SLACK_CHANNEL:'CTESTONLY',
@@ -67,10 +68,14 @@ try {
     issue.plans.push({ id:'1', public:false, created:{epochMillis:time()}, author:{accountId:'planner'},
       body:'내부 개발 계획 초안\n예시 기능과 경계값을 검증합니다.' });
     await send('bind-approval',key,'plan');
+    assert.equal(issue.fields.status.id,'10098');
+    issue.plans.push({ id:'10', public:true, created:{epochMillis:time()}, author:{accountId:'planner'},
+      body:'고객 개발계획\n' + title + ' · ' + criteria });
     await assert.rejects(send('prepare',key), /NATIVE_APPROVAL/);
     assert.equal(git.ref('feature/' + key),null);
     jira.decide(key,'plan');
     await send('prepare', key); await send('prepare', key);
+    assert.equal(issue.fields.status.id,'10029');
     assert.equal(git.ref('feature/' + key),git.ref('develop'));
     if (!index) {
       jira.decide(key,'development','declined');
@@ -81,6 +86,8 @@ try {
         body:'내부 개발 계획 초안 · 재검토\n메시지에 같은 요청 번호가 중복 표시되지 않게 검증합니다.' });
       await send('bind-approval',key,'plan');
       await assert.rejects(send('prepare',key), /NATIVE_APPROVAL/);
+      issue.plans.push({ id:'11', public:true, created:{epochMillis:time()}, author:{accountId:'planner'},
+        body:'고객 개발계획 · 수정\n' + criteria + ' 요청 번호는 한 번만 표시합니다.' });
       jira.decide(key,'plan');
       await send('prepare', key);
       blockedOnDecline = true;
@@ -111,8 +118,9 @@ try {
   const plan = await io.record(key,'candidate');
   const approvalPlan = plain(release.comments[0].body);
   assert.ok(plan.planEvidence);
-  release.fields.status.id = '10027';
+  assert.equal(release.fields.status.id, '10027');
   await send('bind-approval',key,'release');
+  assert.equal(release.fields.status.id, '10026');
   await assert.rejects(send('publish-release',key), /NATIVE_APPROVAL/);
   assert.equal(git.ref('release'),releaseBase);
   jira.decide(key,'release');

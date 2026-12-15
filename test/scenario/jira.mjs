@@ -26,6 +26,7 @@ export class JiraFixture {
   }
   decide(key, phase, decision = 'approved') {
     const issue = this.issues.get(key);
+    assert.equal(issue.fields.status.id,{plan:'10098',development:'10029',release:'10026'}[phase]);
     const created = this.time(), completed = this.time();
     issue.approvals.push({ id: String(++this.id), name: this.policy.nativeStages[phase], finalDecision: decision,
       createdDate: { epochMillis: created }, completedDate: { epochMillis: completed },
@@ -71,19 +72,27 @@ export class JiraFixture {
     const { fields, props, approvals, comments } = issue;
     if (jsm) {
       if (kind === 'approval') return Response.json(id ? approvals.find(a=>a.id === id) : { values: approvals, isLastPage: true });
-      if (kind === 'comment') return Response.json(id ? { public:false } : {values:issue.plans,isLastPage:true});
+      if (kind === 'comment' && method === 'POST') {
+        assert.equal(body.public, false);
+        assert.match(body.body, /^poc-draft-[a-f0-9]{64}$/);
+        comments.push({ id: String(++this.id), author: {accountId:'agent'}, body:adfText(body.body) });
+        return Response.json({id:comments.at(-1).id, public:false});
+      }
+      if (kind === 'comment') return Response.json(id ? { public:false } : {values:issue.plans.filter(note=>String(note.public)===url.searchParams.get('public')),isLastPage:true});
       return Response.json({ issueKey: key, requestTypeId: fields.issuetype.id, serviceDeskId: '1' });
+    }
+    if (kind === 'remotelink') {
+      const links = issue.links ??= new Map();
+      if (method === 'POST') { links.set(body.globalId, body); return Response.json({id:++this.id}); }
+      const link = links.get(url.searchParams.get('globalId'));
+      return link ? Response.json(link) : new Response(null, {status:404});
     }
     if (kind === 'properties') {
       if (method === 'PUT') { props.set(id, body); return new Response(null, {status:204}); }
       return props.has(id) ? Response.json({value:props.get(id)}) : new Response(null,{status:404});
     }
     if (kind === 'comment') {
-      if (method === 'POST') {
-        assert.equal(body.properties[0].value.internal, true);
-        comments.push({ id: String(++this.id), author: {accountId:'agent'}, body:body.body });
-        return Response.json(comments.at(-1));
-      }
+      assert.notEqual(method,'POST');
       const current = comments.find(c=>c.id === id);
       if (method === 'PUT') current.body = body.body;
       return Response.json(id ? current : { comments, total:comments.length });

@@ -25,4 +25,4 @@ jobs:
           EXPECTED_TEST_SHA: ${{ github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_TEST_SHA"
       - name: Test whole candidate merge tree without secrets
-        run: node --test test/*.test.mjs sample/*.test.mjs
+        run: node --test --test-reporter=tap test/*.test.mjs sample/*.test.mjs

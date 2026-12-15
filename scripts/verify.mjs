@@ -1,13 +1,15 @@
+import { summarizeTap, scenarioSummary } from './evidence.mjs';
 import { readdirSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 const files = ['test', 'sample'].flatMap(dir => readdirSync(dir).filter(f => f.endsWith('.test.mjs')).map(f => `${dir}/${f}`));
-const run = spawnSync(process.execPath, [...process.execArgv, '--test', ...files], { encoding: 'utf8' });
+const run = spawnSync(process.execPath, [...process.execArgv, '--test', '--test-reporter=tap', ...files], { encoding: 'utf8', maxBuffer: 4194304, timeout: 300000 });
 mkdirSync('evidence', { recursive: true });
 let tap = run.stdout + run.stderr;
 for (const path of [process.cwd().replaceAll('\\', '\\\\'), process.cwd(), process.cwd().replaceAll('\\', '/')]) tap = tap.split(path).join('<WORKSPACE>');
 writeFileSync('evidence/tests.tap', tap);
 assert.equal(run.status, 0, 'Local test suite failed. See evidence/tests.tap');
+const counts = summarizeTap(tap);
 const workflows = readdirSync('.github/workflows').map(f => readFileSync(`.github/workflows/${f}`, 'utf8'));
 for (const workflow of workflows) {
   assert.ok(!workflow.includes('self-hosted'));
@@ -24,8 +26,18 @@ assert.ok(!readFileSync('.github/workflows/review-signal.yml', 'utf8').includes(
 const policy = JSON.parse(readFileSync('config/policy.json'));
 assert.equal(policy.liveEnabled, false);
 assert.equal(policy.nativeApprovalsVerified, false);
-const demo = spawnSync(process.execPath, [...process.execArgv, 'scripts/demo.mjs'], { encoding: 'utf8' });
-assert.equal(demo.status, 0);
-writeFileSync('evidence/demo.json', demo.stdout);
-const summary = { checkedAt: new Date().toISOString(), scope: 'offline verifier only; separate Jira UI observations are in services-observed.json', node: process.version, platform: process.platform, tests: Number(run.stdout.match(/# tests (\d+)/)?.[1]), pass: Number(run.stdout.match(/# pass (\d+)/)?.[1]), fail: 0, reviewBaseline: '8adec54: 45 tests; e6468ba: 77 tests (local development references)', workflowStaticSafetyChecks: 'passed; actual hosted runs must be checked separately', gitScenario: 'actual GitOps cherryPick/publishCAS; local bare remotes; synthetic commits only', adapterScenario: 'GitHub/Jira fixture HTTP only; no service requests', serviceMutation: 'NOT RUN BY THIS VERIFIER', jiraNativeApproval: 'fixture only in code tests; actual UI approval observed separately', independentReviewer: 'NOT RUN', slackDelivery: 'NOT RUN', costIncurred: 0 };
-writeFileSync('evidence/verification.json', JSON.stringify(summary, null, 2) + '\n'); console.log(JSON.stringify(summary, null, 2));
+const demo = spawnSync(process.execPath, [...process.execArgv, 'scripts/demo.mjs'], { encoding: 'utf8', timeout: 180000 });
+assert.equal(demo.status, 0, demo.stderr);
+const scenario = JSON.parse(demo.stdout);
+const report = scenarioSummary(scenario);
+writeFileSync('evidence/demo.json', JSON.stringify(scenario,null,2)+'\n');
+writeFileSync('evidence/approval-example.md',report);
+const summary = {
+  checkedAt: new Date().toISOString(), scope: 'OFFLINE_ONLY', node: process.version, platform: process.platform, ...counts,
+  workflowStaticChecks: 'PASS', localGit: 'PASS', serviceDoubles:'PASS', networkRequests: scenario.networkRequests,
+  simulatedSteps:scenario.stages.length, selected:scenario.selected, releaseFiles:scenario.releaseFiles,
+  approvalDraft: 'SIMULATED', actualIndependentApproval:'NOT_RUN', actualHooks:'NOT_RUN',
+  jiraToSlack:'NOT_RUN', deployment:'OUT_OF_SCOPE'
+};
+writeFileSync('evidence/verification.json',JSON.stringify(summary,null,2)+'\n');
+console.log(JSON.stringify(summary,null,2));

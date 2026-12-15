@@ -1,3 +1,5 @@
+import { appendFileSync } from 'node:fs';
+import { scenarioSummary } from '../scripts/evidence.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -28,4 +30,9 @@ test('full synthetic chain invokes the real controller, local Git and offline se
   assert.ok(data.stages.every(step => step.result === 'PASS'));
   assert.ok(data.serviceCalls.jira > 100 && data.serviceCalls.github > 100);
   assert.equal(data.serviceCalls.slack, 7);
+  const summary = scenarioSummary(data);
+  if (process.env.GITHUB_ACTIONS === 'true' && process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary,'utf8');
+    console.log('Synthetic approval draft and A+C evidence written to the Actions summary');
+  }
 });

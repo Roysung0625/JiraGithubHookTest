@@ -12,7 +12,8 @@ const approval = {
   repository: 'example/JiraGithubHookTest', project: 'POC', jiraOrigin: 'https://demo' + '.atlassian.net',
   secretEnvironmentVerified: true, slackTargetVerified: true, protectionsVerified: true, nativeApprovalsVerified: true,
   mappingVerified: true, appId: 17, installationId: 42,
-  transitions: { codeReview: '71', releaseWaiting: '72', improvementDone: '73', releaseDone: '74' }
+  statuses: { planReview:'10098', branchReady:'10099' },
+  transitions: { planReview:'75', requestDevelopment:'76', reviewCandidate:'77', requestRelease:'78', codeReview: '71', releaseWaiting: '72', improvementDone: '73', releaseDone: '74' }
 };
 const env = { POC_REPOSITORY: approval.repository, JIRA_BASE_URL: approval.jiraOrigin, POC_LIVE_ENABLED: 'true',
   POC_SETUP_JSON: JSON.stringify(approval), POC_DISPATCH_ACTORS_JSON: '["operator"]' };
@@ -29,10 +30,11 @@ test('runtime approval configuration is explicit, scoped, validates roles and ke
   assert.equal(configured({ POC_LIVE_ENABLED: 'false' }).liveEnabled, false);
   assert.equal(configured({ POC_SETUP_JSON: '' }).liveEnabled, false);
   for (const patch of [{ repository: 'wrong/test' }, { jiraOrigin: 'https://example.invalid' }, { project: 'other' },
-    { transitions: { codeReview: '10032' } }, { transitions: {} }, { nativeApprovalsVerified: 'yes' },
+    { transitions: { codeReview: '10032' } }, { transitions: {} }, { statuses: {} }, { statuses: {planReview:'10027',branchReady:'10099'} }, { nativeApprovalsVerified: 'yes' },
     { trustedBranch: 'unsafe' }, { appId: '17' }]) {
     assert.throws(() => configured({ POC_SETUP_JSON: JSON.stringify({ ...approval, ...patch }) }), /SETUP_/);
   }
+  assert.throws(() => configured({POC_CUSTOMER_APPROVERS_JSON: '["client-a","client-b"]'}), /ROLE_SEPARATION/);
   assert.throws(() => configured({POC_CUSTOMER_APPROVERS_JSON: '["planner"]'}), /ROLE_SEPARATION/);
 });
 

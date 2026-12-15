@@ -1,18 +1,30 @@
 {
-  "checkedAt": "2026-10-04T07:07:01.456Z",
-  "scope": "offline verifier only; separate Jira UI observations are in services-observed.json",
+  "checkedAt": "2026-12-15T13:01:10.850Z",
+  "scope": "OFFLINE_ONLY",
   "node": "v20.20.2",
   "platform": "win32",
-  "tests": 90,
-  "pass": 90,
+  "tests": 159,
+  "pass": 159,
   "fail": 0,
-  "reviewBaseline": "8adec54: 45 tests; e6468ba: 77 tests (local development references)",
-  "workflowStaticSafetyChecks": "passed; actual hosted runs must be checked separately",
-  "gitScenario": "actual GitOps cherryPick/publishCAS; local bare remotes; synthetic commits only",
-  "adapterScenario": "GitHub/Jira fixture HTTP only; no service requests",
-  "serviceMutation": "NOT RUN BY THIS VERIFIER",
-  "jiraNativeApproval": "fixture only in code tests; actual UI approval observed separately",
-  "independentReviewer": "NOT RUN",
-  "slackDelivery": "NOT RUN",
-  "costIncurred": 0
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "workflowStaticChecks": "PASS",
+  "localGit": "PASS",
+  "serviceDoubles": "PASS",
+  "networkRequests": 0,
+  "simulatedSteps": 10,
+  "selected": [
+    "POC-101",
+    "POC-103"
+  ],
+  "releaseFiles": [
+    "A.mjs",
+    "C.mjs"
+  ],
+  "approvalDraft": "SIMULATED",
+  "actualIndependentApproval": "NOT_RUN",
+  "actualHooks": "NOT_RUN",
+  "jiraToSlack": "NOT_RUN",
+  "deployment": "OUT_OF_SCOPE"
 }

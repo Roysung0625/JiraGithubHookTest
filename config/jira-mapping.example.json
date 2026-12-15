@@ -18,6 +18,10 @@
     "release": { "draft": "10024", "candidateVerification": "10025", "internalReview": "10027", "customerApproval": "10026", "integrationPending": "10023", "declined": "10022", "done": "10007" }
   },
   "transitions": {
+    "planReview": { "id": null, "fromStatusIds": ["10027"], "targetStatusId": null },
+    "requestDevelopment": { "id": null, "fromStatusIds": [], "targetStatusId": "10029" },
+    "reviewCandidate": { "id": null, "fromStatusIds": ["10025"], "targetStatusId": "10027" },
+    "requestRelease": { "id": null, "fromStatusIds": ["10027"], "targetStatusId": "10026" },
     "improvementDone": { "id": null, "fromStatusIds": ["10033"], "targetStatusId": "10007" },
     "releaseDone": { "id": null, "fromStatusIds": ["10023"], "targetStatusId": "10007" },
     "codeReview": { "id": null, "fromStatusIds": ["10031", "10030"], "targetStatusId": "10032" },
