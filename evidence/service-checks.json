@@ -200,6 +200,18 @@
         "machineFields": "PENDING",
         "toolSourceLink": "verified separately via connector",
         "noteVisibility": "internal"
+      },
+      {
+        "key": "POC-8",
+        "scenario": "intake-only",
+        "status": "접수",
+        "approvals": 0,
+        "attachment": {
+          "bytes": 212,
+          "uploadTiming": "AFTER_REQUEST_CREATION",
+          "downloadSha256Matched": true,
+          "customerPortalSubmission": "NOT_RUN"
+        }
       }
     ],
     "workflowChanges": "APPLIED_AND_READ_BACK",
@@ -262,9 +274,9 @@
       "automaticCompletion": "NOT_RUN"
     },
     "comparison": {
-      "source": "JSM request and Jira issue read separately. Empty optional values normalized to null. Jira connector markdown escaping of array brackets removed only on selected issue keys. Empty attachments checked separately.",
-      "matched": 23,
-      "nonEmpty": 19,
+      "source": "Separate Jira issue and JSM request reads. Normalized empty optional values, selected array bracket escaping and paragraph breaks. Attachment counted separately.",
+      "matched": 28,
+      "nonEmpty": 24,
       "results": [
         {
           "key": "POC-4",
@@ -303,9 +315,19 @@
             "customfield_10060"
           ],
           "mismatches": []
+        },
+        {
+          "key": "POC-8",
+          "metadata": true,
+          "fields": 5,
+          "match": 5,
+          "populated": 5,
+          "markdownUnescaped": [],
+          "mismatches": []
         }
       ]
-    }
+    },
+    "updatedLocallyOn": "2026-12-16"
   },
   "github": {
     "sourceRepository": "existing public user repository",

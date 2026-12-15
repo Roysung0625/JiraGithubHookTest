@@ -4,7 +4,7 @@
 
 ## 조사 기준
 
-- 2026-12-15 JST에 Windows의 Node.js 20.20.2, Git 2.56.0.windows.4 환경에서 [패키지](../../package.json), [실행 진입점](../../scripts/control.mjs), [Jira](../../lib/jira.mjs), [GitHub](../../lib/github.mjs), [Git](../../lib/git-ops.mjs), 로컬 실습, 소스 전반의 마이그레이션·DDL·ORM·DB 의존성을 확인했습니다.
+- 2026-12-16 JST에 Windows의 Node.js 20.20.2, Git 2.56.0.windows.4 환경에서 [패키지](../../package.json), [실행 진입점](../../scripts/control.mjs), [Jira](../../lib/jira.mjs), [GitHub](../../lib/github.mjs), [Git](../../lib/git-ops.mjs), [승인 서버](../../miniapp/server.mjs), [파일 저장](../../miniapp/engine.mjs), 로컬 실습, 소스 전반의 마이그레이션·DDL·ORM·DB 의존성을 확인했습니다.
 - 프로젝트 관리 범위에는 업무·운영·연결 테이블, 파티션과 뷰까지 포함합니다. 생성 정의와 운영 인스턴스가 없습니다. OS 시스템 스키마, Git 내부 객체 형식과 외부 서비스의 비공개 스키마를 제외합니다.
 - 시험의 Map, JSON 파일, Jira 이슈 속성은 테이블로 집계하지 않습니다. 실제 운영 DB와 소스 간 비교는 해당하지 않습니다.
 
@@ -24,7 +24,11 @@
 | Jira 후보·완료 기록 | `poc.candidate`, `poc.snapshot-<SHA>`, `poc.release-intent`, `poc.release-integrated`, `poc.release` | 후보와 티켓별 보고서를 나누어 저장합니다. 속성당 32,768바이트를 넘으면 쓰기를 중단합니다. |
 | Jira 알림 기록 | `pocPending`, `pocSlackLast`, `poc.receipt-<eventId>` | 대상 채널, 임의 확인값과 응답 시각을 재확인합니다. 성공 기록으로 권한을 부여하지 않습니다. |
 | Git 및 GitHub | 브랜치 참조, 커밋, PR, 리뷰, CI 실행과 검증 SHA | 실제 release 이력 확인이 완료의 선행 조건입니다. |
+| 승인 앱의 `approval-state/ledger.json` | 요청 키·단계·JSM 승인 ID가 같은 요청 한 건의 개요, 기한, 대상 계정 조합의 해시, 응답, 채널별 수신증, 표시 상태와 버튼 생성용 난수 | 단일 프로세스만 쓰며 처리 결정 전과 전송 시도 전에 동기 저장합니다. API 토큰과 원본 버튼 값은 저장하지 않습니다. |
+| 승인 앱의 `approval-state/writer.lock` | 실행 중인 기록 작성자의 프로세스 ID | 정상 중지 때 해제합니다. 강제 종료 뒤 기존 프로세스 종료와 처리 중인 결정의 Jira 원본을 확인합니다. |
 | 로컬 실습과 결과 | 임시 bare 저장소, 가상 API 메모리, [증거 파일](../../evidence/demo.json) | 임시 저장소는 종료 시 정리합니다. 저장된 시험 산출물은 재검증 때 갱신합니다. |
+
+승인 앱은 비공개 설정과 같은 폴더에 있는 `approval-state`에 새 파일을 쓰고 동기화한 뒤 교체합니다. 파일 전체에 HMAC을 붙입니다. 암호화, 이전 파일로의 되돌림 감지, 다중 서버 동기화, 자동 삭제 기능은 없습니다. 72시간은 버튼 유효 기간입니다. 기록은 그 이후에도 남습니다. 접근 권한과 백업·파기 기준을 별도로 정하고 진행 중인 회차의 파일이나 키를 임의로 교체하지 않습니다.
 
 서명은 상태 변조를 감지합니다. Jira 속성의 내용은 암호화되지 않으므로 비밀이나 실제 고객 정보를 넣지 않습니다. [Jira 이슈 속성 API](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-properties/)의 공개 범위와 실제 권한을 적용 전에 확인합니다.
 

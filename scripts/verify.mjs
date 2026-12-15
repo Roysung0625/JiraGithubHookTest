@@ -1,4 +1,5 @@
-import { summarizeTap, scenarioSummary } from './evidence.mjs';
+import { buildPreview } from '../miniapp/preview.mjs';
+import { summarizeTap, scenarioSummary, verifyCardScenario } from './evidence.mjs';
 import { readdirSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -32,11 +33,22 @@ const scenario = JSON.parse(demo.stdout);
 const report = scenarioSummary(scenario);
 writeFileSync('evidence/demo.json', JSON.stringify(scenario,null,2)+'\n');
 writeFileSync('evidence/approval-example.md',report);
+const simulated = spawnSync(process.execPath,[...process.execArgv,'scripts/scenario.mjs','--cards'],
+  {encoding:'utf8',timeout:180000});
+assert.equal(simulated.status,0,simulated.stderr);
+const second=JSON.parse(simulated.stdout);
+verifyCardScenario(second);
+assert.equal(second.releaseHead,scenario.releaseHead);
+writeFileSync('evidence/approval-cards.json',JSON.stringify({mode:second.mode,externalRequests:second.externalRequests,
+  ...second.cards,developFiles:second.developFiles,releaseFiles:second.releaseFiles,
+  candidate:second.candidate,releaseHead:second.releaseHead,duplicateMergeCount:second.duplicateMergeCount},null,2)+'\n');
+writeFileSync('evidence/approval-preview.html',buildPreview());
 const summary = {
   checkedAt: new Date().toISOString(), scope: 'OFFLINE_ONLY', node: process.version, platform: process.platform, ...counts,
   workflowStaticChecks: 'PASS', localGit: 'PASS', serviceDoubles:'PASS', networkRequests: scenario.networkRequests,
   simulatedSteps:scenario.stages.length, selected:scenario.selected, releaseFiles:scenario.releaseFiles,
   approvalDraft: 'SIMULATED', actualIndependentApproval:'NOT_RUN', actualHooks:'NOT_RUN',
+  approvalCards:'LOCAL_LOOPBACK_ONLY',installedApps:'NOT_RUN',externalCustomerDecision:'NOT_RUN',
   jiraToSlack:'NOT_RUN', deployment:'OUT_OF_SCOPE'
 };
 writeFileSync('evidence/verification.json',JSON.stringify(summary,null,2)+'\n');

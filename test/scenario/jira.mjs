@@ -96,6 +96,11 @@ export class JiraFixture {
     }
     if (kind === 'comment') {
       assert.notEqual(method,'POST');
+      const plan=issue.plans.find(p=>p.id===id && p.public===true);
+      if (plan && method==='GET' && !comments.some(c=>c.id===id)) return Response.json({
+        id:plan.wrongId?'9999':id,author:plan.otherAuthor?{accountId:'other'}:plan.author,
+        body:plan.adf??adfText(plan.body)
+      });
       const current = comments.find(c=>c.id === id);
       if (method === 'PUT') current.body = body.body;
       return Response.json(id ? current : { comments, total:comments.length });

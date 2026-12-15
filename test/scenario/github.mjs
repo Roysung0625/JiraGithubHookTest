@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 export class GitHubFixture {
   constructor(policy, local) {
-    this.policy = policy; this.git = local; this.repo = { full_name: policy.repository, private: false };
+    this.policy = policy; this.git = local; this.repo = { full_name: policy.repository, private: !!policy.privateCode, visibility: policy.privateCode?'private':'public' };
     this.prs = new Map(); this.reviews = new Map(); this.runs = new Map(); this.checks = new Map();
     this.signals = new Map(); this.statuses = []; this.merges = 0;
   }
@@ -51,6 +51,7 @@ export class GitHubFixture {
     if (path.startsWith('/app/installations/')) return json({token:'synthetic-installation'});
     if (path === '/installation/token') return new Response(null,{status:204});
     if (path === '') return json({ ...this.repo, default_branch:'main', allow_squash_merge:true, owner:{type:'User'} });
+    if (path==='/collaborators/demo-customer/permission') return json({user:{login:'demo-customer'},permission:'none',role_name:'none'});
     if (path.endsWith('/protection')) {
       const branch = path.split('/')[2];
       return json({ required_status_checks: { strict:true, checks:[{context:'candidate-tests',app_id:15368},

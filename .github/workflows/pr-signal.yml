@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   signal:
-    if: github.repository == vars.POC_REPOSITORY && vars.POC_LIVE_ENABLED == 'true' && github.event.repository.private == false
+    if: github.repository == vars.POC_REPOSITORY && vars.POC_LIVE_ENABLED == 'true' && ((github.event.repository.private == false && vars.POC_PRIVATE_CODE != 'true') || (github.event.repository.private == true && vars.POC_PRIVATE_CODE == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:

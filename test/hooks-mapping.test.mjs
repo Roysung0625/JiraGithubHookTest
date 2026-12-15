@@ -36,9 +36,9 @@ test('mapped form changes alter the scope binding and require verified mappings'
   assert.notDeepEqual(mappedScope(scope, { customfield_10055: 'A' }, 'improvement', m), mappedScope(scope, { customfield_10055: 'B' }, 'improvement', m));
   assert.throws(() => mappedScope(scope, {}, 'improvement', { ...m, verified: false }), /NOT_VERIFIED/);
 });
-test('release form requires exact version, ordered selected keys, candidate SHA and base SHA', () => {
+test('release form requires exact version, ordered selected keys and nontechnical status labels', () => {
   const m = { ...mapping, enabled: true, verified: true }; const candidate = { version: '0.1.0', selected: ['POC-1', 'POC-3'], sha: sha('a'), base: sha('b') };
-  const fields = { customfield_10059: '0.1.0', customfield_10060: '["POC-1","POC-3"]', customfield_10061: sha('a'), customfield_10062: sha('b') };
+  const fields = { customfield_10059: '0.1.0', customfield_10060: '["POC-1","POC-3"]', customfield_10061: '반영 대상 확정', customfield_10062: '기준 확인 완료' };
   assertReleaseFields(fields, candidate, m);
   assert.throws(() => assertReleaseFields({ ...fields, customfield_10060: '["POC-1","POC-2","POC-3"]' }, candidate, m), /SELECTION_CHANGED/);
   assert.throws(() => assertReleaseFields({ ...fields, customfield_10062: sha('c') }, candidate, m), /EVIDENCE_CHANGED/);

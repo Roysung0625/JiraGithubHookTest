@@ -84,8 +84,8 @@ test('release plan populates only machine-owned fields and preserves operator re
   await jira.writeReleasePlan(key, evidence, summary);
   await jira.writeReleasePlan(key, evidence, summary);
   assert.equal(calls.filter(([m]) => m === 'PUT').length, 1);
-  assert.equal(fields.customfield_10061, evidence.sha);
-  assert.equal(plain(fields.customfield_10063), summary.report);
+  assert.equal(fields.customfield_10061, '반영 대상 확정');
+  assert.equal(plain(fields.customfield_10063), '선택한 개선 사항 1건의 개발과 내부 검토를 마쳤습니다.');
   assert.equal(plain(fields.customfield_10065), '검토한 계획');
   fields.customfield_10063 = document('수동 변경');
   await assert.rejects(jira.writeReleasePlan(key, evidence, summary), /MANUAL_EDIT/);

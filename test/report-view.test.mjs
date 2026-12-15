@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { renderEvidence } from '../scripts/render-report.mjs';
 const read=f=>JSON.parse(readFileSync('evidence/'+f+'.json','utf8'));
-const data=()=>({demo:read('demo'),local:read('verification'),github:read('github-observed'),services:read('service-checks')});
+const data=()=>({demo:read('demo'),local:read('verification'),github:read('github-observed'),services:read('service-checks'),cards:read('approval-cards')});
 test('offline report states the evidence boundary and links the exact hosted check, with 10 traceable steps',()=>{
   const v=data(),html=renderEvidence(v);
   assert.match(html,/lang="ko"/);
@@ -36,7 +36,9 @@ test('readback and simulated decisions are clearly separated in the report',()=>
   const v=data(),html=renderEvidence(v);
   for (const phrase of ['관찰 당시 상태','규칙 7개','모두 비활성','03·09','최신 커밋','시험이 진행 중','요청 번호가 보이는','한 번만','릴리스 반려','실제 전체 경로']) assert.ok(html.includes(phrase),phrase);
   assert.ok(html.includes('시험 직후 같은 초안'));
-  assert.ok(html.includes('23개 필드'));
+  assert.ok(html.includes('28개 필드'));
+  assert.ok(html.includes('POC-8') && html.includes('212바이트'));
+  assert.ok(html.includes('approval-preview.html') && html.includes('내부 담당자용'));
   assert.ok(html.includes('실행자 확인'));
   const corrupt=data();corrupt.services.jira.comparison.results[0].match--;
   assert.throws(()=>renderEvidence(corrupt));
@@ -44,4 +46,15 @@ test('readback and simulated decisions are clearly separated in the report',()=>
   const future=data();
   future.services.jira.automationImport.enabled=1;
   assert.throws(()=>renderEvidence(future));
+});
+
+test('report separates simulated private messages from direct progress messages and rejects unsafe conclusions',()=>{
+  const html=renderEvidence(data());
+  for(const line of ['승인 카드 12건','두 번째 응답 6건','설치와 고객 클릭은 미실행']) assert.ok(html.includes(line),line);
+  for(const override of [{ignoredSecondResponses:5},{health:{ready:false}},{actualInstallation:'PASS'},{privateFieldsExposed:1},
+    {portalRemoteLinks:1},{externalRequests:1},{releaseHead:'other'},{jiraDecisions:12},{edited:11},{sent:6}]) {
+    const altered=data();
+    Object.assign(altered.cards,override);
+    assert.throws(()=>renderEvidence(altered));
+  }
 });

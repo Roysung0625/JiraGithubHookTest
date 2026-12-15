@@ -16,7 +16,7 @@ node --preserve-symlinks-main --preserve-symlinks scripts/verify.mjs
 node --preserve-symlinks-main --preserve-symlinks scripts/public-check.mjs
 ~~~
 
-`verify`는 test/와 sample/의 Node 시험, 문서·설정 검사, workflow 정적 검사와 합성 Git 시나리오를 실행합니다. [집계](../evidence/verification.json), [TAP 원본](../evidence/tests.tap), [데모 결과](../evidence/demo.json), [초안 예시](../evidence/approval-example.md)와 [단계별 보고서](../evidence/report.html)를 갱신합니다. 테스트가 실패·취소·생략됐거나 TAP 집계가 빠지면 성공 집계를 만들지 않습니다.
+`verify`는 test/와 sample/의 Node 시험, 문서·설정 검사, workflow 정적 검사와 합성 Git 시나리오를 실행합니다. [집계](../evidence/verification.json), [TAP 원본](../evidence/tests.tap), [데모 결과](../evidence/demo.json), [초안 예시](../evidence/approval-example.md)와 [단계별 보고서](../evidence/report.html), [카드 실습](../evidence/approval-preview.html), [모의 대화 응답](../evidence/approval-cards.json)을 갱신합니다. 테스트가 실패·취소·생략됐거나 TAP 집계가 빠지면 성공 집계를 만들지 않습니다.
 
 ZIP으로 받은 경우 `node scripts/public-check.mjs --archive`를 실행합니다. 기본 검사는 Git에서 관리하는 파일 및 무시되지 않은 작업 파일을 대상으로 합니다. 값 자체를 출력하지 않고 파일·종류·줄 번호만 보여줍니다. 과거의 모든 커밋을 인증하지 않습니다. `node scripts/check-docs.mjs`는 상대 링크, 대소문자, 지침과 DB 목록을 대조합니다.
 
@@ -106,3 +106,31 @@ HTTP는 모의 응답을 사용합니다. 데모의 `LOCAL_GIT_SIMULATED_SERVICE
 | 10단계 | 승인 후보와 release SHA 일치, 관련 요청과 릴리스만 완료, B 대기, Jira 발신 Slack 확인 | 승인만 있고 Git 미반영, 알림 결과 불명, 중복 통합 |
 
 재검증 시에는 당시 소스 SHA와 GitHub 실행 ID, Jira 요청 키·상태·공개 범위, Slack은 채널과 발송 시각을 기록합니다. 고객 이름과 비공개 URL이 꼭 필요하면 접근을 제한한 인수 자료에만 둡니다. 토큰은 비밀 관리 화면에만 입력하며 문서와 로그에는 남기지 않습니다. [현재 결과](STATUS.md) · [설치 절차](SETUP.md)
+
+## 7. 최고 승인자와 개인 대화 시험
+
+~~~sh
+node --test test/mini-plan.test.mjs test/mini-privacy.test.mjs test/mini-hook.test.mjs
+node --test test/mini-slack.test.mjs test/mini-teams.test.mjs test/mini-package.test.mjs
+node --test test/mini-config.test.mjs test/mini-engine.test.mjs test/mini-http.test.mjs test/mini-preview.test.mjs
+node --test test/mini-end-to-end.test.mjs
+node scripts/scenario.mjs --cards
+~~~
+
+- 한글 업무 개요, 링크와 숨은 서식 차단, 공개 저장소·코드 조회 권한 거부, 다른 계정과 조직 거부를 확인합니다.
+- 로컬 임시 서버에 본문 서명과 임시 RSA 서명을 사용합니다. 외부 API는 모두 모의 응답입니다. 동일 회차 두 채널의 반대 응답, 변경된 계획, 뒤늦은 응답, 일부 채널 실패, 만료, 재기동과 결과 불명 시 쓰기 중복을 확인합니다.
+- [고객용 파일](../evidence/approval-preview.html)은 실제 전송용 카드에서 문구를 읽어 만듭니다. 버튼 스크립트를 Node VM과 간이 화면 객체로 검증합니다. 실제 브라우저 렌더링과 Teams·Slack 클라이언트 클릭은 별도입니다.
+- 패키지를 [재생성](miniapp-package.md)하고 보안 설정을 입력하기 전 등록 파일의 의미와 권한을 확인합니다. 스키마 검사는 설치 성공을 보장하지 않습니다.
+- 실제 인수는 비공개 저장소, 포털 전용 고객, 이름이 다른 개인 계정간의 매핑, 승인 위임과 두 앱을 준비한 후 진행합니다. [설치 후 확인표](miniapp.md)에 따라 JSM 승인 이력과 양쪽의 최종 표시를 대조합니다.
+
+## 8. 워크플로 정적 검사 해석
+
+4개 YAML은 프로젝트 정적 검사와 [GitHub Actions 워크플로 스키마](https://json.schemastore.org/github-workflow.json)로 별도 확인했습니다. `actionlint` 1.7.12 원본 실행은 `control.yml`의 `concurrency.queue`를 알 수 없는 키로 한 번 보고했습니다. [GitHub의 동시 실행 문법](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency)에 따라 `queue: max`를 유지합니다. 이 진단 한 건만 제외한 재검사는 통과했습니다. 실제 보호 환경에서 작업 대기를 검증한 것은 아닙니다.
+
+## 9. 전체 소스로 선택 후보 재시험
+
+저장된 시험 기록이 최신인 원본 또는 새로 푼 소스에서 `node scripts/scenario.mjs --whole-tree`를 실행합니다. 전달본을 풀어 사용한다면 `source` 폴더에서 실행합니다. `--cards`의 서명·승인 실습을 포함하고, 임시 저장소에 기능 파일과 기능별 시험 파일을 한 쌍씩 추가합니다.
+
+[전체 소스 시험](../test/scenario/whole-tree.mjs)은 A, A·B, A·B·C, 최종 A·C 네 차례의 Git 트리를 각각 별도 폴더에서 검사합니다. 각 실행의 시험 이름 목록이 원래 목록과 선택된 기능 시험의 합집합인지 비교합니다. 마지막 회차에 B의 구현과 시험이 모두 제외되고 `fullTree.fullTestedReleaseSha`가 실제 로컬 release의 SHA와 같아야 합니다. 동시에 실행하는 짧은 CI 시험에는 이 명령을 중첩 호출하지 않습니다.
+
+실행 시간은 컴퓨터 성능에 따라 수 분이 걸립니다. 외부 네트워크와 실제 승인은 사용하지 않습니다. Git 통신은 로컬 파일만 허용하며 채널 응답은 임시 HTTP 서버에서 처리합니다. `fullTree.sourceTree`는 시작 시 임시 Git에 복사한 트리입니다. 소스 파일을 바꾸거나 증거를 다시 생성하면 트리 값이 달라집니다.

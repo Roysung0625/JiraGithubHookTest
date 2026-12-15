@@ -68,3 +68,35 @@ export function scenarioSummary(d) {
     ...block(d.approvalPlan), ''
   ].join('\n');
 }
+
+
+export function verifyCardEvidence(data,cards) {
+  assert.equal(data.mode,'LOCAL_GIT_LOOPBACK_SIMULATED_PROVIDERS');
+  assert.equal(data.externalRequests,0);
+  assert.equal(cards.sent,12);
+  assert.equal(cards.edited,12);
+  assert.equal(cards.jiraDecisions,6);
+  assert.equal(cards.ignoredSecondResponses,6);
+  assert.equal(cards.privateFieldsExposed,0);
+  assert.equal(cards.portalRemoteLinks,0);
+  assert.equal(cards.actualInstallation,'NOT_RUN');
+  assert.deepEqual(cards.health,{ready:true,pending:0,review:0,deliveryWarnings:0});
+  assert.deepEqual(cards.decisions.map(v=>[v.phase,v.provider,v.decision]),[
+    ['development','teams','decline'],['development','slack','approve'],
+    ['development','teams','approve'],['development','slack','approve'],
+    ['release','slack','decline'],['release','teams','approve']
+  ]);
+  assert.ok(cards.localCalls>=18);
+  assert.deepEqual(data.releaseFiles,['A.mjs','C.mjs']);
+  assert.deepEqual(data.developFiles,['A.mjs','B.mjs','C.mjs']);
+  assert.equal(data.candidate,data.releaseHead);
+  assert.equal(data.duplicateMergeCount,0);
+}
+
+export function verifyCardScenario(data) {
+  verifyCardEvidence(data,data.cards);
+  assert.ok(data.blockedOnDecline && data.blockedOnReleaseDecline && data.blockedBeforeApproval);
+  assert.equal(data.stages.length,10);
+  assert.ok(data.stages.every(({step,result},i)=>step===i+1 && result==='PASS'));
+  assert.deepEqual(data.slack.map(a=>a.step),[2,4,2,4,2,4,10]);
+}

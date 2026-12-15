@@ -91,3 +91,16 @@ test('manual preflight reaches the read-only Jira probe and never issues a live 
   assert.equal(probes,1);
   assert.match(readFileSync('.github/workflows/control.yml','utf8'),/options: \[preflight,/);
 });
+
+test('the optional signed channel must be configured completely and only in verified private mode',()=>{
+  const privateEnv={...env,POC_PRIVATE_CODE:'true',POC_SETUP_JSON:JSON.stringify({...options,
+    privateCode:true,customerHasNoGithubAccount:true,customerPortalOnlyVerified:true})};
+  const configured={...privateEnv,POC_APPROVAL_ORIGIN:'https://example.invalid',POC_APPROVAL_KEY:'b'.repeat(64)};
+  assert.equal(auditSettings(P,mapping,configured).readyForRemoteCheck,true);
+  for(const change of [{POC_APPROVAL_ORIGIN:''},{POC_APPROVAL_KEY:''},{POC_APPROVAL_ORIGIN:'http://example.invalid'},
+    {POC_APPROVAL_KEY:'bad'},{POC_PRIVATE_CODE:'false'},{POC_STATE_SIGNING_KEY:configured.POC_APPROVAL_KEY}]) {
+    const result=auditSettings(P,mapping,{...configured,...change});
+    assert.equal(result.readyForRemoteCheck,false);
+    assert.ok(!JSON.stringify(result).includes(configured.POC_APPROVAL_KEY));
+  }
+});

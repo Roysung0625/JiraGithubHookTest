@@ -20,7 +20,7 @@ const patterns = {
 const findings = [];
 for (const file of [...new Set(files)]) {
   if (!existsSync(file) || !lstatSync(file).isFile()) continue;
-  if (/^(?:\.env(?!\.example$)|.*\.(?:pem|token|key)$|.*\.private\.json$|jira-poc-disabled\.json$)/i.test(file)) {
+  if (/(?:^|\/)(?:approval-state\/|approval-server\.json$|operator-config\.json$)/i.test(file) || /^(?:\.env(?!\.example$)|.*\.(?:pem|token|key)$|.*\.private\.json$|jira-poc-disabled\.json$)/i.test(file)) {
     findings.push({file,category:'unexpectedPrivateFile'});
     continue;
   }

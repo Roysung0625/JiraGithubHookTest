@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   candidate-tests:
-    if: github.event.repository.private == false
+    if: ((github.event.repository.private == false && vars.POC_PRIVATE_CODE != 'true') || (github.event.repository.private == true && vars.POC_PRIVATE_CODE == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

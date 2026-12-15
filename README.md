@@ -4,17 +4,26 @@ Jira Service Management에 접수된 개선 요청을 GitHub에서 개발하고,
 
 [검증 보고서 내려받기](evidence/report.html) · [검증 현황](docs/STATUS.md) · [완료보고 예시](evidence/approval-example.md) · [10단계 실습](docs/tutorial.md) · [문서 목록](docs/README.md)
 
+## 고객 승인 미니앱
+
+같은 고객이 개발 전과 최종 반영 전에 **Teams 또는 Slack에서 ‘승인하시겠습니까?’에 예·아니오로 답합니다.** 먼저 접수한 한 건만 처리하고 Jira에서 확인한 결과로 양쪽 카드를 갱신합니다. 제목·개요·영향·일정과 최종 복구 안내만 고객에게 보입니다. 코드, PR, 커밋과 상세 보고서는 내부에 둡니다.
+
+[예·아니오 실습 내려받기](evidence/approval-preview.html) · [설치와 운영](docs/miniapp.md) · [패키지 만들기](docs/miniapp-package.md) · [모의 응답 기록](evidence/approval-cards.json)
+
+현재 공개 저장소에는 합성 자료만 있습니다. **코드 접근을 차단하려면 별도 비공개 저장소와 고객 권한 점검이 필요합니다.** 앱은 로컬에서 검증했습니다. 설치용 예시는 가상 주소와 ID를 사용합니다.
+
 ## 로컬에서 시작하기
 
 저장소 루트에서 Node.js 20.20 이상과 Git을 사용합니다. 별도 패키지 설치 없이 실행됩니다.
 
 ~~~sh
 node scripts/demo.mjs
+node scripts/scenario.mjs --cards
 node scripts/test.mjs
 node scripts/verify.mjs
 ~~~
 
-실습은 임시 Git 저장소에서 A·B·C를 개발한 뒤 A·C만 선택해 릴리스합니다. 외부 서비스와 승인자는 모의 응답으로 대체합니다. `LOCAL_GIT_SIMULATED_SERVICES`와 `networkRequests: 0`을 확인하세요.
+실습은 임시 Git 저장소에서 A·B·C를 개발한 뒤 A·C만 선택해 릴리스합니다. 외부 서비스와 승인자는 모의 응답으로 대체합니다. 기본 실습의 `networkRequests: 0`과 카드 실습의 `externalRequests: 0`을 확인하세요. 후자는 같은 컴퓨터의 임시 HTTP 서버를 사용합니다.
 
 ## 실제 서비스 연결
 

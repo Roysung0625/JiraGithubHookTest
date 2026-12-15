@@ -11,6 +11,8 @@ const read = f => readFileSync(f,'utf8');
 const docs = [...files].filter(f=>f.endsWith('.md'));
 const errors = [];
 for (const f of ['AGENTS.md','README.md','docs/README.md','docs/architecture.md','docs/SETUP.md','docs/JIRA.md',
+  'docs/miniapp.md','docs/miniapp-package.md','docs/miniapp-teams.md','docs/miniapp-slack.md',
+  'config/approval-server.example.json','config/approval-development.example.txt','config/approval-release.example.txt',
   'docs/STATUS.md','docs/REPRODUCE.md','docs/project-guidelines.md','docs/database/index.md','docs/tutorial.md']) {
   if (!files.has(f)) errors.push('missing '+f);
 }
@@ -35,7 +37,7 @@ if (files.has(idFile)) {
 const tables = new Set();
 for (const file of files) {
   if (/\.sql$|(?:^|\/)migrations?\/|\.sqlite3?$|\.prisma$|\.db$/i.test(file)) errors.push('review database file '+file);
-  if (/^(?:lib|sample|scripts)\/.*\.mjs$/.test(file) && file!=='scripts/check-docs.mjs') {
+  if (/^(?:lib|sample|scripts|miniapp)\/.*\.mjs$/.test(file) && file!=='scripts/check-docs.mjs') {
     const src=read(file);
     for (const [,table] of src.matchAll(/\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([\w.]+)/gi)) tables.add(table);
     if (/['"](?:node:sqlite|better-sqlite3|sqlite3|pg|mysql2?|prisma|sequelize|knex|mongodb)['"]/.test(src)) errors.push('review DB adapter '+file);

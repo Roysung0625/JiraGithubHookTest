@@ -45,7 +45,7 @@
   "blockedOnDecline": true,
   "duplicateMergeCount": 0,
   "serviceCalls": {
-    "jira": 1393,
+    "jira": 1475,
     "github": 324,
     "slack": 7
   },

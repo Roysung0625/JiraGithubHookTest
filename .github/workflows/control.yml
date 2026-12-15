@@ -35,7 +35,7 @@ jobs:
   control:
     if: >-
       github.repository == vars.POC_REPOSITORY &&
-      github.event.repository.private == false &&
+      ((github.event.repository.private == false && vars.POC_PRIVATE_CODE != 'true') || (github.event.repository.private == true && vars.POC_PRIVATE_CODE == 'true')) &&
       vars.POC_LIVE_ENABLED == 'true' &&
       github.ref == 'refs/heads/main'
     environment: poc-control
@@ -53,6 +53,9 @@ jobs:
       - name: Revalidate authoritative evidence and execute one command
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          POC_PRIVATE_CODE: ${{ vars.POC_PRIVATE_CODE }}
+          POC_APPROVAL_ORIGIN: ${{ secrets.POC_APPROVAL_ORIGIN }}
+          POC_APPROVAL_KEY: ${{ secrets.POC_APPROVAL_KEY }}
           POC_LIVE_ENABLED: ${{ vars.POC_LIVE_ENABLED }}
           POC_REPOSITORY: ${{ vars.POC_REPOSITORY }}
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}

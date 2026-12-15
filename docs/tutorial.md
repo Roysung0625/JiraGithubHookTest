@@ -85,6 +85,23 @@ node --test test/review-regressions.test.mjs test/automation.test.mjs
 | release 통합 직후 Jira가 응답하지 않으면 어떻게 되나요 | 통합 기록과 Git 이력을 재확인하고 아직 끝나지 않은 Jira 처리만 재개합니다. |
 | Slack 응답이 늦으면 바로 다시 보내도 되나요 | Jira 감사 기록과 대상 채널을 먼저 확인합니다. 확인값이 없는 모호한 상태는 자동 재전송을 차단합니다. |
 
-## 6. 실제 서비스에서 시험할 때
+## 6. 코드 없이 최고 승인자 역할 해 보기
+
+1. [고객 승인 실습](../evidence/approval-preview.html)을 내려받아 엽니다. **개발계획**을 선택하고 영향을 읽은 뒤 Teams에서 **아니오**를 누릅니다. Slack 카드의 버튼도 사라지고 계획 보완 상태가 됩니다.
+2. **다시 선택**을 누르고 Slack에서 **예**를 누릅니다. 두 곳 모두 개발 대기로 이어집니다. 실제 재승인은 보완한 계획으로 새 회차를 열어야 합니다.
+3. **최종 반영**으로 이동합니다. 두 건의 검토 결과와 시험 통과, 복구 방법이 포함됩니다. 한쪽에서 답한 뒤 다시 개발계획을 열어 앞선 선택이 유지되는지 봅니다.
+4. 개발자가 볼 수 있는 [초안 예시](../evidence/approval-example.md)와 나란히 비교합니다. 고객 카드에는 파일 경로·PR 주소·커밋·코드가 없습니다. 공개 시험 저장소이므로 카드와 별개로 이 예시 자체는 누구나 볼 수 있습니다.
+
+~~~sh
+node miniapp/check-plan.mjs development config/approval-development.example.txt
+node miniapp/check-plan.mjs release config/approval-release.example.txt
+node scripts/scenario.mjs --cards
+~~~
+
+첫 두 명령은 Jira에 글을 게시하지 않습니다. [개발계획 예시](../config/approval-development.example.txt)를 별도 파일로 복사하고 개요에 기술 링크를 넣어 다시 검사합니다. `OVERVIEW_BUSINESS_TEXT_REQUIRED`로 차단되며 본문을 출력하지 않습니다.
+
+마지막 명령의 [검증 결과](../evidence/approval-cards.json)에서 발송 12건, 갱신 12건, 결정 6건, 두 번째 응답 무시 6건을 찾으세요. A의 개발계획이 반려된 뒤 다시 승인되고 B와 C가 각각 승인됩니다. 최종 A·C 묶음도 반려와 재승인을 거쳐 총 6회입니다. 개발계획을 승인한 B가 최종 반영되지 않은 이유는 최종 선택 대상에 B가 없기 때문입니다. 자세한 연결 방법은 [미니앱 실습과 설치](miniapp.md)를 따릅니다.
+
+## 7. 실제 서비스에서 시험할 때
 
 [실서비스 검증 기록](STATUS.md)에서 현재 한계를 확인합니다. [설정 절차](SETUP.md)에 따라 서로 다른 역할로 Jira 승인, 실제 PR 리뷰, Actions 로그, Jira 내부 초안과 Slack 수신을 연결해야 합니다. [검증 절차](REPRODUCE.md)의 증거표를 사용하세요. [직접 실행 코드](../scripts/scenario.mjs)에서는 가상 사용자가 어떤 순서로 동작했는지 확인할 수 있습니다.

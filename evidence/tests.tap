@@ -2,1009 +2,1561 @@ TAP version 13
 # Subtest: A fictional receipt
 ok 1 - A fictional receipt
   ---
-  duration_ms: 1.3455
+  duration_ms: 4.6877
   ...
 # Subtest: B fictional priority
 ok 2 - B fictional priority
   ---
-  duration_ms: 0.1774
+  duration_ms: 0.1461
   ...
 # Subtest: C fictional estimate
 ok 3 - C fictional estimate
   ---
-  duration_ms: 0.4644
+  duration_ms: 0.3396
   ...
 # Subtest: fixture has exactly A/B/C
 ok 4 - fixture has exactly A/B/C
   ---
-  duration_ms: 0.7139
+  duration_ms: 0.7255
   ...
 # Subtest: HTTP credentials cannot follow redirects or cross origins
 ok 5 - HTTP credentials cannot follow redirects or cross origins
   ---
-  duration_ms: 27.9029
+  duration_ms: 24.1974
   ...
 # Subtest: HTTP failure excludes raw body and secrets from error
 ok 6 - HTTP failure excludes raw body and secrets from error
   ---
-  duration_ms: 0.4999
+  duration_ms: 0.366
   ...
 # Subtest: live integration defaults disabled before any network request
 ok 7 - live integration defaults disabled before any network request
   ---
-  duration_ms: 0.4882
+  duration_ms: 0.4564
   ...
 # Subtest: live privilege cannot run from an integration or PR branch
 ok 8 - live privilege cannot run from an integration or PR branch
   ---
-  duration_ms: 0.259
+  duration_ms: 0.3718
   ...
 # Subtest: Jira property write is scoped to POC and fixed property keys
 ok 9 - Jira property write is scoped to POC and fixed property keys
   ---
-  duration_ms: 0.4268
+  duration_ms: 0.4076
   ...
 # Subtest: public organization is permitted only for the configured owner and never for a different or private target
 ok 10 - public organization is permitted only for the configured owner and never for a different or private target
   ---
-  duration_ms: 33.3878
+  duration_ms: 41.8318
   ...
 # Subtest: PR approval text states pending integration and lists each acceptance criterion and the approved scope
 ok 11 - PR approval text states pending integration and lists each acceptance criterion and the approved scope
   ---
-  duration_ms: 4.0004
+  duration_ms: 3.1781
   ...
 # Subtest: integration cannot silently replace an older ticket PR or use a second PR for the same request
 ok 12 - integration cannot silently replace an older ticket PR or use a second PR for the same request
   ---
-  duration_ms: 2.0589
+  duration_ms: 1.8185
   ...
 # Subtest: branch and develop results produce Jira links and recover them after a partial failure
 ok 13 - branch and develop results produce Jira links and recover them after a partial failure
   ---
-  duration_ms: 3.7405
+  duration_ms: 4.7158
   ...
 # Subtest: record a sanitized internal failure for an RC conflict or test failure without marking a release
 ok 14 - record a sanitized internal failure for an RC conflict or test failure without marking a release
   ---
-  duration_ms: 5.706
+  duration_ms: 4.6505
   ...
 # Subtest: a hand-edited customer summary is preserved and requires a separately confirmed scope before release
 ok 15 - a hand-edited customer summary is preserved and requires a separately confirmed scope before release
   ---
-  duration_ms: 7.0514
+  duration_ms: 5.0182
   ...
 # Subtest: release denial and stale release test after intent creation cause no push or success status
 ok 16 - release denial and stale release test after intent creation cause no push or success status
   ---
-  duration_ms: 16.871
+  duration_ms: 14.9388
   ...
 # Subtest: JSM optional fields omitted by the portal are allowed and inline ADF stays contiguous
 ok 17 - JSM optional fields omitted by the portal are allowed and inline ADF stays contiguous
   ---
-  duration_ms: 1.7725
+  duration_ms: 1.7978
   ...
 # Subtest: opening a PR sets review status but no completion draft exists until an independent approval
 ok 18 - opening a PR sets review status but no completion draft exists until an independent approval
   ---
-  duration_ms: 3.9185
+  duration_ms: 3.8044
   ...
 # Subtest: approved draft identifies PR, change, acceptance, review, tested code and work still outstanding
 ok 19 - approved draft identifies PR, change, acceptance, review, tested code and work still outstanding
   ---
-  duration_ms: 2.0496
+  duration_ms: 1.8684
   ...
 # Subtest: a green-looking untrusted job cannot be printed as verified in the completion draft
 ok 20 - a green-looking untrusted job cannot be printed as verified in the completion draft
   ---
-  duration_ms: 2.1509
+  duration_ms: 3.8387
   ...
 # Subtest: a new commit during the evidence read must not receive an approved report
 ok 21 - a new commit during the evidence read must not receive an approved report
   ---
-  duration_ms: 0.5852
+  duration_ms: 1.421
   ...
 # Subtest: a retracted review while tests load is not used for a draft
 ok 22 - a retracted review while tests load is not used for a draft
   ---
-  duration_ms: 2.6235
+  duration_ms: 0.562
   ...
 # Subtest: receipt uses a per-event challenge, exact channel and Slack ts, with no auth token in Jira
 ok 23 - receipt uses a per-event challenge, exact channel and Slack ts, with no auth token in Jira
   ---
-  duration_ms: 38.3846
+  duration_ms: 36.1413
   ...
 # Subtest: an ambiguous delivery cannot be retried blindly, even after a different event is processed
 ok 24 - an ambiguous delivery cannot be retried blindly, even after a different event is processed
   ---
-  duration_ms: 10.8014
+  duration_ms: 17.2557
   ...
 # Subtest: unknown webhook path, host, explicit port or query sends no notification
 ok 25 - unknown webhook path, host, explicit port or query sends no notification
   ---
-  duration_ms: 0.8114
+  duration_ms: 0.7709
   ...
 # Subtest: disabled Jira import template posts only accepted commands to known endpoints and records Slack success after readback
 ok 26 - disabled Jira import template posts only accepted commands to known endpoints and records Slack success after readback
   ---
-  duration_ms: 5.338
+  duration_ms: 6.9892
   ...
 # Subtest: manual dispatch is stopped for a different initiating user before the GitHub request
 ok 27 - manual dispatch is stopped for a different initiating user before the GitHub request
   ---
-  duration_ms: 19.1559
+  duration_ms: 15.8854
   ...
 # Subtest: optional Jira connectivity check reads one fixed GitHub Actions record and pings Slack api.test without user data
 ok 28 - optional Jira connectivity check reads one fixed GitHub Actions record and pings Slack api.test without user data
   ---
-  duration_ms: 0.8733
+  duration_ms: 0.9155
   ...
 # Subtest: public probe mirrors the two empty requests and never sends a token, ticket or message
 ok 29 - public probe mirrors the two empty requests and never sends a token, ticket or message
   ---
-  duration_ms: 35.2289
+  duration_ms: 30.4498
   ...
 # Subtest: probe stops on a different run, SHA, failed result or unsuccessful HTTP response
 ok 30 - probe stops on a different run, SHA, failed result or unsuccessful HTTP response
   ---
-  duration_ms: 3.203
+  duration_ms: 2.1544
   ...
 # Subtest: Slack HTTP 200 with false or string ok fails and response text stays private
 ok 31 - Slack HTTP 200 with false or string ok fails and response text stays private
   ---
-  duration_ms: 2.8718
+  duration_ms: 2.2668
   ...
 # Subtest: invalid URL inputs fail before any connection
 ok 32 - invalid URL inputs fail before any connection
   ---
-  duration_ms: 0.6015
+  duration_ms: 0.5118
   ...
 # Subtest: branch creation follows plan approval and is idempotent
 ok 33 - branch creation follows plan approval and is idempotent
   ---
-  duration_ms: 7.1895
+  duration_ms: 4.3383
   ...
 # Subtest: missing plan approval has no branch side effect
 ok 34 - missing plan approval has no branch side effect
   ---
-  duration_ms: 2.3071
+  duration_ms: 0.7553
   ...
 # Subtest: branch collision cannot overwrite other work
 ok 35 - branch collision cannot overwrite other work
   ---
-  duration_ms: 0.4027
+  duration_ms: 0.3542
   ...
 # Subtest: customer development rejection prevents report and merge
 ok 36 - customer development rejection prevents report and merge
   ---
-  duration_ms: 3.6175
+  duration_ms: 1.2501
   ...
 # Subtest: PR+SHA report upsert preserves manual ADF content
 ok 37 - PR+SHA report upsert preserves manual ADF content
   ---
-  duration_ms: 2.781
+  duration_ms: 2.7143
   ...
 # Subtest: failed test is reported truthfully and blocks develop
 ok 38 - failed test is reported truthfully and blocks develop
   ---
-  duration_ms: 1.7418
+  duration_ms: 2.2913
   ...
 # Subtest: squash develop merge readback, report update and retry do not merge twice
 ok 39 - squash develop merge readback, report update and retry do not merge twice
   ---
-  duration_ms: 2.9639
+  duration_ms: 3.6598
   ...
 # Subtest: base change during develop gate prevents integration
 ok 40 - base change during develop gate prevents integration
   ---
-  duration_ms: 1.4563
+  duration_ms: 1.1007
   ...
 # Subtest: untracked already-merged PR cannot fabricate recovery evidence
 ok 41 - untracked already-merged PR cannot fabricate recovery evidence
   ---
-  duration_ms: 0.3866
+  duration_ms: 0.3783
   ...
 # Subtest: A/C selection cherry-picks from release and omits B
 ok 42 - A/C selection cherry-picks from release and omits B
   ---
-  duration_ms: 4.6239
+  duration_ms: 5.1677
   ...
 # Subtest: whole candidate test failure does not complete any ticket
 ok 43 - whole candidate test failure does not complete any ticket
   ---
-  duration_ms: 2.2302
+  duration_ms: 1.3629
   ...
 # Subtest: missing customer release approval blocks integration
 ok 44 - missing customer release approval blocks integration
   ---
-  duration_ms: 3.0378
+  duration_ms: 2.0863
   ...
 # Subtest: stale approval after candidate changes fails
 ok 45 - stale approval after candidate changes fails
   ---
-  duration_ms: 1.9902
+  duration_ms: 7.2847
   ...
 # Subtest: moving release base requires new candidate and approval
 ok 46 - moving release base requires new candidate and approval
   ---
-  duration_ms: 4.9895
+  duration_ms: 6.8201
   ...
 # Subtest: moving RC SHA invalidates customer release approval
 ok 47 - moving RC SHA invalidates customer release approval
   ---
-  duration_ms: 1.8415
+  duration_ms: 6.6914
   ...
 # Subtest: request scope change after candidate invalidates release
 ok 48 - request scope change after candidate invalidates release
   ---
-  duration_ms: 2.367
+  duration_ms: 3.0801
   ...
 # Subtest: release succeeds before only selected tickets complete; duplicate is safe
 ok 49 - release succeeds before only selected tickets complete; duplicate is safe
   ---
-  duration_ms: 11.7624
+  duration_ms: 5.5792
   ...
 # Subtest: partial Jira failure resumes remaining tickets without reintegrating release
 ok 50 - partial Jira failure resumes remaining tickets without reintegrating release
   ---
-  duration_ms: 9.1478
+  duration_ms: 5.6509
   ...
 # Subtest: HTTP acceptance without Jira receipt is not service success
 ok 51 - HTTP acceptance without Jira receipt is not service success
   ---
-  duration_ms: 0.4921
+  duration_ms: 0.4032
   ...
 # Subtest: dismissed review invalidates previous Jira report without removing manual text
 ok 52 - dismissed review invalidates previous Jira report without removing manual text
   ---
-  duration_ms: 0.9736
+  duration_ms: 1.7673
   ...
 # Subtest: compare-and-swap failure leaves Jira tickets open
 ok 53 - compare-and-swap failure leaves Jira tickets open
   ---
-  duration_ms: 4.7215
+  duration_ms: 10.3523
   ...
 # Subtest: full synthetic chain invokes the real controller, local Git and offline service transports
 ok 54 - full synthetic chain invokes the real controller, local Git and offline service transports
   ---
-  duration_ms: 13125.0071
+  duration_ms: 14926.6092
   ...
 # Subtest: review signal re-reads the real review, CI refreshes it and dismissal invalidates without merging
 ok 55 - review signal re-reads the real review, CI refreshes it and dismissal invalidates without merging
   ---
-  duration_ms: 6.4076
+  duration_ms: 7.9159
   ...
 # Subtest: irrelevant push, release PR and stale run do not write to Jira
 ok 56 - irrelevant push, release PR and stale run do not write to Jira
   ---
-  duration_ms: 0.8761
+  duration_ms: 0.8456
   ...
 # Subtest: foreign repo, shadow workflow, workflow id, malformed action and forged approval are rejected before writes
 ok 57 - foreign repo, shadow workflow, workflow id, malformed action and forged approval are rejected before writes
   ---
-  duration_ms: 8.481
+  duration_ms: 4.204
   ...
 # Subtest: Jira-origin intake has no artificial SHA, branch hook binds development before approval and duplicates are safe
 ok 58 - Jira-origin intake has no artificial SHA, branch hook binds development before approval and duplicates are safe
   ---
-  duration_ms: 6.174
+  duration_ms: 3.6535
   ...
 # Subtest: receipt retry polls the same event instead of sending Slack twice
 ok 59 - receipt retry polls the same event instead of sending Slack twice
   ---
-  duration_ms: 0.7253
+  duration_ms: 0.4956
   ...
 # Subtest: RC dispatch requires the right ref, does not rerun an existing successful candidate, and stores the verified plan
 ok 60 - RC dispatch requires the right ref, does not rerun an existing successful candidate, and stores the verified plan
   ---
-  duration_ms: 6.0033
+  duration_ms: 15.6309
   ...
 # Subtest: workflow dispatch endpoint targets the exact rc ref, and an existing matching PR is reused
 ok 61 - workflow dispatch endpoint targets the exact rc ref, and an existing matching PR is reused
   ---
-  duration_ms: 33.9106
+  duration_ms: 38.9247
   ...
 # Subtest: public controller logs omit report content, untrusted input and assigned identities
 ok 62 - public controller logs omit report content, untrusted input and assigned identities
   ---
-  duration_ms: 1.9161
+  duration_ms: 4.4934
   ...
 # Subtest: candidate build replays a failed post-save transition but preserves an already reviewed plan
 ok 63 - candidate build replays a failed post-save transition but preserves an already reviewed plan
   ---
-  duration_ms: 6.8673
+  duration_ms: 16.8921
   ...
 # Subtest: malformed release selection records a sanitized Jira failure in the validated release request
 ok 64 - malformed release selection records a sanitized Jira failure in the validated release request
   ---
-  duration_ms: 2.1885
+  duration_ms: 0.6366
   ...
 # Subtest: an independently verified review on the current merge ref refreshes a draft only for the exact PR head and base
 ok 65 - an independently verified review on the current merge ref refreshes a draft only for the exact PR head and base
   ---
-  duration_ms: 3.8733
+  duration_ms: 0.8586
   ...
 # Subtest: a PR signal with an edited forbidden file invalidates the prior approval report
 ok 66 - a PR signal with an edited forbidden file invalidates the prior approval report
   ---
-  duration_ms: 1.6634
+  duration_ms: 1.0553
   ...
 # Subtest: a temporarily unavailable CI lookup still gives an approved draft without exposing error details or permitting a merge
 ok 67 - a temporarily unavailable CI lookup still gives an approved draft without exposing error details or permitting a merge
   ---
-  duration_ms: 2.2577
+  duration_ms: 2.1404
   ...
 # Subtest: TAP evidence has explicit passing counts and never silently drops skipped, cancelled or absent results
 ok 68 - TAP evidence has explicit passing counts and never silently drops skipped, cancelled or absent results
   ---
-  duration_ms: 5.7965
+  duration_ms: 11.6121
   ...
 # Subtest: CI and local demos exercise the real controller with service doubles
 ok 69 - CI and local demos exercise the real controller with service doubles
   ---
-  duration_ms: 0.9454
+  duration_ms: 1.1926
   ...
 # Subtest: the Actions report labels simulated approvals and keeps the developer draft inside a safe code block
 ok 70 - the Actions report labels simulated approvals and keeps the developer draft inside a safe code block
   ---
-  duration_ms: 0.7034
+  duration_ms: 0.8567
   ...
 # Subtest: evidence is rejected for a stale release SHA, included B, missing gate or absent delivery
 ok 71 - evidence is rejected for a stale release SHA, included B, missing gate or absent delivery
   ---
-  duration_ms: 5.2001
+  duration_ms: 3.2879
   ...
 # Subtest: real local git: squash A/B/C into develop; cherry-pick A/C from release; CAS rejects stale base
 ok 72 - real local git: squash A/B/C into develop; cherry-pick A/C from release; CAS rejects stale base
   ---
-  duration_ms: 1945.9749
+  duration_ms: 2676.2238
   ...
 # Subtest: GitOps adapter: real local cherry-pick conflict publishes no RC and cleans temporary state
 ok 73 - GitOps adapter: real local cherry-pick conflict publishes no RC and cleans temporary state
   ---
-  duration_ms: 2532.8184
+  duration_ms: 3281.4684
   ...
 # Subtest: GitOps adapter: retry produces same RC SHA and only one creation push
 ok 74 - GitOps adapter: retry produces same RC SHA and only one creation push
   ---
-  duration_ms: 3598.5494
+  duration_ms: 3880.2193
   ...
 # Subtest: GitOps adapter: concurrent RC creation is never overwritten
 ok 75 - GitOps adapter: concurrent RC creation is never overwritten
   ---
-  duration_ms: 2326.0681
+  duration_ms: 2497.4105
   ...
 # Subtest: GitOps adapter: exact base lease rejects release advance at push boundary
 ok 76 - GitOps adapter: exact base lease rejects release advance at push boundary
   ---
-  duration_ms: 2983.7171
+  duration_ms: 3024.3268
   ...
 # Subtest: GitOps adapter: successful release fast-forward uses actual lease and exact candidate
 ok 77 - GitOps adapter: successful release fast-forward uses actual lease and exact candidate
   ---
-  duration_ms: 2894.5218
+  duration_ms: 3172.8226
   ...
 # Subtest: public rule artifact is a reproducible disabled export with no authorization values
 ok 78 - public rule artifact is a reproducible disabled export with no authorization values
   ---
-  duration_ms: 6.9953
+  duration_ms: 18.3014
   ...
 # Subtest: every documented Jira hook sample can enter the strict dispatch parser
 ok 79 - every documented Jira hook sample can enter the strict dispatch parser
   ---
-  duration_ms: 1.1422
+  duration_ms: 9.7146
   ...
 # Subtest: the guide checks exact link casing, guidelines and the empty DB inventory, including from an archive
 ok 80 - the guide checks exact link casing, guidelines and the empty DB inventory, including from an archive
   ---
-  duration_ms: 141.171
+  duration_ms: 151.6051
   ...
 # Subtest: public check excludes private inputs and supports an explicit archive-only scan
 ok 81 - public check excludes private inputs and supports an explicit archive-only scan
   ---
-  duration_ms: 223.3173
+  duration_ms: 260.4738
   ...
 # Subtest: PR synchronization only tracks status and never drafts or merges before approval
 ok 82 - PR synchronization only tracks status and never drafts or merges before approval
   ---
-  duration_ms: 2.741
+  duration_ms: 4.3222
   ...
 # Subtest: closing a PR invalidates the approval report without recording develop integration
 ok 83 - closing a PR invalidates the approval report without recording develop integration
   ---
-  duration_ms: 6.2342
+  duration_ms: 4.1581
   ...
 # Subtest: external merge without approved intent remains untracked and cannot complete a ticket
 ok 84 - external merge without approved intent remains untracked and cannot complete a ticket
   ---
-  duration_ms: 4.7717
+  duration_ms: 1.1246
   ...
 # Subtest: merged PR hook reconciles a recorded integration without a second merge
 ok 85 - merged PR hook reconciles a recorded integration without a second merge
   ---
-  duration_ms: 4.3297
+  duration_ms: 2.6697
   ...
 # Subtest: PR hook refuses trusted-code changes before writing Jira
 ok 86 - PR hook refuses trusted-code changes before writing Jira
   ---
-  duration_ms: 0.8001
+  duration_ms: 1.3817
   ...
 # Subtest: mapped form changes alter the scope binding and require verified mappings
 ok 87 - mapped form changes alter the scope binding and require verified mappings
   ---
-  duration_ms: 0.5858
+  duration_ms: 0.7844
   ...
-# Subtest: release form requires exact version, ordered selected keys, candidate SHA and base SHA
-ok 88 - release form requires exact version, ordered selected keys, candidate SHA and base SHA
+# Subtest: release form requires exact version, ordered selected keys and nontechnical status labels
+ok 88 - release form requires exact version, ordered selected keys and nontechnical status labels
   ---
-  duration_ms: 0.276
+  duration_ms: 0.3922
   ...
 # Subtest: a form change at the final release check prevents integration
 ok 89 - a form change at the final release check prevents integration
   ---
-  duration_ms: 5.638
+  duration_ms: 7.2092
   ...
 # Subtest: state mapping cannot use a status ID as an unverified transition ID
 ok 90 - state mapping cannot use a status ID as an unverified transition ID
   ---
-  duration_ms: 0.6278
+  duration_ms: 0.7883
   ...
 # Subtest: state hook checks source, available non-Done target and readback
 ok 91 - state hook checks source, available non-Done target and readback
   ---
-  duration_ms: 29.7357
+  duration_ms: 23.4095
   ...
 # Subtest: runtime placeholders cannot enable live operations or grant actors implicitly
 ok 92 - runtime placeholders cannot enable live operations or grant actors implicitly
   ---
-  duration_ms: 1.4366
+  duration_ms: 1.7651
   ...
 # Subtest: public main CI references no secrets, controller and signal jobs remain opt-in
 ok 93 - public main CI references no secrets, controller and signal jobs remain opt-in
   ---
-  duration_ms: 1.0653
+  duration_ms: 1.1549
   ...
 # Subtest: multiline ADF uses hard breaks inside one paragraph so injected marker lines never become markers
 ok 94 - multiline ADF uses hard breaks inside one paragraph so injected marker lines never become markers
   ---
-  duration_ms: 4.8634
+  duration_ms: 4.6132
   ...
 # Subtest: an interrupted private JSM reservation is reused without leaking or duplicating an internal draft
 ok 95 - an interrupted private JSM reservation is reused without leaking or duplicating an internal draft
   ---
-  duration_ms: 47.5646
+  duration_ms: 43.2066
   ...
 # Subtest: a public or unsaved reservation cannot be treated as successful report delivery
 ok 96 - a public or unsaved reservation cannot be treated as successful report delivery
   ---
-  duration_ms: 7.4216
+  duration_ms: 6.5478
   ...
 # Subtest: a server page size smaller than maxResults still reuses the existing comment and keeps manual notes
 ok 97 - a server page size smaller than maxResults still reuses the existing comment and keeps manual notes
   ---
-  duration_ms: 7.5113
+  duration_ms: 7.5512
   ...
 # Subtest: Git subprocess receives no Jira/Slack secrets or inherited Git injection variables
 ok 98 - Git subprocess receives no Jira/Slack secrets or inherited Git injection variables
   ---
-  duration_ms: 1.4549
+  duration_ms: 1.7508
   ...
 # Subtest: static privileged import guard excludes sample/PR imports including side-effect imports
 ok 99 - static privileged import guard excludes sample/PR imports including side-effect imports
   ---
-  duration_ms: 4.3517
+  duration_ms: 14.2493
   ...
 # Subtest: PR workflows do not reference protected secrets; controller uses pinned trusted workflow commit
 ok 100 - PR workflows do not reference protected secrets; controller uses pinned trusted workflow commit
   ---
-  duration_ms: 0.9825
+  duration_ms: 0.8318
   ...
 # Subtest: rich manual ADF before and after generated block survives update and invalidation
 ok 101 - rich manual ADF before and after generated block survives update and invalidation
   ---
-  duration_ms: 4.6094
+  duration_ms: 5.1852
   ...
 # Subtest: edited or cross-ticket Jira records cannot authorize a release
 ok 102 - edited or cross-ticket Jira records cannot authorize a release
   ---
-  duration_ms: 32.9235
+  duration_ms: 40.1325
   ...
 # Subtest: oversize evidence fails locally before PUT and snapshot names are bound to ticket, SHA and property
 ok 103 - oversize evidence fails locally before PUT and snapshot names are bound to ticket, SHA and property
   ---
-  duration_ms: 1.6225
+  duration_ms: 5.0332
   ...
 # Subtest: JSM request and actual Jira issue type identify the form without pre-seeding synthetic scope
 ok 104 - JSM request and actual Jira issue type identify the form without pre-seeding synthetic scope
   ---
-  duration_ms: 9.1797
+  duration_ms: 6.1571
   ...
 # Subtest: a signed pre-approval context matches exactly one subsequent JSM approval, excluding an older decision
 ok 105 - a signed pre-approval context matches exactly one subsequent JSM approval, excluding an older decision
   ---
-  duration_ms: 11.4138
+  duration_ms: 11.9999
   ...
 # Subtest: release plan populates only machine-owned fields and preserves operator recovery instructions
 ok 106 - release plan populates only machine-owned fields and preserves operator recovery instructions
   ---
-  duration_ms: 4.0109
+  duration_ms: 4.6817
   ...
 # Subtest: distinct Done transitions require correct source, available id and confirmed target even on retry
 ok 107 - distinct Done transitions require correct source, available id and confirmed target even on retry
   ---
-  duration_ms: 6.4582
+  duration_ms: 4.0685
   ...
 # Subtest: another author or a public JSM comment with copied report markers cannot receive internal text
 ok 108 - another author or a public JSM comment with copied report markers cannot receive internal text
   ---
-  duration_ms: 16.1997
+  duration_ms: 13.964
   ...
 # Subtest: project-only summary pagination and default preview leave disabled Jira rules unchanged
 ok 109 - project-only summary pagination and default preview leave disabled Jira rules unchanged
   ---
-  duration_ms: 41.4313
+  duration_ms: 34.8444
   ...
 # Subtest: only the missing manual condition is added in place, read back and safely rerunnable
 ok 110 - only the missing manual condition is added in place, read back and safely rerunnable
   ---
-  duration_ms: 19.3644
+  duration_ms: 14.5836
   ...
 # Subtest: unexpected second rule or hidden header blocks both updates
 ok 111 - unexpected second rule or hidden header blocks both updates
   ---
-  duration_ms: 33.2339
+  duration_ms: 28.2658
   ...
 # Subtest: rechecks before writes and rejects changed or incomplete remote evidence
 ok 112 - rechecks before writes and rejects changed or incomplete remote evidence
   ---
-  duration_ms: 9.0605
+  duration_ms: 8.8846
   ...
 # Subtest: explicit planner can differ from rule actor and must be a safe identifier
 ok 113 - explicit planner can differ from rule actor and must be a safe identifier
   ---
-  duration_ms: 0.3481
+  duration_ms: 0.4924
   ...
 # Subtest: manual maintenance CLI requires explicit configuration and will not run under Actions
 ok 114 - manual maintenance CLI requires explicit configuration and will not run under Actions
   ---
-  duration_ms: 307.8669
+  duration_ms: 344.1528
+  ...
+# Subtest: personal approval server ships disabled, refuses in-repo config, and never prints keys
+ok 115 - personal approval server ships disabled, refuses in-repo config, and never prints keys
+  ---
+  duration_ms: 119.9127
+  ...
+# Subtest: operator can check complete settings offline without listening or reading a real credential
+ok 116 - operator can check complete settings offline without listening or reading a real credential
+  ---
+  duration_ms: 187.6923
+  ...
+# Subtest: operator validation rejects mixed keys, unverified access, wrong roles and mismatched settings
+ok 117 - operator validation rejects mixed keys, unverified access, wrong roles and mismatched settings
+  ---
+  duration_ms: 13.442
+  ...
+# Subtest: the ten-step private simulation uses both signed personal channels and release contains A and C only
+ok 118 - the ten-step private simulation uses both signed personal channels and release contains A and C only
+  ---
+  duration_ms: 14848.621
+  ...
+# Subtest: a simultaneous yes and no, duplicates, and replay after restart cause one Jira POST at most
+ok 119 - a simultaneous yes and no, duplicates, and replay after restart cause one Jira POST at most
+  ---
+  duration_ms: 49.0208
+  ...
+# Subtest: a changed recipient cannot reuse an earlier delivery and portal declines stay final
+ok 120 - a changed recipient cannot reuse an earlier delivery and portal declines stay final
+  ---
+  duration_ms: 13.9866
+  ...
+# Subtest: the app refuses a delayed first approval if the recipient changes between reading Jira and delivery
+ok 121 - the app refuses a delayed first approval if the recipient changes between reading Jira and delivery
+  ---
+  duration_ms: 4.5942
+  ...
+# Subtest: Teams no with a missing optional reply ID declines the same request and closes Slack
+ok 122 - Teams no with a missing optional reply ID declines the same request and closes Slack
+  ---
+  duration_ms: 20.2877
+  ...
+# Subtest: other posters, cross-channel reuse, unknown buttons, copied DMs and changed evidence cannot claim
+ok 123 - other posters, cross-channel reuse, unknown buttons, copied DMs and changed evidence cannot claim
+  ---
+  duration_ms: 7.8491
+  ...
+# Subtest: a expired decision never posts twice and shows confirmed results only
+ok 124 - a expired decision never posts twice and shows confirmed results only
+  ---
+  duration_ms: 20.2684
+  ...
+# Subtest: a changed decision never posts twice and shows confirmed results only
+ok 125 - a changed decision never posts twice and shows confirmed results only
+  ---
+  duration_ms: 19.629
+  ...
+# Subtest: a already-approved decision never posts twice and shows confirmed results only
+ok 126 - a already-approved decision never posts twice and shows confirmed results only
+  ---
+  duration_ms: 36.0826
+  ...
+# Subtest: a already-declined decision never posts twice and shows confirmed results only
+ok 127 - a already-declined decision never posts twice and shows confirmed results only
+  ---
+  duration_ms: 21.783
+  ...
+# Subtest: a lost decision never posts twice and shows confirmed results only
+ok 128 - a lost decision never posts twice and shows confirmed results only
+  ---
+  duration_ms: 27.3499
+  ...
+# Subtest: a ambiguous decision never posts twice and shows confirmed results only
+ok 129 - a ambiguous decision never posts twice and shows confirmed results only
+  ---
+  duration_ms: 25.4821
+  ...
+# Subtest: a read decision never posts twice and shows confirmed results only
+ok 130 - a read decision never posts twice and shows confirmed results only
+  ---
+  duration_ms: 25.7137
+  ...
+# Subtest: lost card receipts never open an unbound decision and a failed edit is repaired without resubmission
+ok 131 - lost card receipts never open an unbound decision and a failed edit is repaired without resubmission
+  ---
+  duration_ms: 19.9093
+  ...
+# Subtest: receipt failure on both platforms requires audit before any resend
+ok 132 - receipt failure on both platforms requires audit before any resend
+  ---
+  duration_ms: 10.1801
+  ...
+# Subtest: a decision in the Jira portal and expiry are reconciled without incoming clicks
+ok 133 - a decision in the Jira portal and expiry are reconciled without incoming clicks
+  ---
+  duration_ms: 49.7818
+  ...
+# Subtest: an invalid ledger, wrong key and a competing process are refused
+ok 134 - an invalid ledger, wrong key and a competing process are refused
+  ---
+  duration_ms: 18.2598
+  ...
+# Subtest: a persisted attempt is reconciled, never repeated after process interruption
+ok 135 - a persisted attempt is reconciled, never repeated after process interruption
+  ---
+  duration_ms: 42.0164
+  ...
+# Subtest: a click while Jira is being polled is not lost or processed twice
+ok 136 - a click while Jira is being polled is not lost or processed twice
+  ---
+  duration_ms: 17.7522
+  ...
+# Subtest: the start hook authenticates raw bytes, time, format and issue-scoped opaque evidence
+ok 137 - the start hook authenticates raw bytes, time, format and issue-scoped opaque evidence
+  ---
+  duration_ms: 11.7407
+  ...
+# Subtest: development checks the rich Jira comment behind the public JSM text before a card decision
+ok 138 - development checks the rich Jira comment behind the public JSM text before a card decision
+  ---
+  duration_ms: 168.4113
+  ...
+# Subtest: development uses the pending native approval, one customer and the customer OAuth token only
+ok 139 - development uses the pending native approval, one customer and the customer OAuth token only
+  ---
+  duration_ms: 62.1168
+  ...
+# Subtest: development refuses changed plan content or a replacement approval before a decision
+ok 140 - development refuses changed plan content or a replacement approval before a decision
+  ---
+  duration_ms: 205.7905
+  ...
+# Subtest: release uses the pending native approval, one customer and the customer OAuth token only
+ok 141 - release uses the pending native approval, one customer and the customer OAuth token only
+  ---
+  duration_ms: 30.041
+  ...
+# Subtest: release refuses changed plan content or a replacement approval before a decision
+ok 142 - release refuses changed plan content or a replacement approval before a decision
+  ---
+  duration_ms: 112.2009
+  ...
+# Subtest: approvals fail closed if customer identity, cloud, assignment, decision or authority differs
+ok 143 - approvals fail closed if customer identity, cloud, assignment, decision or authority differs
+  ---
+  duration_ms: 48.6995
+  ...
+# Subtest: the protected controller never calls a customer app from public or unauthenticated settings
+ok 144 - the protected controller never calls a customer app from public or unauthenticated settings
+  ---
+  duration_ms: 2.6094
+  ...
+# Subtest: the private approval reader rejects hidden release links and altered signed envelopes
+ok 145 - the private approval reader rejects hidden release links and altered signed envelopes
+  ---
+  duration_ms: 44.3408
+  ...
+# Subtest: a delayed JSM approval retries reads only, never resubmits the workflow transition
+ok 146 - a delayed JSM approval retries reads only, never resubmits the workflow transition
+  ---
+  duration_ms: 41.8364
+  ...
+# Subtest: controller distinguishes a partial delivery from malformed receipts without resending
+ok 147 - controller distinguishes a partial delivery from malformed receipts without resending
+  ---
+  duration_ms: 35.7705
+  ...
+# Subtest: teams signed button returns early, opposite button cannot override, and receipts lose their buttons
+ok 148 - teams signed button returns early, opposite button cannot override, and receipts lose their buttons
+  ---
+  duration_ms: 159.6495
+  ...
+# Subtest: slack signed button returns early, opposite button cannot override, and receipts lose their buttons
+ok 149 - slack signed button returns early, opposite button cannot override, and receipts lose their buttons
+  ---
+  duration_ms: 60.9604
+  ...
+# Subtest: invalid signed inputs receive fixed errors without disclosing content or creating decisions
+ok 150 - invalid signed inputs receive fixed errors without disclosing content or creating decisions
+  ---
+  duration_ms: 51.8428
+  ...
+# Subtest: example Teams ZIP has a personal bot, Korean localization and intact PNG icons
+ok 151 - example Teams ZIP has a personal bot, Korean localization and intact PNG icons
+  ---
+  duration_ms: 185.5108
+  ...
+# Subtest: Slack manifest enables interactions and only the chat:write bot scope
+ok 152 - Slack manifest enables interactions and only the chat:write bot scope
+  ---
+  duration_ms: 174.4073
+  ...
+# Subtest: operator settings reach the intended manifest fields without appearing in shell output
+ok 153 - operator settings reach the intended manifest fields without appearing in shell output
+  ---
+  duration_ms: 162.0602
+  ...
+# Subtest: invalid operator settings fail before creating a directory without printing submitted values
+ok 154 - invalid operator settings fail before creating a directory without printing submitted values
+  ---
+  duration_ms: 1435.9152
+  ...
+# Subtest: an existing directory and its package files remain byte-for-byte intact
+ok 155 - an existing directory and its package files remain byte-for-byte intact
+  ---
+  duration_ms: 80.447
+  ...
+# Subtest: offline package check verifies the exact delivered files and fails safely on changes or mismatched input
+ok 156 - offline package check verifies the exact delivered files and fails safely on changes or mismatched input
+  ---
+  duration_ms: 603.6674
+  ...
+# Subtest: sample package verification is explicitly marked as example mode
+ok 157 - sample package verification is explicitly marked as example mode
+  ---
+  duration_ms: 143.5262
+  ...
+# Subtest: development example passes the local pre-publication check and the real customer projection
+ok 158 - development example passes the local pre-publication check and the real customer projection
+  ---
+  duration_ms: 295.8051
+  ...
+# Subtest: release example passes the local pre-publication check and the real customer projection
+ok 159 - release example passes the local pre-publication check and the real customer projection
+  ---
+  duration_ms: 233.9374
+  ...
+# Subtest: local plan validator handles Windows text and never logs confidential input, file names or paths
+ok 160 - local plan validator handles Windows text and never logs confidential input, file names or paths
+  ---
+  duration_ms: 674.1343
+  ...
+# Subtest: offline teaching page has no network, workflow links, IDs or tokens and uses actual card text
+ok 161 - offline teaching page has no network, workflow links, IDs or tokens and uses actual card text
+  ---
+  duration_ms: 24.728
+  ...
+# Subtest: the page mirrors both clicks, prevents a second outcome, isolates phases and resets the exercise
+ok 162 - the page mirrors both clicks, prevents a second outcome, isolates phases and resets the exercise
+  ---
+  duration_ms: 5.6973
+  ...
+# Subtest: only the planning officer’s four public business fields enter the customer view
+ok 163 - only the planning officer’s four public business fields enter the customer view
+  ---
+  duration_ms: 2.9543
+  ...
+# Subtest: customer plans reject links, filenames, metadata, embedded code and hidden text before dispatch
+ok 164 - customer plans reject links, filenames, metadata, embedded code and hidden text before dispatch
+  ---
+  duration_ms: 0.9607
+  ...
+# Subtest: release overview includes the verified count and rollback with no technical input
+ok 165 - release overview includes the verified count and rollback with no technical input
+  ---
+  duration_ms: 1.1214
+  ...
+# Subtest: Jira portal fields contain status labels only and private code links are agent-only
+ok 166 - Jira portal fields contain status labels only and private code links are agent-only
+  ---
+  duration_ms: 26.0452
+  ...
+# Subtest: non-public mode checks actual visibility and customer permission before branch protection
+ok 167 - non-public mode checks actual visibility and customer permission before branch protection
+  ---
+  duration_ms: 5.2629
+  ...
+# Subtest: private connector config requires a portal-only and access-reviewed customer
+ok 168 - private connector config requires a portal-only and access-reviewed customer
+  ---
+  duration_ms: 2.2606
+  ...
+# Subtest: local deadline is explicit and readable across midnight on both platforms
+ok 169 - local deadline is explicit and readable across midnight on both platforms
+  ---
+  duration_ms: 65.092
+  ...
+# Subtest: development and release approval cards use plain text and opaque button values only
+ok 170 - development and release approval cards use plain text and opaque button values only
+  ---
+  duration_ms: 3.9124
+  ...
+# Subtest: processing and completed cards omit interactive actions and the opaque token
+ok 171 - processing and completed cards omit interactive actions and the opaque token
+  ---
+  duration_ms: 0.7605
+  ...
+# Subtest: invalid card data fails with a fixed error without echoing values
+ok 172 - invalid card data fails with a fixed error without echoing values
+  ---
+  duration_ms: 0.8547
+  ...
+# Subtest: a workspace bot token sends only to the configured member and updates the saved DM message
+ok 173 - a workspace bot token sends only to the configured member and updates the saved DM message
+  ---
+  duration_ms: 58.318
+  ...
+# Subtest: invalid configuration and update receipts cannot cause a request
+ok 174 - invalid configuration and update receipts cannot cause a request
+  ---
+  duration_ms: 0.8256
+  ...
+# Subtest: Web API transport errors, non-OK content and invalid receipt results are fixed errors
+ok 175 - Web API transport errors, non-OK content and invalid receipt results are fixed errors
+  ---
+  duration_ms: 4.4935
+  ...
+# Subtest: signed form actions return only the fixed decision, actor, token and DM receipt
+ok 176 - signed form actions return only the fixed decision, actor, token and DM receipt
+  ---
+  duration_ms: 2.5117
+  ...
+# Subtest: missing, stale, future, and modified signature inputs fail before interpreting the form
+ok 177 - missing, stale, future, and modified signature inputs fail before interpreting the form
+  ---
+  duration_ms: 1.3397
+  ...
+# Subtest: valid signatures do not authorize a different workspace, installation, member or message context
+ok 178 - valid signatures do not authorize a different workspace, installation, member or message context
+  ---
+  duration_ms: 4.6658
+  ...
+# Subtest: valid signatures do not authorize malformed forms, unknown or multiple buttons
+ok 179 - valid signatures do not authorize malformed forms, unknown or multiple buttons
+  ---
+  duration_ms: 5.8273
+  ...
+# Subtest: outbound workspace and bot ownership are checked before delivering a customer overview
+ok 180 - outbound workspace and bot ownership are checked before delivering a customer overview
+  ---
+  duration_ms: 3.59
+  ...
+# Subtest: the pending card only shows customer overview and the two requested buttons
+ok 181 - the pending card only shows customer overview and the two requested buttons
+  ---
+  duration_ms: 4.8908
+  ...
+# Subtest: release and nonpending cards hide the actions and nonce after a decision or expiration
+ok 182 - release and nonpending cards hide the actions and nonce after a decision or expiration
+  ---
+  duration_ms: 1.5465
+  ...
+# Subtest: Teams reports a previously decided or expired request instead of acknowledging it as a new vote
+ok 183 - Teams reports a previously decided or expired request instead of acknowledging it as a new vote
+  ---
+  duration_ms: 7.9106
+  ...
+# Subtest: send and update use single-tenant OAuth and the pinned connector conversation
+ok 184 - send and update use single-tenant OAuth and the pinned connector conversation
+  ---
+  duration_ms: 36.2177
+  ...
+# Subtest: a rejected Connector POST does not retry or expose its response text
+ok 185 - a rejected Connector POST does not retry or expose its response text
+  ---
+  duration_ms: 1.339
+  ...
+# Subtest: a signed Microsoft Teams invoke normalizes the real card reply ID and decision
+ok 186 - a signed Microsoft Teams invoke normalizes the real card reply ID and decision
+  ---
+  duration_ms: 4.5029
+  ...
+# Subtest: Teams verification rejects a wrong account, recipient, tenant, chat, source, action or nonce
+    # Subtest: account
+    ok 1 - account
+      ---
+      duration_ms: 0.7009
+      ...
+    # Subtest: recipient
+    ok 2 - recipient
+      ---
+      duration_ms: 2.0748
+      ...
+    # Subtest: tenant
+    ok 3 - tenant
+      ---
+      duration_ms: 0.8883
+      ...
+    # Subtest: tenantConflict
+    ok 4 - tenantConflict
+      ---
+      duration_ms: 0.5557
+      ...
+    # Subtest: chat
+    ok 5 - chat
+      ---
+      duration_ms: 0.494
+      ...
+    # Subtest: group
+    ok 6 - group
+      ---
+      duration_ms: 0.464
+      ...
+    # Subtest: groupFlag
+    ok 7 - groupFlag
+      ---
+      duration_ms: 0.5799
+      ...
+    # Subtest: channel
+    ok 8 - channel
+      ---
+      duration_ms: 0.4844
+      ...
+    # Subtest: origin
+    ok 9 - origin
+      ---
+      duration_ms: 0.7577
+      ...
+    # Subtest: automatic
+    ok 10 - automatic
+      ---
+      duration_ms: 1.3399
+      ...
+    # Subtest: otherActivity
+    ok 11 - otherActivity
+      ---
+      duration_ms: 0.7854
+      ...
+    # Subtest: otherAction
+    ok 12 - otherAction
+      ---
+      duration_ms: 0.4839
+      ...
+    # Subtest: wrongType
+    ok 13 - wrongType
+      ---
+      duration_ms: 0.6229
+      ...
+    # Subtest: nonce
+    ok 14 - nonce
+      ---
+      duration_ms: 0.5878
+      ...
+    # Subtest: nonCanonicalNonce
+    ok 15 - nonCanonicalNonce
+      ---
+      duration_ms: 0.4894
+      ...
+    # Subtest: extraData
+    ok 16 - extraData
+      ---
+      duration_ms: 0.4705
+      ...
+    # Subtest: malformedReply
+    ok 17 - malformedReply
+      ---
+      duration_ms: 0.4236
+      ...
+    1..17
+ok 187 - Teams verification rejects a wrong account, recipient, tenant, chat, source, action or nonce
+  ---
+  duration_ms: 14.5554
+  ...
+# Subtest: Teams verification rejects invalid JWTs and keys without the Teams endorsement
+    # Subtest: missing
+    ok 1 - missing
+      ---
+      duration_ms: 0.7669
+      ...
+    # Subtest: wrongScheme
+    ok 2 - wrongScheme
+      ---
+      duration_ms: 0.2497
+      ...
+    # Subtest: issuer
+    ok 3 - issuer
+      ---
+      duration_ms: 2.6962
+      ...
+    # Subtest: audience
+    ok 4 - audience
+      ---
+      duration_ms: 0.445
+      ...
+    # Subtest: serviceUrl
+    ok 5 - serviceUrl
+      ---
+      duration_ms: 0.1628
+      ...
+    # Subtest: expired
+    ok 6 - expired
+      ---
+      duration_ms: 0.1496
+      ...
+    # Subtest: early
+    ok 7 - early
+      ---
+      duration_ms: 0.1503
+      ...
+    # Subtest: algorithm
+    ok 8 - algorithm
+      ---
+      duration_ms: 0.1527
+      ...
+    # Subtest: signingKey
+    ok 9 - signingKey
+      ---
+      duration_ms: 1.4069
+      ...
+    # Subtest: signature
+    ok 10 - signature
+      ---
+      duration_ms: 0.4632
+      ...
+    1..10
+ok 188 - Teams verification rejects invalid JWTs and keys without the Teams endorsement
+  ---
+  duration_ms: 11.4108
+  ...
+# Subtest: a callback cannot supply a network destination and OpenID metadata cannot redirect the JWKS request
+ok 189 - a callback cannot supply a network destination and OpenID metadata cannot redirect the JWKS request
+  ---
+  duration_ms: 3.3344
+  ...
+# Subtest: invoke acknowledgement is neutral and uses the Adaptive Cards response envelope
+ok 190 - invoke acknowledgement is neutral and uses the Adaptive Cards response envelope
+  ---
+  duration_ms: 0.2773
+  ...
+# Subtest: Teams blocks a copied personal chat, another tenant or a multi-user conversation before publication
+ok 191 - Teams blocks a copied personal chat, another tenant or a multi-user conversation before publication
+  ---
+  duration_ms: 5.6319
   ...
 # Subtest: the latest internal plan is part of the approval, empty plans cannot be submitted
-ok 115 - the latest internal plan is part of the approval, empty plans cannot be submitted
+ok 192 - the latest internal plan is part of the approval, empty plans cannot be submitted
   ---
-  duration_ms: 7.3223
+  duration_ms: 11.6008
   ...
 # Subtest: JSM internal plan text binds to the latest reviewed note while public, empty or unrelated notes cannot override it
-ok 116 - JSM internal plan text binds to the latest reviewed note while public, empty or unrelated notes cannot override it
+ok 193 - JSM internal plan text binds to the latest reviewed note while public, empty or unrelated notes cannot override it
   ---
-  duration_ms: 33.9857
+  duration_ms: 32.818
   ...
 # Subtest: decline with revised plan needs a new plan approval and untouched ref, the original checkout is preserved
-ok 117 - decline with revised plan needs a new plan approval and untouched ref, the original checkout is preserved
+ok 194 - decline with revised plan needs a new plan approval and untouched ref, the original checkout is preserved
   ---
-  duration_ms: 2.737
+  duration_ms: 2.4708
   ...
 # Subtest: pre-existing same-base branch is not adopted and deleted prepared work does not reappear
-ok 118 - pre-existing same-base branch is not adopted and deleted prepared work does not reappear
+ok 195 - pre-existing same-base branch is not adopted and deleted prepared work does not reappear
   ---
-  duration_ms: 2.6307
+  duration_ms: 1.1659
   ...
 # Subtest: approval without a matching prepared branch or review after Done cannot unblock a real PR
-ok 119 - approval without a matching prepared branch or review after Done cannot unblock a real PR
+ok 196 - approval without a matching prepared branch or review after Done cannot unblock a real PR
   ---
-  duration_ms: 2.5865
+  duration_ms: 1.8053
   ...
 # Subtest: a label change, PR approval revocation or plan change during a write cancels the gate
-ok 120 - a label change, PR approval revocation or plan change during a write cancels the gate
+ok 197 - a label change, PR approval revocation or plan change during a write cancels the gate
   ---
-  duration_ms: 6.4254
+  duration_ms: 9.1664
   ...
 # Subtest: synthetic POC scope only
-ok 121 - synthetic POC scope only
+ok 198 - synthetic POC scope only
   ---
-  duration_ms: 3.3441
+  duration_ms: 2.1843
   ...
 # Subtest: status or label cannot impersonate native approval
-ok 122 - status or label cannot impersonate native approval
+ok 199 - status or label cannot impersonate native approval
   ---
-  duration_ms: 0.6375
+  duration_ms: 0.2107
   ...
 # Subtest: expired, future and unauthorized approvals fail closed
-ok 123 - expired, future and unauthorized approvals fail closed
+ok 200 - expired, future and unauthorized approvals fail closed
   ---
-  duration_ms: 0.2409
+  duration_ms: 0.1803
   ...
 # Subtest: scope changes invalidate prior native approval
-ok 124 - scope changes invalidate prior native approval
+ok 201 - scope changes invalidate prior native approval
   ---
-  duration_ms: 0.2872
+  duration_ms: 0.3456
   ...
 # Subtest: a single account cannot approve its own PR
-ok 125 - a single account cannot approve its own PR
+ok 202 - a single account cannot approve its own PR
   ---
-  duration_ms: 0.4961
+  duration_ms: 1.8535
   ...
 # Subtest: approval of old SHA is invalid; reapproval of new SHA works
-ok 126 - approval of old SHA is invalid; reapproval of new SHA works
+ok 203 - approval of old SHA is invalid; reapproval of new SHA works
   ---
-  duration_ms: 0.6685
+  duration_ms: 1.0349
   ...
 # Subtest: dismissal and changes requested invalidate earlier approval
-ok 127 - dismissal and changes requested invalidate earlier approval
+ok 204 - dismissal and changes requested invalidate earlier approval
   ---
-  duration_ms: 0.6372
+  duration_ms: 0.3716
   ...
 # Subtest: later review comment does not erase approval
-ok 128 - later review comment does not erase approval
+ok 205 - later review comment does not erase approval
   ---
-  duration_ms: 2.4585
+  duration_ms: 0.9434
   ...
 # Subtest: main, fork and trusted file changes cannot integrate
-ok 129 - main, fork and trusted file changes cannot integrate
+ok 206 - main, fork and trusted file changes cannot integrate
   ---
-  duration_ms: 3.3479
+  duration_ms: 0.8265
   ...
 # Subtest: whole exact candidate tests required, not HTTP success or stale tests
-ok 130 - whole exact candidate tests required, not HTTP success or stale tests
+ok 207 - whole exact candidate tests required, not HTTP success or stale tests
   ---
-  duration_ms: 3.9318
+  duration_ms: 0.3835
   ...
 # Subtest: A depends on B: do not silently add B to A/C
-ok 131 - A depends on B: do not silently add B to A/C
+ok 208 - A depends on B: do not silently add B to A/C
   ---
-  duration_ms: 0.6417
+  duration_ms: 0.507
   ...
 # Subtest: explicit dependencies sort safely; cycles and duplicates reject
-ok 132 - explicit dependencies sort safely; cycles and duplicates reject
+ok 209 - explicit dependencies sort safely; cycles and duplicates reject
   ---
-  duration_ms: 1.6474
+  duration_ms: 2.2174
   ...
 # Subtest: webhook rejects unknown fields, wrong project/repository/key/event
-ok 133 - webhook rejects unknown fields, wrong project/repository/key/event
+ok 210 - webhook rejects unknown fields, wrong project/repository/key/event
   ---
-  duration_ms: 3.1853
+  duration_ms: 1.6608
   ...
 # Subtest: release binding changes with sha, base, scope or selection
-ok 134 - release binding changes with sha, base, scope or selection
+ok 211 - release binding changes with sha, base, scope or selection
   ---
-  duration_ms: 0.4038
+  duration_ms: 0.5904
   ...
 # Subtest: customer plan is read from public notes by the designated planner and internal text is excluded
-ok 135 - customer plan is read from public notes by the designated planner and internal text is excluded
+ok 212 - customer plan is read from public notes by the designated planner and internal text is excluded
   ---
-  duration_ms: 40.1457
+  duration_ms: 46.7903
   ...
 # Subtest: customer approval is bound after plan review and branch creation and a revised public plan blocks PRs
-ok 136 - customer approval is bound after plan review and branch creation and a revised public plan blocks PRs
+ok 213 - customer approval is bound after plan review and branch creation and a revised public plan blocks PRs
   ---
-  duration_ms: 9.1265
+  duration_ms: 10.27
   ...
 # Subtest: missing portal plan cannot start development even after internal approval
-ok 137 - missing portal plan cannot start development even after internal approval
+ok 214 - missing portal plan cannot start development even after internal approval
   ---
-  duration_ms: 1.1347
+  duration_ms: 0.8022
   ...
 # Subtest: release cannot be integrated from a declined status, or close tickets already manually completed
-ok 138 - release cannot be integrated from a declined status, or close tickets already manually completed
+ok 215 - release cannot be integrated from a declined status, or close tickets already manually completed
   ---
-  duration_ms: 17.1393
+  duration_ms: 8.158
   ...
 # Subtest: actual JSM attachments and assignee identity are part of the approved scope
-ok 139 - actual JSM attachments and assignee identity are part of the approved scope
+ok 216 - actual JSM attachments and assignee identity are part of the approved scope
   ---
-  duration_ms: 7.3572
+  duration_ms: 8.1927
   ...
 # Subtest: customer and planner identities stay distinct and all approval transitions are configured for the complete lifecycle
-ok 140 - customer and planner identities stay distinct and all approval transitions are configured for the complete lifecycle
+ok 217 - customer and planner identities stay distinct and all approval transitions are configured for the complete lifecycle
   ---
-  duration_ms: 0.2302
+  duration_ms: 0.2273
   ...
 # Subtest: cannot use customer approval while Jira still shows plan revision or development waiting
-ok 141 - cannot use customer approval while Jira still shows plan revision or development waiting
+ok 218 - cannot use customer approval while Jira still shows plan revision or development waiting
   ---
-  duration_ms: 5.0024
+  duration_ms: 7.1734
   ...
 # Subtest: customer plan revision or customer reassignment after develop stops release even with the same internal note
-ok 142 - customer plan revision or customer reassignment after develop stops release even with the same internal note
+ok 219 - customer plan revision or customer reassignment after develop stops release even with the same internal note
   ---
-  duration_ms: 11.5769
+  duration_ms: 8.3012
   ...
 # Subtest: rejected development requires a newly approved plan before it can be requested again
-ok 143 - rejected development requires a newly approved plan before it can be requested again
+ok 220 - rejected development requires a newly approved plan before it can be requested again
   ---
-  duration_ms: 1.132
+  duration_ms: 1.1641
   ...
 # Subtest: even if a PR webhook was lost, an approved revision from development must enter code review before merging
-ok 144 - even if a PR webhook was lost, an approved revision from development must enter code review before merging
+ok 221 - even if a PR webhook was lost, an approved revision from development must enter code review before merging
   ---
-  duration_ms: 2.3745
+  duration_ms: 2.097
   ...
 # Subtest: approval request checks the designated recipient before writing any approval context or changing status
-ok 145 - approval request checks the designated recipient before writing any approval context or changing status
+ok 222 - approval request checks the designated recipient before writing any approval context or changing status
   ---
-  duration_ms: 5.7335
+  duration_ms: 4.6026
   ...
 # Subtest: Jira recipient verification refuses empty, mixed or mismatched customer lists
-ok 146 - Jira recipient verification refuses empty, mixed or mismatched customer lists
+ok 223 - Jira recipient verification refuses empty, mixed or mismatched customer lists
   ---
-  duration_ms: 7.4621
+  duration_ms: 8.8825
   ...
 # Subtest: runtime approval configuration is explicit, scoped, validates roles and keeps public defaults disabled
-ok 147 - runtime approval configuration is explicit, scoped, validates roles and keeps public defaults disabled
+ok 224 - runtime approval configuration is explicit, scoped, validates roles and keeps public defaults disabled
   ---
-  duration_ms: 7.1599
+  duration_ms: 9.7115
   ...
 # Subtest: live preflight requires state-signing key, app key and protected main even when live flags are present
-ok 148 - live preflight requires state-signing key, app key and protected main even when live flags are present
+ok 225 - live preflight requires state-signing key, app key and protected main even when live flags are present
   ---
-  duration_ms: 0.964
+  duration_ms: 1.0493
   ...
 # Subtest: GitHub App JWT limits the installation to this repository, provides the status and is separate from the workflow token
-ok 149 - GitHub App JWT limits the installation to this repository, provides the status and is separate from the workflow token
+ok 226 - GitHub App JWT limits the installation to this repository, provides the status and is separate from the workflow token
   ---
-  duration_ms: 244.1743
+  duration_ms: 317.5567
   ...
 # Subtest: branch protections must pin the approval contexts to the designated app, including guarded main
-ok 150 - branch protections must pin the approval contexts to the designated app, including guarded main
+ok 227 - branch protections must pin the approval contexts to the designated app, including guarded main
   ---
-  duration_ms: 7.3405
+  duration_ms: 12.8351
   ...
 # Subtest: publish status exists only after the gate and is revoked if atomic release push fails
-ok 151 - publish status exists only after the gate and is revoked if atomic release push fails
+ok 228 - publish status exists only after the gate and is revoked if atomic release push fails
   ---
-  duration_ms: 9.5017
+  duration_ms: 11.8397
   ...
 # Subtest: release approval is never set on declined request and develop status follows checks
-ok 152 - release approval is never set on declined request and develop status follows checks
+ok 229 - release approval is never set on declined request and develop status follows checks
   ---
-  duration_ms: 6.5492
+  duration_ms: 15.5355
   ...
 # Subtest: offline readiness reports missing names, never values or a claim of live verification
-ok 153 - offline readiness reports missing names, never values or a claim of live verification
+ok 230 - offline readiness reports missing names, never values or a claim of live verification
   ---
-  duration_ms: 3.5197
+  duration_ms: 4.0618
   ...
 # Subtest: ready settings require all native stages, one reviewer and identity separation
-ok 154 - ready settings require all native stages, one reviewer and identity separation
+ok 231 - ready settings require all native stages, one reviewer and identity separation
   ---
-  duration_ms: 1.59
+  duration_ms: 1.6546
   ...
 # Subtest: the checker defaults to an honest nonzero result with no external network and a disabled template
-ok 155 - the checker defaults to an honest nonzero result with no external network and a disabled template
+ok 232 - the checker defaults to an honest nonzero result with no external network and a disabled template
   ---
-  duration_ms: 127.9969
+  duration_ms: 110.3405
   ...
 # Subtest: Jira preflight uses GET only and checks both service request shapes, project mapping, stages and workflow states
-ok 156 - Jira preflight uses GET only and checks both service request shapes, project mapping, stages and workflow states
+ok 233 - Jira preflight uses GET only and checks both service request shapes, project mapping, stages and workflow states
   ---
-  duration_ms: 42.1091
+  duration_ms: 37.7419
   ...
 # Subtest: manual preflight reaches the read-only Jira probe and never issues a live dispatch, comment, PR or notification
-ok 157 - manual preflight reaches the read-only Jira probe and never issues a live dispatch, comment, PR or notification
+ok 234 - manual preflight reaches the read-only Jira probe and never issues a live dispatch, comment, PR or notification
   ---
-  duration_ms: 19.756
+  duration_ms: 16.4344
+  ...
+# Subtest: the optional signed channel must be configured completely and only in verified private mode
+ok 235 - the optional signed channel must be configured completely and only in verified private mode
+  ---
+  duration_ms: 2.5037
   ...
 # Subtest: unverified candidate cannot enter release approval or publish even with a client-provided approval
-ok 158 - unverified candidate cannot enter release approval or publish even with a client-provided approval
+ok 236 - unverified candidate cannot enter release approval or publish even with a client-provided approval
   ---
-  duration_ms: 12.0694
+  duration_ms: 12.2085
   ...
 # Subtest: release plan groups only A and C, whole RC CI, squash SHAs, exact PR, recovery and release base
-ok 159 - release plan groups only A and C, whole RC CI, squash SHAs, exact PR, recovery and release base
+ok 237 - release plan groups only A and C, whole RC CI, squash SHAs, exact PR, recovery and release base
   ---
-  duration_ms: 15.3547
+  duration_ms: 15.2618
   ...
 # Subtest: changed rollback text, another CI attempt or another RC PR invalidates customer authorization
-ok 160 - changed rollback text, another CI attempt or another RC PR invalidates customer authorization
+ok 238 - changed rollback text, another CI attempt or another RC PR invalidates customer authorization
   ---
-  duration_ms: 19.4006
+  duration_ms: 20.3338
   ...
 # Subtest: release ticket completion failure restores the receipt on retry, without duplicate integration or alert
-ok 161 - release ticket completion failure restores the receipt on retry, without duplicate integration or alert
+ok 239 - release ticket completion failure restores the receipt on retry, without duplicate integration or alert
   ---
-  duration_ms: 13.0371
+  duration_ms: 8.722
   ...
 # Subtest: changing the selected ticket right before integration or invalidating a snapshot blocks the push
-ok 162 - changing the selected ticket right before integration or invalidating a snapshot blocks the push
+ok 240 - changing the selected ticket right before integration or invalidating a snapshot blocks the push
   ---
-  duration_ms: 7.6717
+  duration_ms: 13.7005
   ...
 # Subtest: RC creation requires a real integrated completion draft and no previous release receipt
-ok 163 - RC creation requires a real integrated completion draft and no previous release receipt
+ok 241 - RC creation requires a real integrated completion draft and no previous release receipt
   ---
-  duration_ms: 5.6227
+  duration_ms: 4.4774
   ...
 # Subtest: public GitHub evidence reader makes GET-only calls, omits authorization and binds run to both PR parents
-ok 164 - public GitHub evidence reader makes GET-only calls, omits authorization and binds run to both PR parents
+ok 242 - public GitHub evidence reader makes GET-only calls, omits authorization and binds run to both PR parents
   ---
-  duration_ms: 41.8402
+  duration_ms: 34.2974
   ...
 # Subtest: failed PR proof and a changed base must not be printed as a passed public run
-ok 165 - failed PR proof and a changed base must not be printed as a passed public run
+ok 243 - failed PR proof and a changed base must not be printed as a passed public run
   ---
-  duration_ms: 1.0774
+  duration_ms: 0.5187
   ...
 # Subtest: PR recovery validates the Git parent and tested tree, not just the presence of a merge sha
-ok 166 - PR recovery validates the Git parent and tested tree, not just the presence of a merge sha
+ok 244 - PR recovery validates the Git parent and tested tree, not just the presence of a merge sha
   ---
-  duration_ms: 5.288
+  duration_ms: 4.461
   ...
 # Subtest: squash commit requires the original base parent, tested merge tree and a reachable develop history
-ok 167 - squash commit requires the original base parent, tested merge tree and a reachable develop history
+ok 245 - squash commit requires the original base parent, tested merge tree and a reachable develop history
   ---
-  duration_ms: 0.8715
+  duration_ms: 0.5894
   ...
 # Subtest: offline report states the evidence boundary and links the exact hosted check, with 10 traceable steps
-ok 168 - offline report states the evidence boundary and links the exact hosted check, with 10 traceable steps
+ok 246 - offline report states the evidence boundary and links the exact hosted check, with 10 traceable steps
   ---
-  duration_ms: 7.5318
+  duration_ms: 7.8437
   ...
 # Subtest: rendering is deterministic, escapes text and refuses unsafe remote links and partial evidence
-ok 169 - rendering is deterministic, escapes text and refuses unsafe remote links and partial evidence
+ok 247 - rendering is deterministic, escapes text and refuses unsafe remote links and partial evidence
   ---
-  duration_ms: 33.3462
+  duration_ms: 31.1583
   ...
 # Subtest: readback and simulated decisions are clearly separated in the report
-ok 170 - readback and simulated decisions are clearly separated in the report
+ok 248 - readback and simulated decisions are clearly separated in the report
   ---
-  duration_ms: 22.2887
+  duration_ms: 12.2054
+  ...
+# Subtest: report separates simulated private messages from direct progress messages and rejects unsafe conclusions
+ok 249 - report separates simulated private messages from direct progress messages and rejects unsafe conclusions
+  ---
+  duration_ms: 27.8054
   ...
 # Subtest: new SHA with forbidden files invalidates prior report and never merges
-ok 171 - new SHA with forbidden files invalidates prior report and never merges
+ok 250 - new SHA with forbidden files invalidates prior report and never merges
   ---
-  duration_ms: 4.7413
+  duration_ms: 7.354
   ...
 # Subtest: new ordinary commit needs new independent review and preserves manual additions
-ok 172 - new ordinary commit needs new independent review and preserves manual additions
+ok 251 - new ordinary commit needs new independent review and preserves manual additions
   ---
-  duration_ms: 2.6769
+  duration_ms: 3.1689
   ...
 # Subtest: review dismissed between initial and final gate prevents merge
-ok 173 - review dismissed between initial and final gate prevents merge
+ok 252 - review dismissed between initial and final gate prevents merge
   ---
-  duration_ms: 1.2204
+  duration_ms: 1.7735
   ...
 # Subtest: squash succeeded but Jira receipt write failed: retry never merges twice
-ok 174 - squash succeeded but Jira receipt write failed: retry never merges twice
+ok 253 - squash succeeded but Jira receipt write failed: retry never merges twice
   ---
-  duration_ms: 1.4073
+  duration_ms: 2.5477
   ...
 # Subtest: release uses the selected commit report snapshot, not a newer PR on the same ticket
-ok 175 - release uses the selected commit report snapshot, not a newer PR on the same ticket
+ok 254 - release uses the selected commit report snapshot, not a newer PR on the same ticket
   ---
-  duration_ms: 10.0674
+  duration_ms: 12.4958
   ...
 # Subtest: candidate selection changed during final approval read blocks publish
-ok 176 - candidate selection changed during final approval read blocks publish
+ok 255 - candidate selection changed during final approval read blocks publish
   ---
-  duration_ms: 3.3233
+  duration_ms: 7.6747
   ...
 # Subtest: A depends on excluded B: controller does not build or expand A/C selection
-ok 177 - A depends on excluded B: controller does not build or expand A/C selection
+ok 256 - A depends on excluded B: controller does not build or expand A/C selection
   ---
-  duration_ms: 0.6375
+  duration_ms: 0.686
   ...
 # Subtest: partial Jira recovery after later release advance requires a durable receipt and ancestry
-ok 178 - partial Jira recovery after later release advance requires a durable receipt and ancestry
+ok 257 - partial Jira recovery after later release advance requires a durable receipt and ancestry
   ---
-  duration_ms: 6.9161
+  duration_ms: 13.793
   ...
 # Subtest: recovery refuses unrelated release history even with an integration receipt
-ok 179 - recovery refuses unrelated release history even with an integration receipt
+ok 258 - recovery refuses unrelated release history even with an integration receipt
   ---
-  duration_ms: 3.7953
+  duration_ms: 17.0706
   ...
 # Subtest: failed integration receipt is recovered from approved intent and candidate ancestry
-ok 180 - failed integration receipt is recovered from approved intent and candidate ancestry
+ok 259 - failed integration receipt is recovered from approved intent and candidate ancestry
   ---
-  duration_ms: 5.3113
+  duration_ms: 3.1221
   ...
 # Subtest: candidate ancestry alone cannot bypass a missing or mismatched approved intent
-ok 181 - candidate ancestry alone cannot bypass a missing or mismatched approved intent
+ok 260 - candidate ancestry alone cannot bypass a missing or mismatched approved intent
   ---
-  duration_ms: 3.1241
+  duration_ms: 9.4108
   ...
 # Subtest: release report write failure retries completion without another integration
-ok 182 - release report write failure retries completion without another integration
+ok 261 - release report write failure retries completion without another integration
   ---
-  duration_ms: 6.4574
+  duration_ms: 12.7954
   ...
 # Subtest: GitHub adapter binds forbidden paths to captured immutable SHA despite mutable PR changing
-ok 183 - GitHub adapter binds forbidden paths to captured immutable SHA despite mutable PR changing
+ok 262 - GitHub adapter binds forbidden paths to captured immutable SHA despite mutable PR changing
   ---
-  duration_ms: 34.6407
+  duration_ms: 36.3197
   ...
 # Subtest: GitHub adapter refuses truncated immutable file comparisons
-ok 184 - GitHub adapter refuses truncated immutable file comparisons
+ok 263 - GitHub adapter refuses truncated immutable file comparisons
   ---
-  duration_ms: 0.9328
+  duration_ms: 1.2256
   ...
 # Subtest: GitHub recovery ancestry requires exact immutable base and descendant history
-ok 185 - GitHub recovery ancestry requires exact immutable base and descendant history
+ok 264 - GitHub recovery ancestry requires exact immutable base and descendant history
   ---
-  duration_ms: 2.4535
+  duration_ms: 2.5456
   ...
 # Subtest: successful workflow name alone is insufficient candidate test evidence
-ok 186 - successful workflow name alone is insufficient candidate test evidence
+ok 265 - successful workflow name alone is insufficient candidate test evidence
   ---
-  duration_ms: 3.6573
+  duration_ms: 4.2506
   ...
 # Subtest: a different tested checkout SHA is rejected despite successful run
-ok 187 - a different tested checkout SHA is rejected despite successful run
+ok 266 - a different tested checkout SHA is rejected despite successful run
   ---
-  duration_ms: 1.9671
+  duration_ms: 1.3804
   ...
 # Subtest: exact successful checkout proof and whole test step are required
-ok 188 - exact successful checkout proof and whole test step are required
+ok 267 - exact successful checkout proof and whole test step are required
   ---
-  duration_ms: 2.6464
+  duration_ms: 3.1779
   ...
 # Subtest: release workflow_dispatch proof binds to candidate SHA, not a synthetic merge
-ok 189 - release workflow_dispatch proof binds to candidate SHA, not a synthetic merge
+ok 268 - release workflow_dispatch proof binds to candidate SHA, not a synthetic merge
   ---
-  duration_ms: 2.1799
+  duration_ms: 5.5646
   ...
 # Subtest: Jira native adapter rereads approval resource and validates actor/context
-ok 190 - Jira native adapter rereads approval resource and validates actor/context
+ok 269 - Jira native adapter rereads approval resource and validates actor/context
   ---
-  duration_ms: 3.471
+  duration_ms: 5.4843
   ...
 # Subtest: Jira adapter rejects old approval when a later same-stage approval exists
-ok 191 - Jira adapter rejects old approval when a later same-stage approval exists
+ok 270 - Jira adapter rejects old approval when a later same-stage approval exists
   ---
-  duration_ms: 2.4972
+  duration_ms: 3.3217
   ...
 # Subtest: Jira native pending or declined state is never reported as approval
-ok 192 - Jira native pending or declined state is never reported as approval
+ok 271 - Jira native pending or declined state is never reported as approval
   ---
-  duration_ms: 1.8991
+  duration_ms: 2.5514
   ...
 # Subtest: native approval requires every assigned approver to have approved
-ok 193 - native approval requires every assigned approver to have approved
+ok 272 - native approval requires every assigned approver to have approved
   ---
-  duration_ms: 1.2414
+  duration_ms: 3.7068
   ...
 # Subtest: Jira approval context created after native approval cannot bind retroactively
-ok 194 - Jira approval context created after native approval cannot bind retroactively
+ok 273 - Jira approval context created after native approval cannot bind retroactively
   ---
-  duration_ms: 1.3985
+  duration_ms: 1.2998
   ...
 # Subtest: branch creation requires the approved branch preparation status before the first write
-ok 195 - branch creation requires the approved branch preparation status before the first write
+ok 274 - branch creation requires the approved branch preparation status before the first write
   ---
-  duration_ms: 6.0943
+  duration_ms: 11.0675
   ...
 # Subtest: a declined customer plan cannot silently reuse the original internal approval
-ok 196 - a declined customer plan cannot silently reuse the original internal approval
+ok 275 - a declined customer plan cannot silently reuse the original internal approval
   ---
-  duration_ms: 2.6769
+  duration_ms: 6.3723
   ...
 # Subtest: initial candidate builds require the release and each included ticket to be in the right state
-ok 197 - initial candidate builds require the release and each included ticket to be in the right state
+ok 276 - initial candidate builds require the release and each included ticket to be in the right state
   ---
-  duration_ms: 5.2008
+  duration_ms: 9.9993
   ...
 # Subtest: a retry while awaiting final approval revalidates the snapshot and makes no change or second transition
-ok 198 - a retry while awaiting final approval revalidates the snapshot and makes no change or second transition
+ok 277 - a retry while awaiting final approval revalidates the snapshot and makes no change or second transition
   ---
-  duration_ms: 5.6108
+  duration_ms: 9.7374
   ...
 # Subtest: an unbound approval stage or an unrelated decision cannot be mistaken for a retry
-ok 199 - an unbound approval stage or an unrelated decision cannot be mistaken for a retry
+ok 278 - an unbound approval stage or an unrelated decision cannot be mistaken for a retry
   ---
-  duration_ms: 5.6389
+  duration_ms: 6.3519
   ...
 # Subtest: a declined release can be revised in internal review and must receive a fresh decision
-ok 200 - a declined release can be revised in internal review and must receive a fresh decision
+ok 279 - a declined release can be revised in internal review and must receive a fresh decision
   ---
-  duration_ms: 5.0781
+  duration_ms: 6.576
   ...
-1..200
-# tests 200
+# Subtest: whole-tree feature pairs stay under sample/
+ok 280 - whole-tree feature pairs stay under sample/
+  ---
+  duration_ms: 2.1666
+  ...
+# Subtest: candidate contains only selected deltas, rejects stray tests, deletions, unsupported paths and missing changes
+ok 281 - candidate contains only selected deltas, rejects stray tests, deletions, unsupported paths and missing changes
+  ---
+  duration_ms: 4.2615
+  ...
+# Subtest: accept only a complete TAP transcript for the expected sample and existing test set
+ok 282 - accept only a complete TAP transcript for the expected sample and existing test set
+  ---
+  duration_ms: 5.003
+  ...
+# Subtest: whole-tree verification counts nested tests and checks names even when totals match
+ok 283 - whole-tree verification counts nested tests and checks names even when totals match
+  ---
+  duration_ms: 5.5527
+  ...
+1..283
+# tests 310
 # suites 0
-# pass 200
+# pass 310
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 14541.5119
+# duration_ms 16109.6041

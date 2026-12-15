@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-15T14:32:34.004Z",
+  "checkedAt": "2026-12-15T21:09:08.510Z",
   "scope": "OFFLINE_ONLY",
   "node": "v20.20.2",
   "platform": "win32",
-  "tests": 200,
-  "pass": 200,
+  "tests": 310,
+  "pass": 310,
   "fail": 0,
   "cancelled": 0,
   "skipped": 0,
@@ -25,6 +25,9 @@
   "approvalDraft": "SIMULATED",
   "actualIndependentApproval": "NOT_RUN",
   "actualHooks": "NOT_RUN",
+  "approvalCards": "LOCAL_LOOPBACK_ONLY",
+  "installedApps": "NOT_RUN",
+  "externalCustomerDecision": "NOT_RUN",
   "jiraToSlack": "NOT_RUN",
   "deployment": "OUT_OF_SCOPE"
 }
