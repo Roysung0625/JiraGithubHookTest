@@ -1,9 +1,12 @@
 {
   "enabled": false,
   "verified": false,
-  "note": "Observed UI IDs are environment-specific examples, not REST request-type or transition IDs. Verify before enabling.",
-  "portalIdExample": "1",
-  "uiRequestTypeExamples": { "improvement": "10014", "release": "10015" },
+  "note": "Observed JSM fields. Activate only after a site-specific REST and workflow check.",
+  "serviceDeskId": "1",
+  "requestTypes": {
+    "improvement": { "requestTypeId": "10014", "issueTypeId": "10014" },
+    "release": { "requestTypeId": "10015", "issueTypeId": "10015" }
+  },
   "scopeFields": {
     "improvement": { "summary": "summary", "currentProblem": "customfield_10054", "desiredChange": "customfield_10055", "reproduction": "customfield_10056", "desiredDate": "customfield_10057" },
     "release": { "summary": "summary", "version": "customfield_10059", "selected": "customfield_10060", "candidateSha": "customfield_10061", "baseSha": "customfield_10062", "report": "customfield_10063", "tests": "customfield_10064", "recoveryPlan": "customfield_10065" }
@@ -15,6 +18,8 @@
     "release": { "draft": "10024", "candidateVerification": "10025", "internalReview": "10027", "customerApproval": "10026", "integrationPending": "10023", "declined": "10022", "done": "10007" }
   },
   "transitions": {
+    "improvementDone": { "id": null, "fromStatusIds": ["10033"], "targetStatusId": "10007" },
+    "releaseDone": { "id": null, "fromStatusIds": ["10023"], "targetStatusId": "10007" },
     "codeReview": { "id": null, "fromStatusIds": ["10031", "10030"], "targetStatusId": "10032" },
     "releaseWaiting": { "id": null, "fromStatusIds": ["10032"], "targetStatusId": "10033" }
   }

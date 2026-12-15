@@ -37,8 +37,9 @@ test('release uses the selected commit report snapshot, not a newer PR on the sa
   const original = await io.record('POC-1', 'develop-intent');
   const newer = { ...original, head: sha('f'), report: { ...original.report, marker: `poc:pr:99:sha:${sha('f')}`, pr: 99, approval: { ...original.report.approval, sha: sha('f') } } };
   await io.save('POC-1', 'develop-intent', newer); await io.upsertReport('POC-1', newer.report);
-  const { approve } = await import('./fixture.mjs'); io.tickets.get('POC-4').releaseApproval = approve(candidate.binding);
+  const { approve } = await import('./fixture.mjs');
   io.prs.set(2, { ...io.prs.get(1), number: 2, merged: false, state: 'open', base: 'release', baseSha: candidate.base, branch: candidate.branch, head: candidate.sha });
+  io.tickets.get('POC-4').releaseApproval = approve((await c.draftRelease('POC-4', 2)).binding);
   await c.publishRelease('POC-4', 2);
   assert.doesNotMatch(plain(io.reports.get(`POC-1/${newer.report.marker}`)), /release 0\.1\.0 integrated/);
   assert.match(plain(io.reports.get(`POC-1/${original.report.marker}`)), /release 0\.1\.0 integrated/);
@@ -61,7 +62,7 @@ test('partial Jira recovery after later release advance requires a durable recei
   const { io, c } = setup(); const candidate = await io.readyRelease(c); io.failClose = 'POC-3';
   await assert.rejects(c.publishRelease('POC-4', 2), /synthetic_jira_failure/);
   io.branches.set('release', sha('f')); io.ancestors = new Set([`${candidate.sha}/${sha('f')}`]); io.failClose = null;
-  await c.publishRelease('POC-4', 2); assert.equal(io.publishes, 1); assert.deepEqual(io.closed, ['POC-1', 'POC-3']);
+  await c.publishRelease('POC-4', 2); assert.equal(io.publishes, 1); assert.deepEqual(io.closed, ['POC-1', 'POC-3', 'POC-4']);
 });
 test('recovery refuses unrelated release history even with an integration receipt', async () => {
   const { io, c } = setup(); await io.readyRelease(c); io.failClose = 'POC-3'; await assert.rejects(c.publishRelease('POC-4', 2));
@@ -78,7 +79,7 @@ test('failed integration receipt is recovered from approved intent and candidate
   await assert.rejects(c.publishRelease('POC-4', 2), /synthetic_receipt_failure/); assert.equal(io.publishes, 1);
   assert.equal(await io.record('POC-4', 'release-integrated'), null);
   io.branches.set('release', sha('f')); io.ancestors = new Set([`${candidate.sha}/${sha('f')}`]);
-  await c.publishRelease('POC-4', 2); assert.equal(io.publishes, 1); assert.deepEqual(io.closed, ['POC-1', 'POC-3']);
+  await c.publishRelease('POC-4', 2); assert.equal(io.publishes, 1); assert.deepEqual(io.closed, ['POC-1', 'POC-3', 'POC-4']);
 });
 
 test('candidate ancestry alone cannot bypass a missing or mismatched approved intent', async () => {
@@ -93,10 +94,11 @@ test('candidate ancestry alone cannot bypass a missing or mismatched approved in
 test('release report write failure retries completion without another integration', async () => {
   const { io, c } = setup(); await c.mergeDevelop(1); await io.integrated('POC-3', sha('3'));
   const candidate = await c.buildCandidate('POC-4', '0.1.0', ['POC-1', 'POC-3']);
-  const { approve } = await import('./fixture.mjs'); io.tickets.get('POC-4').releaseApproval = approve(candidate.binding);
+  const { approve } = await import('./fixture.mjs');
   io.prs.set(2, { ...io.prs.get(1), number: 2, merged: false, state: 'open', base: 'release', baseSha: candidate.base, branch: candidate.branch, head: candidate.sha });
+  io.tickets.get('POC-4').releaseApproval = approve((await c.draftRelease('POC-4', 2)).binding);
   const upsert = io.upsertReport.bind(io); let fail = true;
   io.upsertReport = async (k, r) => { if (fail && r.integration.startsWith('release ')) { fail = false; throw new Error('synthetic_report_failure'); } return upsert(k, r); };
   await assert.rejects(c.publishRelease('POC-4', 2), /synthetic_report_failure/); await c.publishRelease('POC-4', 2);
-  assert.equal(io.publishes, 1); assert.equal(io.merges, 1); assert.deepEqual(io.closed, ['POC-1', 'POC-3']);
+  assert.equal(io.publishes, 1); assert.equal(io.merges, 1); assert.deepEqual(io.closed, ['POC-1', 'POC-3', 'POC-4']);
 });

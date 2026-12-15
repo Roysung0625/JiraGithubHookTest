@@ -6,15 +6,14 @@ import { mappedScope, assertReleaseFields } from '../lib/jira-mapping.mjs';
 import { Controller } from '../lib/controller.mjs';
 import { Jira } from '../lib/jira.mjs';
 import { Live } from '../lib/live.mjs';
-import { plain, paragraph } from '../lib/report.mjs';
+import { plain } from '../lib/report.mjs';
 import { Fake, P, NOW, sha } from './fixture.mjs';
 const mapping = JSON.parse(readFileSync('config/jira-mapping.example.json'));
 const setup = () => { const io = new Fake(); return { io, c: new Controller(io, P, () => NOW) }; };
 
-test('PR creation/synchronization upserts a draft, preserves manual additions and never merges', async () => {
-  const { io, c } = setup(); await c.syncPR(1); const id = 'POC-1/poc:draft:pr:1';
-  io.reports.get(id).content.push(paragraph('Manual draft notes')); io.prs.get(1).head = sha('f'); await c.syncPR(1);
-  assert.equal(io.reports.size, 1); assert.match(plain(io.reports.get(id)), /NOT VERIFIED/); assert.match(plain(io.reports.get(id)), /Manual draft notes/); assert.equal(io.merges, 0);
+test('PR synchronization only tracks status and never drafts or merges before approval', async () => {
+  const { io, c } = setup(); await c.syncPR(1); io.prs.get(1).head = sha('f'); await c.syncPR(1);
+  assert.equal(io.reports.size, 0); assert.equal(io.merges, 0);
 });
 test('closing a PR invalidates the approval report without recording develop integration', async () => {
   const { io, c } = setup(); await c.reviewed(1); io.prs.get(1).state = 'closed'; await c.syncPR(1);

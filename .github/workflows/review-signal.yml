@@ -5,7 +5,11 @@ on:
 permissions: {}
 jobs:
   signal:
-    if: github.repository == vars.POC_REPOSITORY && vars.POC_LIVE_ENABLED == 'true' && github.event.repository.private == false
+    if: >-
+      github.repository == vars.POC_REPOSITORY && vars.POC_LIVE_ENABLED == 'true' &&
+      github.event.repository.private == false && github.event.pull_request.base.ref == 'develop' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.review.state == 'approved' || github.event.review.state == 'changes_requested' || github.event.action == 'dismissed')
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:

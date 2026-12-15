@@ -74,6 +74,7 @@ function nativeFixture(overrides = {}) {
   const context = { issueKey: 'POC-1', phase: 'development', binding: 'scope-binding', boundAt: '2026-10-04T08:00:00Z', approvalId: '1', ...overrides.context };
   const current = { id: '1', name: P.nativeStages.development, createdDate: { epochMillis: Date.parse('2026-10-04T09:00:00Z') }, completedDate: { epochMillis: Date.parse('2026-10-04T09:30:00Z') }, finalDecision: 'approved', approvers: [{ approverDecision: 'approved', approver: { accountId: 'customer' } }], ...overrides.current };
   const jira = new Jira(P, 'fixture-only', 'fixture-only', transport(path => {
+    if (path.endsWith('/properties/poc.development-pending-context')) return { value: null };
     if (path.endsWith('/properties/poc.development-context')) return { value: context };
     if (path.endsWith('/approval/1')) return current;
     if (path.includes('/approval?')) return { isLastPage: true, values: overrides.values ?? [current] };

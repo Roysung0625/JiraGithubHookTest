@@ -14,6 +14,7 @@ export function ticket(key) {
 export class Fake {
   constructor() {
     this.runId = '101'; this.tickets = new Map(['POC-1', 'POC-2', 'POC-3', 'POC-4'].map(k => [k, ticket(k)]));
+    this.tickets.get('POC-4').scope.recoveryPlan = 'Restore the previous state through a reviewed rollback.';
     this.records = new Map(); this.branches = new Map([['develop', sha('a')], ['release', sha('b')]]);
     this.prs = new Map([[1, { number: 1, author: 'developer', repository: P.repository, headRepository: P.repository, head: sha('c'), base: 'develop', baseSha: sha('a'), branch: 'feature/POC-1', draft: false, state: 'open', merged: false, files: [{ path: 'sample/a.mjs', status: 'added' }] }]]);
     this.reviewList = [{ id: 1, user: 'reviewer', state: 'APPROVED', commit: sha('c'), at: '2026-10-04T09:30:00Z' }];
@@ -46,12 +47,18 @@ export class Fake {
     this.publishes++; this.branches.set('release', head);
   }
   async closeTicket(k) { if (this.failClose === k) throw new Error('synthetic_jira_failure'); if (!this.closed.includes(k)) this.closed.push(k); }
-  async integrated(k, commit) { await this.save(k, 'develop', { squashSha: commit, scopeDigest: validateTicket(this.tickets.get(k), P) }); }
+  async integrated(k, commit) {
+    const pr = Number(k.slice(4)) + 10, head = sha('6'), scope = this.tickets.get(k).scope;
+    const report = { key: k, pr, marker: `poc:pr:${pr}:sha:${head}`, files: [], request: scope.request, scope,
+      testVerified: true, test: { runId: 10 }, approval: { sha: head, reviewer: 'reviewer', at: new Date(NOW).toISOString() } };
+    await this.save(k, 'develop', { pr, head, squashSha: commit, report, phase: 'merged', scopeDigest: validateTicket(this.tickets.get(k), P) });
+  }
   async readyRelease(c) {
     await this.integrated('POC-1', sha('1')); await this.integrated('POC-3', sha('3'));
     const candidate = await c.buildCandidate('POC-4', '0.1.0', ['POC-1', 'POC-3']);
-    this.tickets.get('POC-4').releaseApproval = approve(candidate.binding);
     this.prs.set(2, { ...this.prs.get(1), number: 2, merged: false, state: 'open', base: 'release', baseSha: candidate.base, branch: candidate.branch, head: candidate.sha });
-    return candidate;
+    const plan = await c.draftRelease('POC-4', 2);
+    this.tickets.get('POC-4').releaseApproval = approve(plan.binding);
+    return plan;
   }
 }

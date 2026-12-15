@@ -9,7 +9,7 @@ on:
     inputs:
       action:
         type: choice
-        options: [smoke, bind-approval, prepare, sync-pr, report, merge-develop, build-rc, publish-release]
+        options: [smoke, intake, bind-approval, prepare, sync-pr, report, merge-develop, build-rc, draft-release, publish-release]
         required: true
       issueKey:
         description: Synthetic POC issue or release-request issue
@@ -30,7 +30,7 @@ on:
 permissions: {}
 concurrency:
   group: poc-controller-global
-  cancel-in-progress: false
+  queue: max
 jobs:
   control:
     if: >-
@@ -40,11 +40,11 @@ jobs:
       github.ref == 'refs/heads/main'
     environment: poc-control
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
-      actions: read
+      actions: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -60,6 +60,7 @@ jobs:
           POC_PLAN_APPROVERS_JSON: ${{ secrets.POC_PLAN_APPROVERS_JSON }}
           POC_CUSTOMER_APPROVERS_JSON: ${{ secrets.POC_CUSTOMER_APPROVERS_JSON }}
           POC_DISPATCH_ACTORS_JSON: ${{ secrets.POC_DISPATCH_ACTORS_JSON }}
+          POC_STATE_SIGNING_KEY: ${{ secrets.POC_STATE_SIGNING_KEY }}
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
           JIRA_WEBHOOK_URL: ${{ secrets.JIRA_WEBHOOK_URL }}
