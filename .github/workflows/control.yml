@@ -46,7 +46,7 @@ jobs:
       pull-requests: write
       actions: write
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -60,6 +60,9 @@ jobs:
           POC_PLAN_APPROVERS_JSON: ${{ secrets.POC_PLAN_APPROVERS_JSON }}
           POC_CUSTOMER_APPROVERS_JSON: ${{ secrets.POC_CUSTOMER_APPROVERS_JSON }}
           POC_DISPATCH_ACTORS_JSON: ${{ secrets.POC_DISPATCH_ACTORS_JSON }}
+          POC_SLACK_CHANNEL: ${{ secrets.POC_SLACK_CHANNEL }}
+          POC_SETUP_JSON: ${{ secrets.POC_SETUP_JSON }}
+          POC_APP_PRIVATE_KEY: ${{ secrets.POC_APP_PRIVATE_KEY }}
           POC_STATE_SIGNING_KEY: ${{ secrets.POC_STATE_SIGNING_KEY }}
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}

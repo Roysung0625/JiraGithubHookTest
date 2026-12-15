@@ -1,0 +1,1042 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "id": 900107,
+      "name": "POC · 02 개선 요청 접수",
+      "state": "DISABLED",
+      "description": "합성 시험 전용. 대상과 숨김 헤더를 현장에서 확인한 후 활성화합니다.",
+      "authorAccountId": "ACCOUNT_ID_REQUIRED",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "ACCOUNT_ID_REQUIRED"
+      },
+      "trigger": {
+        "id": "900101",
+        "component": "TRIGGER",
+        "parentId": null,
+        "conditionParentId": null,
+        "schemaVersion": 1,
+        "type": "jira.issue.event.trigger:created",
+        "value": {
+          "eventKey": "jira:issue_created",
+          "issueEvent": "issue_created"
+        },
+        "children": [],
+        "conditions": [],
+        "connectionId": null
+      },
+      "components": [
+        {
+          "id": "900108",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.project.key}}",
+            "second": "POC",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900102",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.issueType.id}}",
+            "second": "10014",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900103",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 10,
+          "type": "jira.issue.edit",
+          "value": {
+            "operations": [
+              {
+                "field": {
+                  "type": "ID",
+                  "value": "labels"
+                },
+                "fieldType": "labels",
+                "type": "ADDREMOVE",
+                "value": {
+                  "ADD": [
+                    {
+                      "type": "NAME",
+                      "value": "synthetic-poc"
+                    }
+                  ],
+                  "REMOVE": []
+                }
+              }
+            ],
+            "advancedFields": null,
+            "sendNotifications": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900106",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://api.github.com/repos/OWNER/JiraGithubHookTest/dispatches",
+            "headers": [
+              {
+                "id": "_header_900104",
+                "name": "Content-Type",
+                "value": "application/json",
+                "headerSecure": false
+              },
+              {
+                "id": "_header_900105",
+                "name": "Authorization",
+                "value": "",
+                "headerSecure": true
+              }
+            ],
+            "method": "POST",
+            "sendIssue": false,
+            "contentType": "custom",
+            "customBody": "{\"event_type\":\"poc-command\",\"client_payload\":{\"action\":\"intake\",\"issueKey\":\"{{issue.key}}\",\"repository\":\"OWNER/JiraGithubHookTest\",\"project\":\"POC\",\"synthetic\":true}}",
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:00000000-0000-0000-0000-000000000000:project/10001"
+        ]
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "collaborators": [],
+      "billingType": "NORMAL"
+    },
+    {
+      "id": 900114,
+      "name": "POC · 03 내부 계획 승인 준비",
+      "state": "DISABLED",
+      "description": "합성 시험 전용. 대상과 숨김 헤더를 현장에서 확인한 후 활성화합니다.",
+      "authorAccountId": "ACCOUNT_ID_REQUIRED",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "ACCOUNT_ID_REQUIRED"
+      },
+      "trigger": {
+        "id": "900109",
+        "component": "TRIGGER",
+        "parentId": null,
+        "conditionParentId": null,
+        "schemaVersion": 1,
+        "type": "jira.manual.trigger.issue",
+        "value": {
+          "inputFromUsers": false,
+          "inputPrompts": [],
+          "groups": [],
+          "jQLFilter": null
+        },
+        "children": [],
+        "conditions": [],
+        "connectionId": null
+      },
+      "components": [
+        {
+          "id": "900115",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.project.key}}",
+            "second": "POC",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900110",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.jql.condition",
+          "value": "project = POC AND issuetype = 10014 AND labels = synthetic-poc AND status = 10027",
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900113",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://api.github.com/repos/OWNER/JiraGithubHookTest/dispatches",
+            "headers": [
+              {
+                "id": "_header_900111",
+                "name": "Content-Type",
+                "value": "application/json",
+                "headerSecure": false
+              },
+              {
+                "id": "_header_900112",
+                "name": "Authorization",
+                "value": "",
+                "headerSecure": true
+              }
+            ],
+            "method": "POST",
+            "sendIssue": false,
+            "contentType": "custom",
+            "customBody": "{\"event_type\":\"poc-command\",\"client_payload\":{\"action\":\"bind-approval\",\"issueKey\":\"{{issue.key}}\",\"repository\":\"OWNER/JiraGithubHookTest\",\"project\":\"POC\",\"synthetic\":true,\"phase\":\"plan\"}}",
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:00000000-0000-0000-0000-000000000000:project/10001"
+        ]
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "collaborators": [],
+      "billingType": "NORMAL"
+    },
+    {
+      "id": 900121,
+      "name": "POC · 04 승인된 계획의 브랜치 생성",
+      "state": "DISABLED",
+      "description": "합성 시험 전용. 대상과 숨김 헤더를 현장에서 확인한 후 활성화합니다.",
+      "authorAccountId": "ACCOUNT_ID_REQUIRED",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "ACCOUNT_ID_REQUIRED"
+      },
+      "trigger": {
+        "id": "900116",
+        "component": "TRIGGER",
+        "parentId": null,
+        "conditionParentId": null,
+        "schemaVersion": 1,
+        "type": "jira.issue.event.trigger:transitioned",
+        "value": {
+          "eventKey": "jira:issue_updated",
+          "issueEvent": "issue_generic",
+          "fromStatus": [],
+          "toStatus": [
+            {
+              "type": "NAME",
+              "value": "브랜치 준비"
+            }
+          ]
+        },
+        "children": [],
+        "conditions": [],
+        "connectionId": null
+      },
+      "components": [
+        {
+          "id": "900122",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.project.key}}",
+            "second": "POC",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900117",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.jql.condition",
+          "value": "project = POC AND issuetype = 10014 AND labels = synthetic-poc",
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900120",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://api.github.com/repos/OWNER/JiraGithubHookTest/dispatches",
+            "headers": [
+              {
+                "id": "_header_900118",
+                "name": "Content-Type",
+                "value": "application/json",
+                "headerSecure": false
+              },
+              {
+                "id": "_header_900119",
+                "name": "Authorization",
+                "value": "",
+                "headerSecure": true
+              }
+            ],
+            "method": "POST",
+            "sendIssue": false,
+            "contentType": "custom",
+            "customBody": "{\"event_type\":\"poc-command\",\"client_payload\":{\"action\":\"prepare\",\"issueKey\":\"{{issue.key}}\",\"repository\":\"OWNER/JiraGithubHookTest\",\"project\":\"POC\",\"synthetic\":true}}",
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:00000000-0000-0000-0000-000000000000:project/10001"
+        ]
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "collaborators": [],
+      "billingType": "NORMAL"
+    },
+    {
+      "id": 900129,
+      "name": "POC · 08 선택 후보 생성과 시험",
+      "state": "DISABLED",
+      "description": "합성 시험 전용. 대상과 숨김 헤더를 현장에서 확인한 후 활성화합니다.",
+      "authorAccountId": "ACCOUNT_ID_REQUIRED",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "ACCOUNT_ID_REQUIRED"
+      },
+      "trigger": {
+        "id": "900123",
+        "component": "TRIGGER",
+        "parentId": null,
+        "conditionParentId": null,
+        "schemaVersion": 1,
+        "type": "jira.issue.event.trigger:transitioned",
+        "value": {
+          "eventKey": "jira:issue_updated",
+          "issueEvent": "issue_generic",
+          "fromStatus": [],
+          "toStatus": [
+            {
+              "type": "NAME",
+              "value": "후보 검증"
+            }
+          ]
+        },
+        "children": [],
+        "conditions": [],
+        "connectionId": null
+      },
+      "components": [
+        {
+          "id": "900130",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.project.key}}",
+            "second": "POC",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900124",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.issueType.id}}",
+            "second": "10015",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900125",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 10,
+          "type": "jira.issue.edit",
+          "value": {
+            "operations": [
+              {
+                "field": {
+                  "type": "ID",
+                  "value": "labels"
+                },
+                "fieldType": "labels",
+                "type": "ADDREMOVE",
+                "value": {
+                  "ADD": [
+                    {
+                      "type": "NAME",
+                      "value": "synthetic-poc"
+                    }
+                  ],
+                  "REMOVE": []
+                }
+              }
+            ],
+            "advancedFields": null,
+            "sendNotifications": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900128",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://api.github.com/repos/OWNER/JiraGithubHookTest/dispatches",
+            "headers": [
+              {
+                "id": "_header_900126",
+                "name": "Content-Type",
+                "value": "application/json",
+                "headerSecure": false
+              },
+              {
+                "id": "_header_900127",
+                "name": "Authorization",
+                "value": "",
+                "headerSecure": true
+              }
+            ],
+            "method": "POST",
+            "sendIssue": false,
+            "contentType": "custom",
+            "customBody": "{\"event_type\":\"poc-command\",\"client_payload\":{\"action\":\"build-rc\",\"issueKey\":\"{{issue.key}}\",\"repository\":\"OWNER/JiraGithubHookTest\",\"project\":\"POC\",\"synthetic\":true}}",
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:00000000-0000-0000-0000-000000000000:project/10001"
+        ]
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "collaborators": [],
+      "billingType": "NORMAL"
+    },
+    {
+      "id": 900136,
+      "name": "POC · 09 릴리스 승인 준비",
+      "state": "DISABLED",
+      "description": "합성 시험 전용. 대상과 숨김 헤더를 현장에서 확인한 후 활성화합니다.",
+      "authorAccountId": "ACCOUNT_ID_REQUIRED",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "ACCOUNT_ID_REQUIRED"
+      },
+      "trigger": {
+        "id": "900131",
+        "component": "TRIGGER",
+        "parentId": null,
+        "conditionParentId": null,
+        "schemaVersion": 1,
+        "type": "jira.manual.trigger.issue",
+        "value": {
+          "inputFromUsers": false,
+          "inputPrompts": [],
+          "groups": [],
+          "jQLFilter": null
+        },
+        "children": [],
+        "conditions": [],
+        "connectionId": null
+      },
+      "components": [
+        {
+          "id": "900137",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.project.key}}",
+            "second": "POC",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900132",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.jql.condition",
+          "value": "project = POC AND issuetype = 10015 AND labels = synthetic-poc AND status = 10027",
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900135",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://api.github.com/repos/OWNER/JiraGithubHookTest/dispatches",
+            "headers": [
+              {
+                "id": "_header_900133",
+                "name": "Content-Type",
+                "value": "application/json",
+                "headerSecure": false
+              },
+              {
+                "id": "_header_900134",
+                "name": "Authorization",
+                "value": "",
+                "headerSecure": true
+              }
+            ],
+            "method": "POST",
+            "sendIssue": false,
+            "contentType": "custom",
+            "customBody": "{\"event_type\":\"poc-command\",\"client_payload\":{\"action\":\"bind-approval\",\"issueKey\":\"{{issue.key}}\",\"repository\":\"OWNER/JiraGithubHookTest\",\"project\":\"POC\",\"synthetic\":true,\"phase\":\"release\"}}",
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:00000000-0000-0000-0000-000000000000:project/10001"
+        ]
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "collaborators": [],
+      "billingType": "NORMAL"
+    },
+    {
+      "id": 900143,
+      "name": "POC · 10 고객 승인 후 release 반영",
+      "state": "DISABLED",
+      "description": "합성 시험 전용. 대상과 숨김 헤더를 현장에서 확인한 후 활성화합니다.",
+      "authorAccountId": "ACCOUNT_ID_REQUIRED",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "ACCOUNT_ID_REQUIRED"
+      },
+      "trigger": {
+        "id": "900138",
+        "component": "TRIGGER",
+        "parentId": null,
+        "conditionParentId": null,
+        "schemaVersion": 1,
+        "type": "jira.issue.event.trigger:transitioned",
+        "value": {
+          "eventKey": "jira:issue_updated",
+          "issueEvent": "issue_generic",
+          "fromStatus": [],
+          "toStatus": [
+            {
+              "type": "NAME",
+              "value": "반영 대기"
+            }
+          ]
+        },
+        "children": [],
+        "conditions": [],
+        "connectionId": null
+      },
+      "components": [
+        {
+          "id": "900144",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.project.key}}",
+            "second": "POC",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900139",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.jql.condition",
+          "value": "project = POC AND issuetype = 10015 AND labels = synthetic-poc",
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900142",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://api.github.com/repos/OWNER/JiraGithubHookTest/dispatches",
+            "headers": [
+              {
+                "id": "_header_900140",
+                "name": "Content-Type",
+                "value": "application/json",
+                "headerSecure": false
+              },
+              {
+                "id": "_header_900141",
+                "name": "Authorization",
+                "value": "",
+                "headerSecure": true
+              }
+            ],
+            "method": "POST",
+            "sendIssue": false,
+            "contentType": "custom",
+            "customBody": "{\"event_type\":\"poc-command\",\"client_payload\":{\"action\":\"publish-release\",\"issueKey\":\"{{issue.key}}\",\"repository\":\"OWNER/JiraGithubHookTest\",\"project\":\"POC\",\"synthetic\":true}}",
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:00000000-0000-0000-0000-000000000000:project/10001"
+        ]
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "collaborators": [],
+      "billingType": "NORMAL"
+    },
+    {
+      "id": 900164,
+      "name": "POC · 02·04·10 처리 확인 후 Slack 기록",
+      "state": "DISABLED",
+      "description": "합성 시험 전용. 대상과 숨김 헤더를 현장에서 확인한 후 활성화합니다.",
+      "authorAccountId": "ACCOUNT_ID_REQUIRED",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "ACCOUNT_ID_REQUIRED"
+      },
+      "trigger": {
+        "id": "900151",
+        "component": "TRIGGER",
+        "parentId": null,
+        "conditionParentId": null,
+        "schemaVersion": 1,
+        "type": "jira.incoming.webhook",
+        "value": {
+          "webhookToken": "",
+          "searchOrProvide": "search",
+          "jql": "project = POC AND labels = synthetic-poc AND key = \"{{webhookData.issueKey.replaceAll(\"[^A-Z0-9-]\",\"\")}}\""
+        },
+        "children": [],
+        "conditions": [],
+        "connectionId": null
+      },
+      "components": [
+        {
+          "id": "900165",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{issue.project.key}}",
+            "second": "POC",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900152",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.project}}",
+            "second": "POC",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900153",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.repository}}",
+            "second": "OWNER/JiraGithubHookTest",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900154",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.synthetic}}",
+            "second": "true",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900155",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.issueKey}}",
+            "second": "{{issue.key}}",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900156",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.eventId}}",
+            "second": "{{issue.properties.pocPending.value.eventId}}",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900157",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.event}}",
+            "second": "{{issue.properties.pocPending.value.event}}",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900158",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.runId}}",
+            "second": "{{issue.properties.pocPending.value.runId}}",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900159",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.message}}",
+            "second": "{{issue.properties.pocPending.value.message}}",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900160",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webhookData.eventId}}",
+            "second": "{{issue.properties.pocSlackLast.eventId}}",
+            "operator": "NOT_EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900147",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://slack.com/api/chat.postMessage",
+            "headers": [
+              {
+                "id": "_header_900145",
+                "name": "Content-Type",
+                "value": "application/json",
+                "headerSecure": false
+              },
+              {
+                "id": "_header_900146",
+                "name": "Authorization",
+                "value": "",
+                "headerSecure": true
+              }
+            ],
+            "method": "POST",
+            "sendIssue": false,
+            "contentType": "custom",
+            "customBody": "{\"channel\":\"CTESTONLY\",\"text\":\"[POC] {{issue.key}} · {{webhookData.message}}\\nhttps://jira.example.invalid/browse/{{issue.key}}\\nOWNER/JiraGithubHookTest · run {{webhookData.runId}}\",\"unfurl_links\":false,\"unfurl_media\":false,\"mrkdwn\":false}",
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900161",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webResponse.status}}",
+            "second": "200",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900162",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webResponse.body.ok}}",
+            "second": "true",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900163",
+          "component": "CONDITION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.comparator.condition",
+          "value": {
+            "first": "{{webResponse.body.channel}}",
+            "second": "CTESTONLY",
+            "operator": "EQUALS"
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        },
+        {
+          "id": "900150",
+          "component": "ACTION",
+          "parentId": null,
+          "conditionParentId": null,
+          "schemaVersion": 1,
+          "type": "jira.issue.outgoing.webhook",
+          "value": {
+            "url": "https://jira.example.invalid/rest/api/3/issue/{{issue.key}}/properties/pocSlackLast",
+            "headers": [
+              {
+                "id": "_header_900148",
+                "name": "Content-Type",
+                "value": "application/json",
+                "headerSecure": false
+              },
+              {
+                "id": "_header_900149",
+                "name": "Authorization",
+                "value": "",
+                "headerSecure": true
+              }
+            ],
+            "method": "PUT",
+            "sendIssue": false,
+            "contentType": "custom",
+            "customBody": "{\"eventId\":\"{{webhookData.eventId}}\",\"challenge\":\"{{webhookData.challenge}}\",\"applied\":true,\"channel\":\"{{webResponse.body.channel}}\",\"ts\":\"{{webResponse.body.ts}}\"}",
+            "responseEnabled": true,
+            "continueOnErrorEnabled": false
+          },
+          "children": [],
+          "conditions": [],
+          "connectionId": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:00000000-0000-0000-0000-000000000000:project/10001"
+        ]
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "collaborators": [],
+      "billingType": "NORMAL"
+    }
+  ]
+}
