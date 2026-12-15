@@ -21,20 +21,22 @@ const example = {
   done:['POC-101','POC-103','POC-104'], unselectedStatus:'릴리스 대기',
   developFiles:['A.mjs','B.mjs','C.mjs'], releaseFiles:['A.mjs','C.mjs'], releaseBase:'a'.repeat(40),
   candidate:'b'.repeat(40),releaseHead:'b'.repeat(40),selectedCommitCount:2,blockedBeforeApproval:true,blockedOnDecline:true,duplicateMergeCount:0,
-  slack:[2,4,2,4,2,4,10].map(step=>({step})),approvedDraft:'완료보고 초안 · PR 승인 완료 / 통합 대기\n<text>\n```',
+  blockedWhileTesting:true,sameDraftAfterCI:true,testedDraft:'전체 시험 통과 · 담당자 수동 기록 · develop 통합 대기',
+  blockedOnReleaseDecline:true,releaseDecisions:2,reboundAfterRevision:true,
+  slack:[2,4,2,4,2,4,10].map(step=>({step})),approvedDraft:'완료보고 초안 · PR 승인 완료 / 통합 대기 · 시험 증거 미확인 (진행 중)\n<text>\n```',
   approvalPlan:'전체 시험 통과 · POC-101 POC-103',finalReport:'담당자 수동 기록 · release 0.1.0 integrated',
   stages:Array.from({length:10},(_,i)=>({step:i+1,name:'업무',result:'PASS'}))
 };
 test('the Actions report labels simulated approvals and keeps the developer draft inside a safe code block', () => {
   const text = scenarioSummary(example);
-  assert.match(text,/합성 시험/); assert.match(text,/실제 고객 승인/);
+  assert.match(text,/시험 직후/); assert.match(text,/합성 시험/); assert.match(text,/실제 고객 승인/);
   assert.match(text,/PR 승인 완료 \/ 통합 대기/);
   assert.match(text,/    <text>\n    ```/);
   assert.match(text,/A\.mjs, C\.mjs/);
 });
 test('evidence is rejected for a stale release SHA, included B, missing gate or absent delivery', () => {
   for (const patch of [{networkRequests:4},{candidate:'0'.repeat(40)},{releaseFiles:example.developFiles},{blockedBeforeApproval:false},
-      {slack:[]},{stages:example.stages.slice(1)},{approvedDraft:'already integrated'},{duplicateMergeCount:1}]) {
+      {slack:[]},{testedDraft:'통합 완료'},{blockedWhileTesting:false},{sameDraftAfterCI:false},{blockedOnReleaseDecline:false},{releaseDecisions:1},{reboundAfterRevision:false},{stages:example.stages.slice(1)},{approvedDraft:'already integrated'},{duplicateMergeCount:1}]) {
     assert.throws(()=>verifyScenario({...example,...patch}));
   }
 });

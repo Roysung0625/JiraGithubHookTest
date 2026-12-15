@@ -1,30 +1,25 @@
 # JiraGithubHookTest
 
-Jira 승인, GitHub PR·선택 릴리스, Slack 알림을 연결하는 연동 시험용 PoC입니다.
+Jira Service Management에 접수된 개선 요청을 GitHub에서 개발하고, 고객이 승인한 변경만 `release`에 반영하는 연동 실습입니다. **개발 PR을 승인하면 GitHub Actions가 즉시 Jira 내부 완료보고 초안을 작성**하도록 설계했습니다. `develop` 통합과 고객 최종 승인 결과는 별도로 기록합니다.
 
-## 주요 기능
+[검증 보고서 내려받기](evidence/report.html) · [검증 현황](docs/STATUS.md) · [완료보고 예시](evidence/approval-example.md) · [10단계 실습](docs/tutorial.md) · [문서 목록](docs/README.md)
 
-- Jira 승인 상태를 확인해 개발 및 릴리스 진행 여부 판단
-- GitHub PR 변경·리뷰·CI 결과를 Jira에 보고
-- 선택한 변경만 릴리스 후보에 반영
-- 알림 중복 방지와 실패 후 복구 흐름 검증
+## 로컬에서 시작하기
 
-## 로컬 실행
+저장소 루트에서 Node.js 20.20 이상과 Git을 사용합니다. 별도 패키지 설치 없이 실행됩니다.
 
-Node.js 20.20 이상과 Git이 필요하며, 외부 npm 패키지 설치는 필요하지 않습니다.
+~~~sh
+node scripts/demo.mjs
+node scripts/test.mjs
+node scripts/verify.mjs
+~~~
 
-```sh
-git clone https://github.com/Roysung0625/JiraGithubHookTest.git
-cd JiraGithubHookTest
-npm test
-npm run demo
-node scripts/public-check.mjs
-```
+실습은 임시 Git 저장소에서 A·B·C를 개발한 뒤 A·C만 선택해 릴리스합니다. 외부 서비스와 승인자는 모의 응답으로 대체합니다. `LOCAL_GIT_SIMULATED_SERVICES`와 `networkRequests: 0`을 확인하세요.
 
-테스트와 데모는 가상 데이터 및 로컬 Git 저장소를 사용합니다. 데모 결과의 `SIMULATED_ONLY`는 모의 실행을 뜻합니다.
+## 실제 서비스 연결
 
-## 실제 연동 설정
+[연동 설정](docs/SETUP.md)과 [Jira 필드·상태](docs/JIRA.md)를 먼저 확인하세요. `node scripts/readiness.mjs`는 로컬 설정의 누락 항목을 보여줍니다. 초기 상태에서는 종료 코드 2로 실연동 준비가 필요함을 알립니다.
 
-실제 Jira↔GitHub hook과 Slack 알림은 아직 연결·검증되지 않았으며, 기본 설정에서 live 실행은 비활성화되어 있습니다. 실제 연동에는 별도 인증 정보, 승인자, webhook 및 보호 환경 설정이 필요합니다. `.env.example`은 참고용이며 자동으로 로드되지 않습니다.
+Jira 워크플로를 저장했고 가져온 7개 규칙은 전부 꺼져 있습니다. 실행 전에 [수동 규칙 두 개의 실행자 조건](docs/automation-maintenance.md)과 연동 계정 및 승인자를 확인해야 합니다. GitHub Actions의 합성 시험, 실제 Jira 시험 티켓 및 Slack 직접 발송과 서비스 간 자동 연동 결과를 [검증 기록](docs/STATUS.md)에 구분했습니다. 배포 작업은 포함하지 않습니다.
 
-자세한 내용은 [연동 설정](docs/SETUP.md), [구조](docs/ARCHITECTURE.md), [재현 방법](docs/REPRODUCE.md), [현재 상태](docs/STATUS.md)를 참고하세요.
+자세한 설계는 [구조 문서](docs/architecture.md), 검증 방법은 [재현 절차](docs/REPRODUCE.md), 작업 지침은 [AGENTS.md](AGENTS.md)를 참고하세요.

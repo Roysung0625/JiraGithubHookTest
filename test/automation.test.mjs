@@ -92,6 +92,8 @@ test('disabled Jira import template posts only accepted commands to known endpoi
       assert.equal(slack.value.url, 'https://slack.com/api/chat.postMessage');
       const text = JSON.parse(slack.value.customBody).text;
       assert.doesNotMatch(text, /summary|description|email/);
+      assert.ok(text.includes('https://jira.example.invalid/browse/{{issue.key}}'));
+      assert.ok(text.includes('https://github.com/OWNER/JiraGithubHookTest/actions/runs/{{webhookData.runId}}'));
       const checks = JSON.stringify(rule.components.slice(rule.components.indexOf(slack)+1, rule.components.indexOf(receipt)));
       assert.match(checks, /webResponse.body.ok/); assert.match(checks, /webResponse.body.channel/);
       assert.match(receipt.value.url, /properties\/pocSlackLast$/);
@@ -108,4 +110,42 @@ test('disabled Jira import template posts only accepted commands to known endpoi
     actions.push([parsed.action, parsed.phase]);
   }
   assert.deepEqual(actions, [['intake', undefined], ['bind-approval','plan'], ['prepare',undefined], ['build-rc',undefined], ['bind-approval','release']].concat([['publish-release',undefined]]));
+});
+
+test('manual dispatch is stopped for a different initiating user before the GitHub request', async()=>{
+  const {automationTemplate,sampleTarget}=await import('../lib/automation.mjs');
+  const rules=automationTemplate({...sampleTarget,actor:'test-planner'}).rules.filter(r=>r.trigger.type==='jira.manual.trigger.issue');
+  assert.equal(rules.length,2);
+  for(const r of rules){
+    const triggerGuard=r.components.findIndex(c=>c.type==='jira.comparator.condition' &&
+      c.value.first==='{{initiator.accountId}}' && c.value.operator==='EQUALS' && c.value.second==='test-planner');
+    const dispatchIndex=r.components.findIndex(c=>c.type==='jira.issue.outgoing.webhook');
+    assert.ok(triggerGuard>0 && triggerGuard<dispatchIndex);
+    assert.ok(!r.components[dispatchIndex].value.customBody.includes('test-planner'));
+  }
+});
+
+test('optional Jira connectivity check reads one fixed GitHub Actions record and pings Slack api.test without user data', async()=>{
+  const {readOnlyCheck,sampleTarget}=await import('../lib/automation.mjs');
+  const input={ticket:'POC-7',runId:49546169438,head:'a'.repeat(40)};
+  const {rules:[r]}=readOnlyCheck(sampleTarget,input);
+  assert.equal(r.state,'DISABLED');
+  assert.equal(r.trigger.type,'jira.manual.trigger.issue');
+  assert.equal(r.ruleScope.resources.length,1);
+  assert.ok(r.components.find(c=>c.value.second==='POC-7'));
+  assert.ok(r.components.find(c=>c.value.first==='{{initiator.accountId}}'));
+  const requests=r.components.filter(c=>c.type==='jira.issue.outgoing.webhook').map(c=>c.value);
+  assert.deepEqual(requests.map(x=>x.url),['https://api.github.com/repos/OWNER/JiraGithubHookTest/actions/runs/49546169438','https://slack.com/api/api.test']);
+  assert.deepEqual(requests.map(x=>x.method),['GET','POST']);
+  for(const v of requests) {
+    assert.equal(v.sendIssue,false);assert.ok(!v.customBody);
+    assert.ok(v.headers.every(h=>h.name==='Accept' || h.name==='User-Agent'));
+    assert.equal(v.responseEnabled,true);assert.equal(v.continueOnErrorEnabled,false);
+  }
+  assert.ok(r.components.every(c=>c.component==='CONDITION'||['codebarrel.action.log','jira.issue.outgoing.webhook'].includes(c.type)));
+  assert.ok(r.components.some(c=>c.value.first==='{{webResponse.body.head_sha}}' && c.value.second===input.head));
+  assert.ok(r.components.some(c=>c.value.first==='{{webResponse.body.conclusion}}' && c.value.second==='success'));
+  assert.equal(r.components.at(-1).type,'codebarrel.action.log');
+  for(const patch of [{ticket:'OPS-7'},{ticket:'POC-0'},{runId:'4/../../'},{runId:0},{head:'zz'}])
+    assert.throws(()=>readOnlyCheck(sampleTarget,{...input,...patch}),/PROBE_INPUT/);
 });

@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T13:40:43.126Z",
+  "title": "Design System: JiraGithubHookTest",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "백색",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 255)",
+          "oklch(25% 0.000 255)",
+          "oklch(36% 0.000 255)",
+          "oklch(48% 0.000 255)",
+          "oklch(60% 0.000 255)",
+          "oklch(72% 0.000 255)",
+          "oklch(84% 0.000 255)",
+          "oklch(95% 0.000 255)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "잉크색",
+        "canonical": "#182e48",
+        "tonalRamp": [
+          "oklch(15% 0.021 253)",
+          "oklch(25% 0.035 253)",
+          "oklch(36% 0.046 253)",
+          "oklch(48% 0.055 253)",
+          "oklch(60% 0.055 253)",
+          "oklch(72% 0.048 253)",
+          "oklch(84% 0.036 253)",
+          "oklch(95% 0.020 253)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "슬레이트색",
+        "canonical": "#475e73",
+        "tonalRamp": [
+          "oklch(15% 0.019 246)",
+          "oklch(25% 0.031 246)",
+          "oklch(36% 0.041 246)",
+          "oklch(48% 0.049 246)",
+          "oklch(60% 0.049 246)",
+          "oklch(72% 0.043 246)",
+          "oklch(84% 0.032 246)",
+          "oklch(95% 0.018 246)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "구분선",
+        "canonical": "#cedbe5",
+        "tonalRamp": [
+          "oklch(15% 0.014 244)",
+          "oklch(25% 0.023 244)",
+          "oklch(36% 0.030 244)",
+          "oklch(48% 0.036 244)",
+          "oklch(60% 0.036 244)",
+          "oklch(72% 0.031 244)",
+          "oklch(84% 0.023 244)",
+          "oklch(95% 0.013 244)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "옅은 청색",
+        "canonical": "#f1f6fa",
+        "tonalRamp": [
+          "oklch(15% 0.010 239)",
+          "oklch(25% 0.017 239)",
+          "oklch(36% 0.023 239)",
+          "oklch(48% 0.027 239)",
+          "oklch(60% 0.027 239)",
+          "oklch(72% 0.023 239)",
+          "oklch(84% 0.018 239)",
+          "oklch(95% 0.010 239)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "선택 청색",
+        "canonical": "#164f86",
+        "tonalRamp": [
+          "oklch(15% 0.046 251)",
+          "oklch(25% 0.078 251)",
+          "oklch(36% 0.102 251)",
+          "oklch(48% 0.122 251)",
+          "oklch(60% 0.122 251)",
+          "oklch(72% 0.106 251)",
+          "oklch(84% 0.079 251)",
+          "oklch(95% 0.044 251)"
+        ]
+      },
+      "included": {
+        "role": "secondary",
+        "displayName": "반영 청록",
+        "canonical": "#09695a",
+        "tonalRamp": [
+          "oklch(15% 0.035 174)",
+          "oklch(25% 0.058 174)",
+          "oklch(36% 0.076 174)",
+          "oklch(48% 0.091 174)",
+          "oklch(60% 0.091 174)",
+          "oklch(72% 0.079 174)",
+          "oklch(84% 0.059 174)",
+          "oklch(95% 0.033 174)"
+        ]
+      },
+      "pending": {
+        "role": "secondary",
+        "displayName": "미확인 황갈색",
+        "canonical": "#8c4911",
+        "tonalRamp": [
+          "oklch(15% 0.048 59)",
+          "oklch(25% 0.081 59)",
+          "oklch(36% 0.106 59)",
+          "oklch(48% 0.126 59)",
+          "oklch(60% 0.126 59)",
+          "oklch(72% 0.110 59)",
+          "oklch(84% 0.082 59)",
+          "oklch(95% 0.045 59)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "키보드 포커스 주황",
+        "canonical": "#cb6521",
+        "tonalRamp": [
+          "oklch(15% 0.053 52)",
+          "oklch(25% 0.089 52)",
+          "oklch(36% 0.117 52)",
+          "oklch(48% 0.139 52)",
+          "oklch(60% 0.139 52)",
+          "oklch(72% 0.121 52)",
+          "oklch(84% 0.090 52)",
+          "oklch(95% 0.050 52)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "report-title": {
+        "displayName": "보고서 제목",
+        "purpose": "문서 첫머리에서 보고서의 주제를 알립니다."
+      },
+      "section-title": {
+        "displayName": "섹션 제목",
+        "purpose": "업무 흐름, 기록 비교, 실측 범위를 구분합니다."
+      },
+      "detail-title": {
+        "displayName": "근거 소제목",
+        "purpose": "선택한 단계의 핵심 처리 조건 또는 서비스 이름을 표시합니다."
+      },
+      "conclusion": {
+        "displayName": "결론 문장",
+        "purpose": "A·C 포함과 B 대기를 짧게 전달합니다."
+      },
+      "body": {
+        "displayName": "설명 본문",
+        "purpose": "역할, 처리 조건과 실측 범위를 설명합니다."
+      },
+      "hash": {
+        "displayName": "파일명과 SHA",
+        "purpose": "브랜치 도식의 펼친 근거에서 경로와 SHA를 읽습니다."
+      }
+    },
+    "motion": [
+      {
+        "name": "reader-selection",
+        "value": "background-color 160ms ease-out, color 160ms ease-out",
+        "purpose": "단계와 보고 시점 선택의 배경 및 글자색을 전환합니다."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "동작 줄이기 환경에서 선택 색을 즉시 표시합니다."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "single-column-intro",
+        "value": "980px"
+      },
+      {
+        "name": "compact-report",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "브랜치 도식",
+      "kind": "custom",
+      "refersTo": "release-diagram",
+      "description": "develop의 A·B·C에서 A·C만 release로 이동한 경로를 보여 줍니다.",
+      "html": "<figure class=\"ds-diagram\" aria-labelledby=\"ds-diagram-title\"><figcaption id=\"ds-diagram-title\">선택 릴리스 <span>0.1.0</span></figcaption><div class=\"ds-rails\"><div class=\"ds-railnames\"><strong>develop</strong><strong>release</strong></div><div class=\"ds-track\" role=\"img\" aria-label=\"develop의 A, B, C 가운데 A와 C를 release에 반영. B는 대기\"><svg width=\"100%\" height=\"100%\" viewBox=\"0 0 600 152\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path stroke=\"#6d86ac\" d=\"M0 30H600\"/><path stroke=\"#0e7767\" d=\"M0 121H600\"/><path stroke=\"#0e7767\" stroke-dasharray=\"5 5\" d=\"M90 30C90 84 174 69 174 121 M465 30C465 84 522 69 522 121\"/></svg><span class=\"ds-node ds-a\">A</span><span class=\"ds-node ds-b\">B</span><span class=\"ds-node ds-c\">C</span><span class=\"ds-node ds-a2\">A</span><span class=\"ds-node ds-c2\">C</span><span class=\"ds-defer\">B 대기</span></div><div class=\"ds-railend\"><span>3건 통합</span><strong>2건 반영</strong></div></div><div class=\"ds-entries\"><span><b>A</b>접수 번호</span><span><b>B</b>우선순위</span><span><b>C</b>예상 영업일</span></div></figure>",
+      "css": ":host{color:#182e48;font:1rem/1.7 \"Segoe UI\",\"Malgun Gothic\",\"Apple SD Gothic Neo\",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ds-diagram{margin:0;background:#f1f6fa;border-radius:14px;padding:1.25rem 1.6rem 1rem}.ds-diagram figcaption,.ds-entries{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}.ds-diagram figcaption{font-weight:700;font-size:1.05rem}.ds-diagram figcaption span{font-weight:500;font-size:.875rem;color:#475e73}.ds-rails{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem}.ds-railnames,.ds-railend,.ds-track{height:152px;position:relative}.ds-railnames,.ds-railend{display:grid;grid-template-rows:60px 60px;gap:31px;align-items:center}.ds-railnames{font-size:.94rem}.ds-railend{font-size:.88rem;color:#475e73}.ds-railend strong,.ds-railnames strong+strong{color:#09695a}.ds-track svg{position:absolute;inset:0;overflow:visible}.ds-track path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}.ds-node,.ds-defer{position:absolute;transform:translate(-50%,-50%);left:15%;top:30px}.ds-node{box-sizing:border-box;background:#fff;border:2px solid #164f86;color:#164f86;display:grid;place-items:center;border-radius:50%;width:31px;height:31px;font-size:.9rem;font-weight:700}.ds-node.ds-b{left:46%;border-color:#768da6;color:#475e73}.ds-node.ds-c{left:77.5%}.ds-node.ds-a2,.ds-node.ds-c2{top:121px;background:#09695a;color:#fff;border-color:#09695a;left:29%}.ds-node.ds-c2{left:87%}.ds-defer{top:73px;left:46%;text-align:center;color:#475e73;font-size:.85rem;white-space:nowrap}.ds-entries{justify-content:center;gap:.7rem 1.4rem;font-size:.865rem;padding-bottom:.85rem}.ds-entries b{margin-right:.4rem}@media(max-width:980px){.ds-entries{gap:1rem 2rem}.ds-rails{gap:1.4rem}}@media(max-width:600px){.ds-diagram{padding:1rem .95rem .85rem}.ds-rails{gap:.55rem;grid-template-columns:auto minmax(0,1fr)}.ds-railnames{font-size:.82rem}.ds-railend{display:none}.ds-entries{font-size:.8rem;gap:.5rem 1rem}.ds-entries b{margin-right:.22rem}.ds-node{width:27px;height:27px;font-size:.825rem}}"
+    },
+    {
+      "name": "단계 선택과 근거",
+      "kind": "custom",
+      "refersTo": "step-selector",
+      "description": "단계 중 하나를 선택해 담당자와 처리 조건을 확인합니다.",
+      "html": "<fieldset class=\"ds-stage\"><legend>단계 선택</legend><input class=\"ds-radio\" type=\"radio\" name=\"ds-stage\" id=\"ds-stage-7\" aria-controls=\"ds-stage-body-7\"><label for=\"ds-stage-7\"><span>7</span>PR 생성</label><article id=\"ds-stage-body-7\"><div class=\"ds-detail\"><div><strong>7단계</strong> · 개발자</div><h3>PR을 열면 Jira가 코드 검토 중으로 이동합니다.</h3></div></article><input class=\"ds-radio\" type=\"radio\" name=\"ds-stage\" id=\"ds-stage-8\" aria-controls=\"ds-stage-body-8\" checked><label for=\"ds-stage-8\"><span>8</span>PR 승인</label><article id=\"ds-stage-body-8\"><div class=\"ds-detail\"><div><strong>8단계</strong> · 검토자 · GitHub Actions</div><h3>PR을 승인하면 통합 전에 완료보고 초안이 생깁니다.</h3></div></article></fieldset>",
+      "css": ":host{color:#182e48;font:1rem/1.7 \"Segoe UI\",\"Malgun Gothic\",\"Apple SD Gothic Neo\",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ds-stage{border:0;padding:0;min-width:0;margin:0;display:grid;isolation:isolate}.ds-stage .ds-radio,.ds-stage legend{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ds-stage label{box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:47px;color:#475e73;font-weight:600;transition:background-color 160ms ease-out,color 160ms ease-out}.ds-stage label:hover{color:#182e48;background:#e6eff7}.ds-stage .ds-radio:checked+label{background:#164f86;color:#fff}.ds-stage .ds-radio:focus-visible+label{outline:3px solid #cb6521;outline-offset:3px;position:relative;z-index:2}.ds-stage .ds-radio:active+label{background:#123f68;color:#fff}.ds-stage article{display:none;grid-column:1/-1;order:1;min-width:0}.ds-stage .ds-radio:checked+label+article{display:block}@media(prefers-reduced-motion:reduce){.ds-stage label{transition:none}}.ds-stage{grid-template-columns:repeat(10,1fr);gap:4px}.ds-stage label{flex-direction:column;gap:.2rem;border:1px solid #cedbe5;border-radius:7px;line-height:1.35;font-size:.87rem;padding:.7rem .25rem}.ds-stage label span{font-size:1.1rem;font-weight:700}.ds-stage .ds-radio:checked+label{border-color:#164f86}.ds-detail{padding:1.45rem 1.65rem;margin-top:.6rem;background:#f1f6fa;border-radius:10px}.ds-detail>div{font-size:.895rem;color:#164f86}.ds-detail h3{font-size:1.13rem;line-height:1.36;letter-spacing:-.028em;text-wrap:balance;margin:.4rem 0}@media(max-width:980px){.ds-stage{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:600px){.ds-stage label{font-size:.78rem;min-height:75px;padding:.45rem .13rem}.ds-stage label span{font-size:.96rem}.ds-detail{padding:1rem}.ds-detail h3{font-size:1.07rem}}"
+    },
+    {
+      "name": "보고 기록 비교",
+      "kind": "custom",
+      "refersTo": "proof-reader",
+      "description": "승인 직후, 릴리스 승인안 및 반영 후의 기록을 한 프레임에서 비교합니다.",
+      "html": "<fieldset class=\"ds-proof\"><legend>기록 시점 선택</legend><input class=\"ds-radio\" type=\"radio\" name=\"ds-proof\" id=\"ds-proof-1\" aria-controls=\"ds-proof-body-1\" checked><label for=\"ds-proof-1\">승인 직후</label><article id=\"ds-proof-body-1\"><h3>승인 직후</h3><pre>합성 요청 POC-101\nPR 승인 확인 · develop 통합 대기</pre></article><input class=\"ds-radio\" type=\"radio\" name=\"ds-proof\" id=\"ds-proof-2\" aria-controls=\"ds-proof-body-2\"><label for=\"ds-proof-2\">릴리스 승인안</label><article id=\"ds-proof-body-2\"><h3>릴리스 승인안</h3><pre>반영 대상 A·C\n후보 시험 확인 · 고객 최종 승인 대기</pre></article><input class=\"ds-radio\" type=\"radio\" name=\"ds-proof\" id=\"ds-proof-3\" aria-controls=\"ds-proof-body-3\"><label for=\"ds-proof-3\">반영 후</label><article id=\"ds-proof-body-3\"><h3>반영 후</h3><pre>A·C 반영 · B 릴리스 대기</pre></article></fieldset>",
+      "css": ":host{color:#182e48;font:1rem/1.7 \"Segoe UI\",\"Malgun Gothic\",\"Apple SD Gothic Neo\",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ds-proof{border:0;padding:0;min-width:0;margin:0;display:grid;isolation:isolate}.ds-proof .ds-radio,.ds-proof legend{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ds-proof label{box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:47px;color:#475e73;font-weight:600;transition:background-color 160ms ease-out,color 160ms ease-out}.ds-proof label:hover{color:#182e48;background:#e6eff7}.ds-proof .ds-radio:checked+label{background:#164f86;color:#fff}.ds-proof .ds-radio:focus-visible+label{outline:3px solid #cb6521;outline-offset:3px;position:relative;z-index:2}.ds-proof .ds-radio:active+label{background:#123f68;color:#fff}.ds-proof article{display:none;grid-column:1/-1;order:1;min-width:0}.ds-proof .ds-radio:checked+label+article{display:block}@media(prefers-reduced-motion:reduce){.ds-proof label{transition:none}}.ds-proof{grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #cedbe5;border-radius:10px}.ds-proof label{font-size:.95rem;padding:.85rem}.ds-proof label:first-of-type{border-radius:9px 0 0 0}.ds-proof label:last-of-type{border-radius:0 9px 0 0}.ds-proof label:nth-of-type(2){border-inline:1px solid #cedbe5}.ds-proof article{border-top:1px solid #cedbe5}.ds-proof h3{display:none}.ds-proof pre{padding:1.4rem 1.7rem;margin:0;color:#243f5c;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:.94rem/1.86 \"Segoe UI\",\"Malgun Gothic\",sans-serif;tab-size:2}@media(max-width:600px){.ds-proof label{font-size:.82rem;padding:.55rem .25rem}.ds-proof pre{font-size:.88rem;padding:1rem}}"
+    },
+    {
+      "name": "근거 펼침",
+      "kind": "custom",
+      "refersTo": "evidence-disclosure",
+      "description": "검증한 파일과 커밋 비교의 설명을 펼칩니다.",
+      "html": "<details class=\"ds-disclosure\"><summary>검증한 파일과 SHA</summary><p>기준에서 두 커밋만 추가했습니다. 승인 후보와 최종 release의 SHA가 같습니다.</p></details>",
+      "css": ":host{color:#182e48;font:1rem/1.7 \"Segoe UI\",\"Malgun Gothic\",\"Apple SD Gothic Neo\",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ds-disclosure{border-top:1px solid #cedbe5}.ds-disclosure summary{padding:.7rem 0 .13rem;color:#164f86;font-weight:600;cursor:pointer;font-size:.94rem}.ds-disclosure summary:hover{text-decoration:underline;text-underline-offset:4px}.ds-disclosure summary:focus-visible{outline:3px solid #cb6521;outline-offset:3px}.ds-disclosure p{max-width:72ch;margin:.6rem 0 0;font-size:.92rem;color:#475e73}"
+    },
+    {
+      "name": "실측 근거 표",
+      "kind": "custom",
+      "refersTo": "evidence-table-heading",
+      "description": "합성 요청의 키, 현재 상태와 반영 계획을 열 단위로 대조합니다.",
+      "html": "<table class=\"ds-evidence-table\"><caption>실제 Jira의 합성 요청</caption><thead><tr><th>업무</th><th>요청 키</th><th>현재 상태</th><th>계획</th></tr></thead><tbody><tr><td>A</td><td>POC-4</td><td>내부 검토</td><td>포함</td></tr><tr><td>B</td><td>POC-6</td><td>내부 검토</td><td>제외</td></tr></tbody></table>",
+      "css": ":host{color:#182e48;font:1rem/1.7 \"Segoe UI\",\"Malgun Gothic\",\"Apple SD Gothic Neo\",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ds-evidence-table{margin-top:1rem;width:100%;border-collapse:collapse;font-size:.94rem}.ds-evidence-table caption{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ds-evidence-table td,.ds-evidence-table th{padding:.65rem 1rem;text-align:left}.ds-evidence-table tr+tr td{border-top:1px solid #e1e9ef}.ds-evidence-table th{background:#f1f6fa;font-weight:600}@media(max-width:600px){.ds-evidence-table td,.ds-evidence-table th{padding:.6rem .4rem;font-size:.86rem}}"
+    },
+    {
+      "name": "문서 탐색",
+      "kind": "nav",
+      "description": "업무 단계, 완료보고 비교, 실제 연동 근거로 이동합니다.",
+      "html": "<nav class=\"ds-document-nav\" aria-label=\"문서\"><a href=\"#trace\">10단계</a><a href=\"#draft\">완료보고</a><a href=\"#live\">실제 연동</a></nav>",
+      "css": ":host{color:#182e48;font:1rem/1.7 \"Segoe UI\",\"Malgun Gothic\",\"Apple SD Gothic Neo\",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ds-document-nav{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;font-size:.94rem}.ds-document-nav a{color:#475e73;text-decoration:none;padding:.5rem .1rem;font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px}.ds-document-nav a:hover{text-decoration:underline;color:#062e61;text-decoration-thickness:2px}.ds-document-nav a:focus-visible{outline:3px solid #cb6521;outline-offset:3px}@media(max-width:600px){.ds-document-nav{gap:1.45rem}.ds-document-nav a{padding:.45rem 0}}",
+      "refersTo": "document-navigation"
+    }
+  ],
+  "narrative": {
+    "northStar": "릴리스 검증 기록지",
+    "overview": "흰 문서에 짙은 청색 본문을 두고, 옅은 청색 면으로 Git 흐름과 펼친 단계의 근거를 묶습니다. 두 브랜치 도식에서 선택된 변경의 이동을 읽은 뒤 각 단계의 처리 조건과 시점별 보고서를 확인합니다.\n\n모의 실행에는 범위를 밝히는 제목과 설명을 붙입니다. 실제 관찰은 서비스별로 묶고 공개 가능한 원본 근거를 연결합니다. 확인이 남은 조건은 해당 결과 가까이에 적습니다.",
+    "keyCharacteristics": [
+      "브랜치와 변경의 흐름을 연결한 도식",
+      "단계를 골라 읽는 근거와 세 시점의 기록",
+      "로컬 모의 실행과 서비스별 실측의 명시적 범위"
+    ],
+    "rules": [
+      {
+        "name": "The Scope Label Rule",
+        "body": "상태 색에는 반영, 대기, 미검증의 의미를 드러내는 문구를 함께 둡니다.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do 도식, 단계, 보고 시점에 같은 변경 이름과 상태를 써서 서로 대조할 수 있게 합니다.",
+      "Do 서비스에서 확인한 범위와 모의 시나리오의 범위를 제목과 설명에서 드러냅니다.",
+      "Do 단계와 보고 시점 사이를 키보드로 이동할 수 있게 하고 인쇄할 때 세 시점과 각 단계의 근거를 모두 펼칩니다."
+    ],
+    "donts": [
+      "Don't 반영과 대기를 표시하는 문구를 생략하지 않습니다.",
+      "Don't 서비스의 일부 확인을 전체 자동 연동의 확인으로 표시하지 않습니다."
+    ]
+  }
+}

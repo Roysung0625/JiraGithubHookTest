@@ -29,14 +29,21 @@ export class GitHubFixture {
       {name:'Test whole candidate merge tree without secrets', conclusion:'success'}
     ]}] });
   }
+  running(pr) {
+    const id = 500 + pr.number;
+    this.runs.set(pr.head.sha, {id,repository:this.repo,head_repository:this.repo,head_branch:pr.head.ref,
+      head_sha:pr.head.sha,run_attempt:1,conclusion:null,event:'pull_request',pull_requests:[pr]});
+    this.checks.set(id,{total_count:1,jobs:[{name:'candidate-tests',conclusion:null,steps:[]}]});
+  }
   signal(pr, review) {
     const id = 800 + this.signals.size;
     const name = review ? 'PoC Review Signal' : 'PoC PR Signal';
     const run = { id, name, repository:this.repo, head_repository:this.repo, status:'completed', conclusion:'success',
       path:'.github/workflows/' + (review ? 'review-signal' : 'pr-signal') + '.yml', workflow_id:review ? 3 : 2,
       event: review ? 'pull_request_review' : 'pull_request', head_sha:pr.head.sha, pull_requests:[pr] };
+    if (review==='ci') Object.assign(run,{name:'PoC CI',path:'.github/workflows/ci.yml',workflow_id:1,event:'pull_request'});
     this.signals.set(id,run);
-    return { action:'completed', repository:this.repo, workflow_run: { id, name } };
+    return { action:'completed', repository:this.repo, workflow_run: { id, name:run.name } };
   }
   request(url, method, body) {
     const path = decodeURIComponent(url.pathname).replace('/repos/' + this.policy.repository, '');

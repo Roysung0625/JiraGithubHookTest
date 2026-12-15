@@ -21,8 +21,24 @@ PR 신호와 sync-pr 초안, 승인되지 않은 외부 merge의 명시적 조�
 
 hooks-mapping.test.mjs의 12개와 전체 assigned 승인자 검사 1개를 더해 이번 게시 준비에서 **90/90**을 확인했습니다. controller와 develop을 분리해 main은 소스/합성 CI만 담당하고 실제 통합 대상은 develop/release로 유지합니다. 최신 재실행 수는 evidence/verification.json을 참고합니다.
 
-## 아직 이 검토로 입증하지 못한 것
+## 초기 검토 범위 밖이었던 항목
 
 실제 GitHub의 job metadata·환경 권한·branch 보호와 reviewer dismissal 경쟁, Jira REST/native context 연결, cross-service 원자성, Slack 실전달은 로컬 검토로 입증하지 않았습니다. 실제 JSM Free native UI 시험은 이후 별도로 성공했으므로 현재 상태는 [STATUS.md](STATUS.md)에서 확인합니다.
 
 정적 import 검사와 자식 환경 canary 시험은 코드 경계의 회귀 방지 장치입니다. 임의의 사용자 코드에 대한 완전한 runtime sandbox 보장을 의미하지 않습니다.
+
+## 2026-12-15에 추가한 회귀 검사
+
+| 관찰한 위험 | 구현한 대책 | 근거 |
+| --- | --- | --- |
+| 실제 PR 승인 전에 초안 작성 | 최신 SHA의 지정된 독립 리뷰에만 반응. PR 생성은 검토 상태만 갱신 | [승인 시험](../test/approval-draft.test.mjs) |
+| 다른 댓글 갱신, 등록 직후 장애 | JSM 비공개 자리 확보, 작성자·공개 범위·저장 결과 확인 후 같은 자리에서 재개 | [내부 보고](../test/internal-report.test.mjs) |
+| 변경된 고객 계획 또는 반려 상태 재사용 | 고객용 문구·내부 승인 회차·담당자·첨부와 별도 승인자 필드를 대조 | [승인 수명](../test/portal-approval.test.mjs) |
+| 잘못된 후보·실패한 상태 전환 | 오류 정보 제한, 저장된 후보 재검증 후 중단된 전환 재개 | [이벤트](../test/events.test.mjs) |
+| Slack 발송 결과 불명 | 무작위 확인값·채널·메시지 시각이 맞을 때만 완료 | [알림](../test/automation.test.mjs) |
+| 테스트 일부만 실행 | TAP 개수와 취소·건너뜀 확인, CI 요약에 합성 결과만 기록 | [증거 검사](../test/evidence.test.mjs) |
+| 잘못된 상태에서 후보 작성 또는 중복 승인 요청 | 출발 상태를 확인하고 같은 대기 요청은 기록 유지, 반려 후 수정하면 새 승인에 연결 | [상태 시험](../test/stage-replay.test.mjs) |
+| 설치된 수동 규칙의 실행자 제한 누락 | 계정 비교 조건을 추가하고 두 규칙을 함께 사전 검사. 실제 업데이트는 미실행 | [유지보수](../test/manual-rules.test.mjs) |
+| 공개 API 연결과 업무 발송 혼동 | 별도 공개 연결 시험에는 인증·메시지 전송·Jira 실행이 없음을 기록 | [공개 응답](../test/connectivity.test.mjs) |
+
+실서비스 관리 권한, 수동 초안 동시 편집, 다른 계정의 실제 승인과 전체 전달 성공은 각 서비스에서 따로 확인합니다.

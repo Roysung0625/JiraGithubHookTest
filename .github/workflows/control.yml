@@ -9,7 +9,7 @@ on:
     inputs:
       action:
         type: choice
-        options: [smoke, intake, bind-approval, prepare, sync-pr, report, merge-develop, build-rc, draft-release, publish-release]
+        options: [preflight, smoke, intake, bind-approval, prepare, sync-pr, report, merge-develop, build-rc, draft-release, publish-release]
         required: true
       issueKey:
         description: Synthetic POC issue or release-request issue

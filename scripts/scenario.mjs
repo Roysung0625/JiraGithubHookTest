@@ -9,10 +9,10 @@ import { sandboxGit } from '../test/scenario/git.mjs';
 import { GitHubFixture } from '../test/scenario/github.mjs';
 import { JiraFixture } from '../test/scenario/jira.mjs';
 
+const observed = JSON.parse(readFileSync(new URL('../evidence/service-checks.json',import.meta.url))).jira.controller;
 const options = { repository:'example/JiraGithubHookTest', jiraOrigin:'https://demo' + '.atlassian.net', project:'POC',
   secretEnvironmentVerified:true, slackTargetVerified:true, protectionsVerified:true, nativeApprovalsVerified:true,
-  mappingVerified:true, appId:17, installationId:42, statuses:{planReview:'10098',branchReady:'10099'},
-  transitions:{planReview:'75',requestDevelopment:'76',reviewCandidate:'77',requestRelease:'78',codeReview:'71',releaseWaiting:'72',improvementDone:'73', releaseDone:'74'} };
+  mappingVerified:true, appId:17, installationId:42, ...observed };
 const env = {
   GITHUB_REPOSITORY:options.repository, GITHUB_REF:'refs/heads/main', GITHUB_WORKFLOW_REF:options.repository + '/.github/workflows/control.yml@refs/heads/main',
   GITHUB_RUN_ID:'513', GITHUB_TOKEN:'test', POC_REPOSITORY:options.repository, POC_SLACK_CHANNEL:'CTESTONLY',
@@ -57,7 +57,7 @@ const requests = [
   ['POC-103','C','예상 처리 영업일 표시','0과 양의 정수만 영업일로 표시하며 음수와 소수는 거부합니다.']
 ];
 const releaseBase = git.ref('release');
-let approvedDraft, blockedOnDecline = false;
+let approvedDraft, testedDraft, sameDraftAfterCI=false, blockedWhileTesting=false, blockedOnDecline=false;
 try {
   await io.preflight();
   for (const [index,[key,letter,title,criteria]] of requests.entries()) {
@@ -68,7 +68,7 @@ try {
     issue.plans.push({ id:'1', public:false, created:{epochMillis:time()}, author:{accountId:'planner'},
       body:'내부 개발 계획 초안\n예시 기능과 경계값을 검증합니다.' });
     await send('bind-approval',key,'plan');
-    assert.equal(issue.fields.status.id,'10098');
+    assert.equal(issue.fields.status.id,observed.statuses.planReview);
     issue.plans.push({ id:'10', public:true, created:{epochMillis:time()}, author:{accountId:'planner'},
       body:'고객 개발계획\n' + title + ' · ' + criteria });
     await assert.rejects(send('prepare',key), /NATIVE_APPROVAL/);
@@ -97,7 +97,7 @@ try {
     const branch = 'feature/' + key;
     const diff = git.develop(branch,letter);
     const pr = gh.newPR(index + 1,branch,'develop',{...diff,letter},title);
-    gh.ci(pr);
+    if (!index) gh.running(pr); else gh.ci(pr);
     assert.equal((await c.handle('workflow_run',gh.signal(pr,false))).status,'awaiting_review');
     assert.equal(issue.fields.status.id, '10032');
     assert.equal(issue.comments.length,0);
@@ -107,6 +107,20 @@ try {
     if (!index) approvedDraft = plain(issue.comments[0].body);
     issue.comments[0].body.content.push(paragraph('담당자 수동 기록 · 합성 인수 조건 재확인'));
     const integrate = () => c.handle('workflow_dispatch',{inputs:{action:'merge-develop',pr:String(pr.number)},sender:{login:'agent'},repository:gh.repo});
+    if (!index) {
+      const draftId=issue.comments[0].id;
+      await assert.rejects(integrate(),/EXACT_CANDIDATE/);
+      assert.equal(gh.merges,0);
+      assert.equal(git.ref('develop'),diff.base);
+      blockedWhileTesting=true;
+      gh.ci(pr);
+      assert.equal((await c.handle('workflow_run',gh.signal(pr,'ci'))).status,'draft_updated');
+      testedDraft=plain(issue.comments[0].body);
+      sameDraftAfterCI=issue.comments.length===1 && issue.comments[0].id===draftId;
+      assert.ok(sameDraftAfterCI);
+      assert.match(testedDraft,/전체 시험 통과/);
+      assert.match(testedDraft,/담당자 수동 기록/);
+    }
     await integrate(); await integrate();
     assert.equal(issue.fields.status.id,'10033');
     assert.equal(issue.comments.length,1);
@@ -116,11 +130,27 @@ try {
   release.fields.status.id = '10025';
   await send('build-rc',key);
   const plan = await io.record(key,'candidate');
-  const approvalPlan = plain(release.comments[0].body);
   assert.ok(plan.planEvidence);
   assert.equal(release.fields.status.id, '10027');
   await send('bind-approval',key,'release');
   assert.equal(release.fields.status.id, '10026');
+  await assert.rejects(send('publish-release',key), /NATIVE_APPROVAL/);
+  assert.equal(git.ref('release'),releaseBase);
+  const initial = await io.record(key,'release-pending-context');
+  await send('bind-approval',key,'release');
+  assert.deepEqual(await io.record(key,'release-pending-context'),initial);
+  jira.decide(key,'release','declined');
+  assert.equal(release.fields.status.id,'10022');
+  await assert.rejects(send('publish-release',key), /NATIVE_APPROVAL/);
+  assert.equal(git.ref('release'),releaseBase);
+  assert.equal(jira.slack.some(msg=>msg.step===10),false);
+  release.fields.status.id='10027';
+  release.fields.customfield_10065.content.push(paragraph('반려 후 보완 · 복구 PR의 시험 결과와 담당자를 확인합니다.'));
+  await send('bind-approval',key,'release');
+  const revised = await io.record(key,'release-pending-context');
+  const approvalPlan=plain(release.comments[0].body);
+  assert.notEqual(initial.binding,revised.binding);
+  assert.equal(release.fields.status.id,'10026');
   await assert.rejects(send('publish-release',key), /NATIVE_APPROVAL/);
   assert.equal(git.ref('release'),releaseBase);
   jira.decide(key,'release');
@@ -135,11 +165,14 @@ try {
     mode:'LOCAL_GIT_SIMULATED_SERVICES', networkRequests:0, selected, done, unselectedStatus:'릴리스 대기',
     developFiles, releaseFiles, releaseBase, candidate:plan.sha, releaseHead,
     selectedCommitCount:Number(git.repo('rev-list','--count',releaseBase+'..'+releaseHead)),
+    controllerTransitions:observed.transitions, additionalStatuses:observed.statuses,
+    blockedOnReleaseDecline:true, releaseDecisions:release.approvals.length,
+    reboundAfterRevision:initial.binding!==revised.binding,
     blockedBeforeApproval:true, blockedOnDecline, duplicateMergeCount:gh.merges - 3 + git.writes() - 1,
-    serviceCalls:calls, slack:jira.slack, approvedDraft, approvalPlan,
+    serviceCalls:calls, slack:jira.slack, approvedDraft, testedDraft, sameDraftAfterCI, blockedWhileTesting, approvalPlan,
     finalReport:plain(jira.issues.get('POC-101').comments[0].body),
     stages:['문의 양식','Jira 접수와 Slack','내부 계획 승인','개발 브랜치와 Slack','고객 반려와 재승인',
-      '개발 상태 변경','PR 생성과 검토','승인 초안과 선택 후보 검증','최종 승인 전 차단','release 반영과 완료 및 Slack']
+      '개발 상태 변경','PR 생성과 검토','승인 초안과 선택 후보 검증','최종 반려 후 보완과 재승인','release 반영과 완료 및 Slack']
       .map((name,i)=>({ step:i+1, name, result:'PASS' }))
   };
   await io.closeApp();

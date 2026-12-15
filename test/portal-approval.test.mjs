@@ -98,3 +98,85 @@ test('customer and planner identities stay distinct and all approval transitions
   assert.equal(mapping.transitions.requestDevelopment.targetStatusId,'10029');
   assert.equal(mapping.transitions.requestRelease.targetStatusId,'10026');
 });
+
+test('cannot use customer approval while Jira still shows plan revision or development waiting', async () => {
+  for (const state of ['10029','10034','10031']) {
+    const { t, c, io } = setup();
+    t.statusId='10099'; t.planApproval=approve(validateTicket(t,P),'planner');
+    await c.prepare(key);
+    t.developmentApproval=approve((await c.bindApproval(key,'development')).binding);
+    t.statusId=state;
+    await assert.rejects(c.mergeDevelop(1), /DEVELOPMENT_STATUS/);
+    assert.equal(io.merges,0);
+  }
+});
+test('customer plan revision or customer reassignment after develop stops release even with the same internal note',async()=>{
+  for (const mode of ['scope','customer']) {
+    const {c,t,io} = setup();
+    t.statusId='10099'; t.planApproval=approve(validateTicket(t,P),'planner');
+    await c.prepare(key);
+    t.developmentApproval=approve((await c.bindApproval(key,'development')).binding);
+    t.statusId='10032';
+    await c.mergeDevelop(1);
+    t.statusId='10033';
+    if (mode==='scope') t.customerPlan.text+=' 변경됨';
+    else c.policy.customerApprovers=['new-customer'];
+    await assert.rejects(c.buildCandidate('POC-4','1.0.0',[key]),/SCOPE_CHANGED_AFTER_DEVELOP/);
+    assert.equal(await io.branch('rc/1.0.0'),null);
+  }
+});
+test('rejected development requires a newly approved plan before it can be requested again',async()=>{
+  const {c,t,io} = setup();
+  t.statusId='10099'; t.planApproval=approve(validateTicket(t,P),'planner');
+  await c.prepare(key);
+  const ctx=await c.bindApproval(key,'development');
+  t.developmentApproval={...approve(ctx.binding),decision:'declined'};
+  t.customerPlan.text+=' 보완';
+  await assert.rejects(c.bindApproval(key,'development'),/REAPPROVE_PLAN/);
+  assert.equal((await io.record(key,'development-pending-context')).binding,ctx.binding);
+});
+test('even if a PR webhook was lost, an approved revision from development must enter code review before merging',async()=>{
+  const {c,t,io,moves}=setup();
+  t.statusId='10099'; t.planApproval=approve(validateTicket(t,P),'planner');
+  await c.prepare(key);
+  t.developmentApproval=approve((await c.bindApproval(key,'development')).binding);
+  t.statusId='10030';
+  await assert.rejects(c.mergeDevelop(1),/CODE_REVIEW_REQUIRED/);
+  assert.equal(io.merges,0);
+  assert.ok(moves.some(([,state])=>state==='codeReview'));
+});
+
+test('approval request checks the designated recipient before writing any approval context or changing status', async()=>{
+  for (const phase of ['plan','development','release']) {
+    const {c,t,io,moves}=setup();
+    if (phase==='development') {
+      t.statusId='10099';t.planApproval=approve(validateTicket(t,P),'planner');
+      await c.prepare(key);
+    }
+    const issue = phase==='release'?'POC-4':key;
+    if (phase==='release') {
+      const fixture=new Controller(io,P,()=>NOW);
+      t.scope.form=undefined;
+      await io.readyRelease(fixture);
+    }
+    let checked=0;
+    io.checkApproverField=async (k,stage)=>{assert.equal(k,issue);assert.equal(phase,stage);checked++;throw Error('APPROVER_FIELD_MISMATCH');};
+    await assert.rejects(c.bindApproval(issue,phase),/APPROVER_FIELD_MISMATCH/);
+    assert.equal(checked,1);
+    assert.equal(await io.record(issue,phase+'-pending-context'),null);
+    assert.equal(moves.length,0);
+  }
+});
+test('Jira recipient verification refuses empty, mixed or mismatched customer lists', async()=>{
+  const map = {...mapping,approverFields:{...mapping.approverFieldExamples,plan:'customfield_10100'}};
+  for (const phase of ['plan','development','release']) {
+    const owner = phase==='plan'?'planner':'customer';
+    let actors=[owner];
+    const jira=new Jira({...P,jiraMapping:map},'fixture','fixture',async (url,opts)=>{
+      assert.equal(opts.method,'GET'); assert.equal(url.searchParams.get('fields'),map.approverFields[phase]);
+      return Response.json({key,fields:{[map.approverFields[phase]]:actors.map(accountId=>({accountId}))}});
+    });
+    await jira.checkApproverField(key,phase);
+    for (actors of [[],['outsider'],[owner,'outsider']]) await assert.rejects(jira.checkApproverField(key,phase),/APPROVER_FIELD_MISMATCH/);
+  }
+});

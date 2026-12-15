@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-15T13:02:52.691Z",
+  "mode": "PUBLIC_GET_ONLY",
+  "repository": "Roysung0625/JiraGithubHookTest",
+  "number": 1,
+  "base": "main",
+  "branch": "integration/approval-report-20261215",
+  "reviews": 0,
+  "ci": {
+    "conclusion": "success",
+    "head": "a9c9b1aa75823be98864190460dee3bfd9650851",
+    "base": "9567a88046e1956cfe1fbfa18dc8b461f496e94d",
+    "testedMerge": "7f05d4ba6402dbcd1065b36f688efe7f4e1b5114",
+    "runId": 49546169438,
+    "attempt": 1,
+    "trusted": true,
+    "wholeCandidate": true,
+    "url": "https://github.com/Roysung0625/JiraGithubHookTest/actions/runs/49546169438"
+  },
+  "jobId": 152547906698,
+  "tests": 159,
+  "pass": 159,
+  "fail": 0,
+  "skipped": 0,
+  "scope": "Pinned mid-development evidence. Actions summary generated with simulated approvals only."
+}

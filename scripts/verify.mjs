@@ -40,4 +40,5 @@ const summary = {
   jiraToSlack:'NOT_RUN', deployment:'OUT_OF_SCOPE'
 };
 writeFileSync('evidence/verification.json',JSON.stringify(summary,null,2)+'\n');
+await import('./report.mjs');
 console.log(JSON.stringify(summary,null,2));

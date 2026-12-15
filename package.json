@@ -8,6 +8,9 @@
     "test": "node scripts/test.mjs",
     "demo": "node scripts/demo.mjs",
     "control": "node scripts/control.mjs",
+    "readiness": "node scripts/readiness.mjs",
+    "report": "node scripts/report.mjs",
+    "docs": "node scripts/check-docs.mjs",
     "verify": "node scripts/verify.mjs"
   }
 }

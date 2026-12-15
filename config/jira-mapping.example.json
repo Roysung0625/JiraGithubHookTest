@@ -24,7 +24,7 @@
     "requestRelease": { "id": null, "fromStatusIds": ["10027"], "targetStatusId": "10026" },
     "improvementDone": { "id": null, "fromStatusIds": ["10033"], "targetStatusId": "10007" },
     "releaseDone": { "id": null, "fromStatusIds": ["10023"], "targetStatusId": "10007" },
-    "codeReview": { "id": null, "fromStatusIds": ["10031", "10030"], "targetStatusId": "10032" },
+    "codeReview": { "id": null, "fromStatusIds": ["10030"], "targetStatusId": "10032" },
     "releaseWaiting": { "id": null, "fromStatusIds": ["10032"], "targetStatusId": "10033" }
   }
 }

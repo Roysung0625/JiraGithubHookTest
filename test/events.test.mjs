@@ -128,3 +128,83 @@ test('public controller logs omit report content, untrusted input and assigned i
   assert.match(workflow, /queue: max/); assert.match(workflow, /actions: write/);
   assert.match(readFileSync('.github/workflows/review-signal.yml','utf8'), /github.event.review.state/);
 });
+
+test('candidate build replays a failed post-save transition but preserves an already reviewed plan', async()=>{
+  const {io}=setup();
+  await io.integrated('POC-1',sha('1'));
+  const ticket=io.tickets.get('POC-4');
+  const config={...policy,nativeApprovalsVerified:true,jiraMapping:{enabled:true,statusExamples:{release:{candidateVerification:'10025',internalReview:'10027'}}}};
+  const c=new Controller(io,config,()=>NOW);
+  ticket.statusId='10025';
+  ticket.scope.form={kind:'release',values:{version:'1.2.0',selected:'["POC-1"]',recoveryPlan:'기준점으로 복구'}};
+  let attempts=0,dispatches=0;
+  io.ensureReleasePR=async rc=>{
+    io.prs.set(8,{...await io.pr(1),number:8,base:'release',baseSha:rc.base,branch:rc.branch,head:rc.sha});
+    return 8;
+  };
+  io.ensureCandidateTests=async()=>{dispatches++;};
+  io.transitionState=async(k,action)=>{
+    assert.equal(action,'reviewCandidate');
+    if (++attempts===1) throw Error('JIRA_TEMPORARY_FAILURE');
+    ticket.statusId='10027';
+  };
+  const event=dispatch('build-rc',{issueKey:'POC-4'});
+  await assert.rejects(c.handle('repository_dispatch',event),/JIRA_TEMPORARY_FAILURE/);
+  assert.ok((await io.record('POC-4','candidate')).planEvidence);
+  await c.handle('repository_dispatch',event);
+  assert.equal(ticket.statusId,'10027');assert.equal(attempts,2);
+  ticket.scope.form.values.recoveryPlan='보완한 복구 방법';
+  await c.handle('repository_dispatch',event);
+  assert.equal(dispatches,1);assert.equal(attempts,2);
+  assert.equal(ticket.scope.form.values.recoveryPlan,'보완한 복구 방법');
+});
+
+test('malformed release selection records a sanitized Jira failure in the validated release request', async()=>{
+  const {io,c}=setup();
+  io.tickets.get('POC-4').scope.form={kind:'release',values:{selected:'private-invalid-json'}};
+  await assert.rejects(c.handle('repository_dispatch',dispatch('build-rc',{issueKey:'POC-4'})));
+  assert.equal(io.reports.size,1);
+  assert.doesNotMatch(JSON.stringify([...io.reports.values()]),/private-invalid-json/);
+});
+
+test('an independently verified review on the current merge ref refreshes a draft only for the exact PR head and base',async()=>{
+  for(const missing of ['none','head','base','merge']){
+    const {io,c,run,event}=setup();
+    const pr=io.prs.get(1);
+    pr.mergeSha=sha('e');
+    run.head_sha=missing==='merge'?sha('f'):pr.mergeSha;
+    run.pull_requests[0].head.sha=missing==='head'?sha('b'):pr.head;
+    run.pull_requests[0].base.sha=missing==='base'?sha('b'):pr.baseSha;
+    const result=await c.handle('workflow_run',event);
+    assert.equal(result.status,missing==='none'?'draft_updated':'ignored');
+    assert.equal(io.reports.size,missing==='none'?1:0);
+  }
+});
+test('a PR signal with an edited forbidden file invalidates the prior approval report',async()=>{
+  const {io,c,run,event}=setup();
+  await c.handle('workflow_run',event);
+  run.name=event.workflow_run.name='PoC PR Signal';run.path='.github/workflows/pr-signal.yml';run.event='pull_request';
+  const current=io.prs.get(1);
+  current.head=run.head_sha=run.pull_requests[0].head.sha=sha('e');
+  current.files=[{path:'lib/not-permitted.mjs',status:'added'}];
+  await assert.rejects(c.handle('workflow_run',event),/TRUSTED_CODE_CHANGE_FORBIDDEN/);
+  assert.match(JSON.stringify([...io.reports.values()]),/INVALIDATED/);
+  assert.equal(io.merges,0);
+});
+test('a temporarily unavailable CI lookup still gives an approved draft without exposing error details or permitting a merge',async()=>{
+  const {io,c,run,event}=setup();
+  io.tests=async()=>{throw new Error('private CI payload')};
+  const result=await c.handle('workflow_run',event);
+  assert.equal(result.status,'draft_updated');
+  assert.equal(io.reports.size,1);
+  const stored=JSON.stringify([...io.reports.values()]);
+  assert.match(stored,/시험 증거 미확인.*조회 실패/);
+  assert.doesNotMatch(stored,/private CI payload|전체 시험 통과/);
+  await assert.rejects(c.mergeDevelop(1),/EXACT_CANDIDATE/);
+  assert.equal(io.merges,0);
+  run.name=event.workflow_run.name='PoC CI';run.path='.github/workflows/ci.yml';run.event='pull_request';
+  io.tests=Fake.prototype.tests.bind(io);
+  await c.handle('workflow_run',event);
+  assert.equal(io.reports.size,1);
+  assert.match(JSON.stringify([...io.reports.values()]),/전체 시험 통과/);
+});

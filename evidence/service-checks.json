@@ -1,0 +1,331 @@
+{
+  "observedDate": "2026-12-15",
+  "timeZone": "Asia/Tokyo",
+  "method": "Connected services, saved Jira project configuration and rule import review. Account IDs, site addresses and secret values omitted.",
+  "jira": {
+    "project": "POC",
+    "serviceDeskId": "1",
+    "requestTypes": [
+      {
+        "id": "10014",
+        "name": "개선 요청",
+        "statusIds": [
+          "10030",
+          "10062",
+          "10029",
+          "10028",
+          "10061",
+          "10032",
+          "10007",
+          "10031",
+          "10034",
+          "10033",
+          "10027"
+        ]
+      },
+      {
+        "id": "10015",
+        "name": "릴리스 승인",
+        "statusIds": [
+          "10023",
+          "10026",
+          "10025",
+          "10007",
+          "10024",
+          "10027",
+          "10022"
+        ]
+      }
+    ],
+    "statuses": [
+      {
+        "id": "10007",
+        "name": "완료",
+        "category": "done",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10030",
+        "name": "개발 중",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10062",
+        "name": "브랜치 준비",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10029",
+        "name": "고객 개발승인 대기",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10028",
+        "name": "접수",
+        "category": "new",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10061",
+        "name": "내부 계획승인 대기",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10032",
+        "name": "코드 검토 중",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10031",
+        "name": "개발 대기",
+        "category": "new",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10034",
+        "name": "계획 보완",
+        "category": "new",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10033",
+        "name": "릴리스 대기",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10027",
+        "name": "내부 검토",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10023",
+        "name": "반영 대기",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10026",
+        "name": "고객 승인 대기",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10025",
+        "name": "후보 검증",
+        "category": "indeterminate",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10024",
+        "name": "작성 중",
+        "category": "new",
+        "scope": "PROJECT"
+      },
+      {
+        "id": "10022",
+        "name": "승인 거절",
+        "category": "done",
+        "scope": "PROJECT"
+      }
+    ],
+    "fieldsReadBack": "PASS",
+    "approverFieldMetadata": {
+      "development": "customfield_10066",
+      "release": "customfield_10058",
+      "plan": "customfield_10100"
+    },
+    "previousNativeDecisions": [
+      {
+        "key": "POC-1",
+        "phase": "release",
+        "decision": "approved",
+        "status": "반영 대기"
+      },
+      {
+        "key": "POC-2",
+        "phase": "development",
+        "decision": "approved",
+        "status": "개발 대기"
+      },
+      {
+        "key": "POC-3",
+        "phase": "release",
+        "decision": "declined",
+        "status": "승인 거절"
+      }
+    ],
+    "syntheticCreated": [
+      {
+        "key": "POC-4",
+        "scenario": "A",
+        "label": "synthetic-poc",
+        "status": "내부 검토",
+        "approvals": 0,
+        "planInternal": true
+      },
+      {
+        "key": "POC-6",
+        "scenario": "B",
+        "label": "synthetic-poc",
+        "status": "내부 검토",
+        "approvals": 0,
+        "planInternal": true
+      },
+      {
+        "key": "POC-5",
+        "scenario": "C",
+        "label": "synthetic-poc",
+        "status": "내부 검토",
+        "approvals": 0,
+        "planInternal": true
+      },
+      {
+        "key": "POC-7",
+        "scenario": "release",
+        "label": "synthetic-poc",
+        "status": "작성 중",
+        "approvals": 0,
+        "selected": [
+          "POC-4",
+          "POC-5"
+        ],
+        "version": "0.1.0",
+        "machineFields": "PENDING",
+        "toolSourceLink": "verified separately via connector",
+        "noteVisibility": "internal"
+      }
+    ],
+    "workflowChanges": "APPLIED_AND_READ_BACK",
+    "automationImport": {
+      "scope": "POC",
+      "observed": 7,
+      "enabled": 0,
+      "emptyAuthorizationHeaders": 8,
+      "execution": "NOT_RUN",
+      "manualRulesRequiringInitiatorCheck": [
+        "03",
+        "09"
+      ],
+      "difference": "The later source template adds an initiator comparison to both manual rules. Update those two installed rules before activation."
+    },
+    "controller": {
+      "planApproverField": "customfield_10100",
+      "statuses": {
+        "planReview": "10061",
+        "branchReady": "10062"
+      },
+      "transitions": {
+        "planReview": "4",
+        "requestDevelopment": "91",
+        "reviewCandidate": "111",
+        "requestRelease": "91",
+        "improvementDone": "7",
+        "releaseDone": "3",
+        "codeReview": "121",
+        "releaseWaiting": "3"
+      }
+    },
+    "workflowReadBack": {
+      "source": "Saved workflow configuration and project status metadata. Transition choices via the connected Jira account checked only for the current status of each synthetic request.",
+      "transitionRestrictions": "Eight controller transitions limited to the current account. Dedicated service account and independent-role enforcement NOT_RUN.",
+      "availableTransitions": {
+        "POC-1": [
+          "3"
+        ],
+        "POC-2": [
+          "2"
+        ],
+        "POC-3": [
+          "4"
+        ],
+        "POC-4": [
+          "4"
+        ],
+        "POC-5": [
+          "4"
+        ],
+        "POC-6": [
+          "4"
+        ],
+        "POC-7": [
+          "81"
+        ]
+      },
+      "nativePlanDecision": "NOT_RUN",
+      "automaticCompletion": "NOT_RUN"
+    },
+    "comparison": {
+      "source": "JSM request and Jira issue read separately. Empty optional values normalized to null. Jira connector markdown escaping of array brackets removed only on selected issue keys. Empty attachments checked separately.",
+      "matched": 23,
+      "nonEmpty": 19,
+      "results": [
+        {
+          "key": "POC-4",
+          "metadata": true,
+          "fields": 5,
+          "match": 5,
+          "populated": 4,
+          "markdownUnescaped": [],
+          "mismatches": []
+        },
+        {
+          "key": "POC-6",
+          "metadata": true,
+          "fields": 5,
+          "match": 5,
+          "populated": 3,
+          "markdownUnescaped": [],
+          "mismatches": []
+        },
+        {
+          "key": "POC-5",
+          "metadata": true,
+          "fields": 5,
+          "match": 5,
+          "populated": 4,
+          "markdownUnescaped": [],
+          "mismatches": []
+        },
+        {
+          "key": "POC-7",
+          "metadata": true,
+          "fields": 8,
+          "match": 8,
+          "populated": 8,
+          "markdownUnescaped": [
+            "customfield_10060"
+          ],
+          "mismatches": []
+        }
+      ]
+    }
+  },
+  "github": {
+    "sourceRepository": "existing public user repository",
+    "pullRequest": 1,
+    "hostedSyntheticCI": "PASS",
+    "independentReview": "NOT_RUN",
+    "sourceEvidence": "github-observed.json",
+    "productionIntegration": "NOT_RUN"
+  },
+  "slack": {
+    "channelMembershipAtCheck": 1,
+    "connectorSendAndReadBack": "PASS",
+    "directSyntheticSmokeMessages": 1,
+    "jiraAutomationDelivery": {
+      "2": "NOT_RUN",
+      "4": "NOT_RUN",
+      "10": "NOT_RUN"
+    }
+  },
+  "externalApprovalChain": "NOT_RUN",
+  "automatedSelectiveRelease": "NOT_RUN",
+  "deployment": "OUT_OF_SCOPE"
+}

@@ -20,19 +20,22 @@ export class JiraFixture {
       customfield_10065: adfText('선택 범위와 시험 기록을 확인합니다. 문제가 생기면 반영을 멈추고 이전 상태로 되돌리는 PR을 새로 검토합니다.')
     });
     else Object.assign(fields, {customfield_10054: adfText('현재 동작 개선 필요'), customfield_10055: adfText(criteria)});
+    const approvers = this.policy.jiraMapping.approverFields;
+    if (!release) fields[approvers.plan] = [{accountId:'planner'}];
+    fields[release ? approvers.release : approvers.development] = [{accountId:customer}];
     const issue = { key, fields, plans: [], props: new Map(), approvals: [], comments: [] };
     this.issues.set(key, issue);
     return issue;
   }
   decide(key, phase, decision = 'approved') {
     const issue = this.issues.get(key);
-    assert.equal(issue.fields.status.id,{plan:'10098',development:'10029',release:'10026'}[phase]);
+    assert.equal(issue.fields.status.id,{plan:this.policy.jiraMapping.transitions.planReview.targetStatusId,development:'10029',release:'10026'}[phase]);
     const created = this.time(), completed = this.time();
     issue.approvals.push({ id: String(++this.id), name: this.policy.nativeStages[phase], finalDecision: decision,
       createdDate: { epochMillis: created }, completedDate: { epochMillis: completed },
       approvers: [{ approverDecision: decision, approver: { accountId: phase === 'plan' ? 'planner' : customer } }] });
     issue.fields.status.id = decision === 'declined' ? (phase === 'release' ? '10022' : '10034') :
-      { plan: '10099', development: '10031', release: '10023' }[phase];
+      { plan: this.policy.jiraMapping.transitions.requestDevelopment.fromStatusIds[0], development: '10031', release: '10023' }[phase];
   }
   // This miniature rule executor only evaluates the comparators and smart values
   // in the exported callback. It does not emulate Atlassian's import or permissions.
@@ -98,7 +101,12 @@ export class JiraFixture {
       return Response.json(id ? current : { comments, total:comments.length });
     }
     if (kind === 'transitions') {
-      const transitions = Object.values(this.policy.jiraMapping.transitions)
+      const mapping = this.policy.jiraMapping;
+      // Jira can reuse a transition ID on another request type.
+      const release = fields.issuetype.id === mapping.requestTypes.release.issueTypeId;
+      const transitions = Object.entries(mapping.transitions)
+        .filter(([name]) => ['reviewCandidate','requestRelease','releaseDone'].includes(name) === release)
+        .map(([,transition]) => transition)
         .filter(t=>t.fromStatusIds.includes(fields.status.id))
         .map(t=>({id:t.id,to:{id:t.targetStatusId, statusCategory:{key:t.targetStatusId === '10007' ? 'done' : 'indeterminate'}}}));
       if (method === 'POST') {

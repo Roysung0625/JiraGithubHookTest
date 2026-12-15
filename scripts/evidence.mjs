@@ -27,6 +27,16 @@ export function verifyScenario(d) {
   assert.equal(d.selectedCommitCount,2);
   assert.equal(d.blockedBeforeApproval,true);
   assert.equal(d.blockedOnDecline,true);
+  assert.equal(d.blockedWhileTesting,true);
+  assert.equal(d.sameDraftAfterCI,true);
+  assert.match(d.approvedDraft,/시험 증거 미확인.*진행 중/);
+  assert.doesNotMatch(d.approvedDraft,/전체 시험 통과/);
+  assert.match(d.testedDraft,/전체 시험 통과/);
+  assert.match(d.testedDraft,/담당자 수동 기록/);
+  assert.match(d.testedDraft,/develop 통합 대기/);
+  assert.equal(d.blockedOnReleaseDecline,true);
+  assert.equal(d.releaseDecisions,2);
+  assert.equal(d.reboundAfterRevision,true);
   assert.equal(d.duplicateMergeCount,0);
   assert.deepEqual(d.slack.map(a=>a.step),[2,4,2,4,2,4,10]);
   assert.match(d.approvedDraft,/PR 승인 완료 \/ 통합 대기/);
@@ -45,7 +55,7 @@ export function scenarioSummary(d) {
   return [
     '## Jira와 GitHub 연동 합성 시험', '',
     '가상 역할로 승인·반려를 시험했습니다. 실제 고객 승인, Jira 기록, Slack 발송은 이 실행에 포함되지 않습니다.',
-    '로컬 Git에서 10단계를 통과했습니다. 승인 전 반영과 고객 반려 후 개발을 차단했습니다.', '',
+    '로컬 Git에서 10단계를 통과했습니다. 개발계획과 릴리스가 각각 반려됐을 때 진행을 차단했습니다. 보완한 복구 계획에 새 승인을 받은 뒤 반영했습니다.', '',
     '| 구분 | 결과 |', '| --- | --- |',
     `| develop | ${d.developFiles.join(', ')} |`,
     `| release | ${d.releaseFiles.join(', ')} |`,
@@ -53,7 +63,8 @@ export function scenarioSummary(d) {
     `| 선택 후보와 release의 동일 SHA | ${d.releaseHead} |`,
     `| 모의 Slack 알림 | 접수 3건 · 브랜치 3건 · 최종 1건 |`,
     '', '### PR 승인 직후의 내부 완료보고 예시', '',
-    ...block(d.approvedDraft), '', '### A와 C만 포함한 릴리스 승인안 예시', '',
+    ...block(d.approvedDraft), '', '### 시험 직후 같은 초안의 갱신 결과', '',
+    ...block(d.testedDraft), '', '### A와 C만 포함한 릴리스 승인안 예시', '',
     ...block(d.approvalPlan), ''
   ].join('\n');
 }

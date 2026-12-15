@@ -16,11 +16,27 @@ test('full synthetic chain invokes the real controller, local Git and offline se
   assert.equal(data.selectedCommitCount, 2);
   assert.equal(data.blockedBeforeApproval, true);
   assert.equal(data.blockedOnDecline, true);
+  assert.equal(data.blockedOnReleaseDecline, true);
+  assert.equal(data.releaseDecisions, 2);
+  assert.equal(data.reboundAfterRevision, true);
+  assert.deepEqual(data.controllerTransitions, {
+    planReview:'4',requestDevelopment:'91',reviewCandidate:'111',requestRelease:'91',
+    improvementDone:'7',releaseDone:'3',codeReview:'121',releaseWaiting:'3'
+  });
+  assert.deepEqual(data.additionalStatuses,{planReview:'10061',branchReady:'10062'});
   assert.equal(data.duplicateMergeCount, 0);
   assert.deepEqual(data.done, ['POC-101','POC-103','POC-104']);
   assert.equal(data.unselectedStatus, '릴리스 대기');
   assert.match(data.approvedDraft, /완료보고 초안/);
   assert.match(data.approvedDraft, /develop 통합 대기/);
+  assert.match(data.approvedDraft,/시험 증거 미확인.*진행 중/);
+  assert.doesNotMatch(data.approvedDraft,/전체 시험 통과/);
+  assert.match(data.testedDraft,/전체 시험 통과/);
+  assert.match(data.testedDraft,/담당자 수동 기록/);
+  assert.match(data.testedDraft,/develop 통합 대기/);
+  assert.equal(data.sameDraftAfterCI,true);
+  assert.equal(data.blockedWhileTesting,true);
+  assert.match(data.approvalPlan,/반려 후 보완/);
   assert.match(data.finalReport, /release 0.1.0 integrated/);
   assert.match(data.finalReport, /담당자 수동 기록/);
   assert.match(data.approvalPlan, /전체 시험 통과/);
